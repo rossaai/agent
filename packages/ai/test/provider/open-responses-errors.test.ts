@@ -11,6 +11,7 @@ import { openaiCompatibleResponses } from "../../src/providers/openai-compatible
 import { it } from "../lib/effect.js"
 import { fixedResponse } from "../lib/http.js"
 import { sseEvents } from "../lib/sse.js"
+import { session, through } from "../lib/websocket.js"
 
 const decodeEvent = Schema.decodeUnknownEffect(OpenResponses.protocol.stream.event)
 
@@ -102,10 +103,10 @@ for (const model of [
       const webSocket = WebSocketTransport.makeDirect({
         open: () => Effect.succeed({ sendText: () => Effect.void, messages: Stream.make(raw), close: Effect.void }),
       })
-      for (const options of [{ webSocket }, {}]) {
+      for (const options of [{ webSocket: session }, {}]) {
         const error = yield* ai
           .generate(ai.request({ model, prompt: "Hello" }), options)
-          .pipe(Effect.provide(fixedResponse(sseEvents(raw))), Effect.flip)
+          .pipe(Effect.provideContext(through(webSocket)), Effect.provide(fixedResponse(sseEvents(raw))), Effect.flip)
         expect(error.reason._tag).toBe("UnknownProvider")
         expect(error.message).toBe("Gateway rejected the request")
         expect(error.reason.body).toBe(raw)

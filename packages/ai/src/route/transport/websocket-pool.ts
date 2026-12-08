@@ -19,10 +19,10 @@ export interface Handshake {
   readonly headers: Readonly<Record<string, string>>
 }
 
-/** One open socket. `receive` fails when the socket errors or closes. */
+/** One open socket. `receive` fails when the socket errors or closes; the pool rejects binary frames. */
 export interface Channel {
   readonly send: (frame: string) => Effect.Effect<void, AIError>
-  readonly receive: Stream.Stream<string, AIError>
+  readonly receive: Stream.Stream<string | Uint8Array, AIError>
   readonly close: Effect.Effect<void>
   readonly http?: HttpContext
 }
@@ -229,6 +229,15 @@ export const make = Effect.fn("WebSocketPool.make")(function* (settings: Setting
                 }),
               )
             active.delivery = "provider-observed"
+            if (typeof message !== "string")
+              return Effect.fail(
+                transportError("Unsupported binary WebSocket frame", {
+                  url: handshake.url,
+                  operation: "read",
+                  code: "message",
+                  phase: "receive",
+                }),
+              )
             return Effect.sync(() => Queue.offerUnsafe(active.queue, message))
           }),
           Effect.catch((error) => {
@@ -539,20 +548,7 @@ const fromConstructor = (constructor: Option.Option<Socket.WebSocketConstructor[
       ),
       Effect.map((connection) => ({
         send: connection.sendText,
-        receive: connection.messages.pipe(
-          Stream.mapEffect((message) =>
-            typeof message === "string"
-              ? Effect.succeed(message)
-              : Effect.fail(
-                  transportError("Unsupported binary WebSocket frame", {
-                    url: handshake.url,
-                    operation: "read",
-                    code: "message",
-                    phase: "receive",
-                  }),
-                ),
-          ),
-        ),
+        receive: connection.messages,
         close: connection.close,
       })),
     ),

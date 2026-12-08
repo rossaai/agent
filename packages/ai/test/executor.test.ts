@@ -20,6 +20,7 @@ import { deltaChunk, finishChunk } from "./lib/openai-chunks.js"
 import { sseEvents, sseRaw } from "./lib/sse.js"
 import { it } from "./lib/effect.js"
 import { generateResponse } from "./lib/response.js"
+import { session, through } from "./lib/websocket.js"
 
 const request = HttpClientRequest.post("https://provider.test/v1/chat?api_key=secret&key=secret&debug=1").pipe(
   HttpClientRequest.setHeaders(Headers.fromInput({ authorization: "Bearer secret", "x-safe": "visible" })),
@@ -1091,20 +1092,30 @@ describe("WebSocket channel execution", () => {
           }),
       })
 
-      const response = yield* generateResponse(request, {
-        webSocket: executor(Stream.fromArray(frames)),
-      }).pipe(Effect.provide(fixedResponse("")))
+      const response = yield* generateResponse(request, { webSocket: session }).pipe(
+        Effect.provideContext(through(executor(Stream.fromArray(frames)))),
+        Effect.provide(fixedResponse("")),
+      )
       expect(response.text).toBe("Hi")
       expect(yield* Ref.get(commits)).toBe(1)
 
       yield* ai
-        .generate(request, { webSocket: executor(Stream.make("not-json")) })
-        .pipe(Effect.provide(fixedResponse("")), Effect.flip)
+        .generate(request, { webSocket: session })
+        .pipe(
+          Effect.provideContext(through(executor(Stream.make("not-json")))),
+          Effect.provide(fixedResponse("")),
+          Effect.flip,
+        )
       expect(yield* Ref.get(commits)).toBe(1)
 
       yield* ai
-        .stream(request, { webSocket: executor(Stream.fromArray(frames)) })
-        .pipe(Stream.take(1), Stream.runDrain, Effect.provide(fixedResponse("")))
+        .stream(request, { webSocket: session })
+        .pipe(
+          Stream.take(1),
+          Stream.runDrain,
+          Effect.provideContext(through(executor(Stream.fromArray(frames)))),
+          Effect.provide(fixedResponse("")),
+        )
       expect(yield* Ref.get(commits)).toBe(1)
     }),
   )
@@ -1125,8 +1136,13 @@ describe("WebSocket channel execution", () => {
           }),
       }
       const fiber = yield* ai
-        .stream(request, { webSocket: executor })
-        .pipe(Stream.runDrain, Effect.provide(fixedResponse("")), Effect.forkChild({ startImmediately: true }))
+        .stream(request, { webSocket: session })
+        .pipe(
+          Stream.runDrain,
+          Effect.provideContext(through(executor)),
+          Effect.provide(fixedResponse("")),
+          Effect.forkChild({ startImmediately: true }),
+        )
 
       yield* Deferred.await(started)
       yield* Fiber.interrupt(fiber)

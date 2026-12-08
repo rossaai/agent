@@ -6,6 +6,7 @@ import { OpenAI } from "../../src/providers/openai.js"
 import { testEffect } from "../lib/effect.js"
 import { fixedResponse } from "../lib/http.js"
 import { generateResponse } from "../lib/response.js"
+import { session, through } from "../lib/websocket.js"
 
 testEffect(fixedResponse("unexpected HTTP fallback")).effect(
   "WebSocket responses preserve compaction options and replay state",
@@ -39,13 +40,17 @@ testEffect(fixedResponse("unexpected HTTP fallback")).effect(
         prompt: "hello",
         native: { contextManagement: [{ type: "compaction", compactThreshold: 100000 }] },
       })
-      const first = yield* generateResponse(request, { webSocket })
+      const first = yield* generateResponse(request, { webSocket: session }).pipe(
+        Effect.provideContext(through(webSocket)),
+      )
       expect(first.message.content).toHaveLength(1)
       expect(first.message.content[0]?.type).toBe("compaction")
-      yield* ai.generate(
-        { ...request, messages: [...request.messages, first.message, Message.user("continue")] },
-        { webSocket },
-      )
+      yield* ai
+        .generate(
+          { ...request, messages: [...request.messages, first.message, Message.user("continue")] },
+          { webSocket: session },
+        )
+        .pipe(Effect.provideContext(through(webSocket)))
       expect(sent).toHaveLength(2)
     }),
 )

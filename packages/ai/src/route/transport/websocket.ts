@@ -424,17 +424,7 @@ export const makeDirect = (connector: WebSocketConnector): WebSocketChannelExecu
     }),
 })
 
-export const direct: Effect.Effect<WebSocketChannelExecutor, never, Socket.WebSocketConstructor> = Effect.gen(
-  function* () {
-    const constructor = yield* Socket.WebSocketConstructor
-    return makeDirect({
-      open: (input) => open(input).pipe(Effect.provideService(Socket.WebSocketConstructor, constructor)),
-    })
-  },
-)
-
 export const WebSocketTransport = {
-  direct,
   makeDirect,
   open,
   fromWebSocket,
