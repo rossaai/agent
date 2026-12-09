@@ -206,6 +206,9 @@ export function work(input: { readonly socket: string; readonly log: (message: s
       state.held = false
       clearInterval(state.refresh)
       void call("DELETE")
+      // ROSSA's server takes its 10 second task again when it answers a request of this run. This process had the
+      // run the whole time, so that task would only keep the Sprite awake after the work is parked or done.
+      void takeOver()
     }, delay)
   }
 
