@@ -11,6 +11,7 @@ import { RossaEnv } from "./env.js"
 
 const SPRITE_SOCKET = "/.sprite/api.sock"
 const SPRITE_TASK = "http://sprite/v1/tasks/rossa-agent"
+const SERVER_TURN_TASK = "http://sprite/v1/tasks/rossa-turn"
 const TASK_REFRESH_MS = 60_000
 // After a park the Sprite may freeze soon; after the last execution ends ROSSA's server needs time to store and send
 // its last events before it takes its own task.
@@ -115,13 +116,20 @@ export function work(input: { readonly socket: string; readonly log: (message: s
         input.log("failed to update the Sprite task", cause)
       })
 
+  // ROSSA's server holds this task from the moment it creates a run until this process holds its own.
+  const takeOver = () =>
+    fetch(SERVER_TURN_TASK, { method: "DELETE", unix: input.socket }).then(
+      () => undefined,
+      () => undefined,
+    )
+
   const hold = () => {
     clearTimeout(state.release)
     state.release = undefined
     if (state.held) return Promise.resolve()
     state.held = true
     state.refresh = setInterval(() => void call("PUT"), TASK_REFRESH_MS)
-    return call("PUT")
+    return call("PUT").then(takeOver)
   }
 
   const update = (delay: number) => {
