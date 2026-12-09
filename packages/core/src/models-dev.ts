@@ -19,6 +19,7 @@ import { Variant } from "./variant.js"
 import { KV } from "./kv.js"
 import { bundled } from "./models-dev/bundled.js"
 import { isV1, toV2 } from "./models-dev/v1.js"
+import { RossaCatalog } from "./rossa/catalog.js"
 
 // Only the fields rossa reads are decoded. Unknown keys are ignored, and a model that
 // doesn't match is skipped rather than failing the whole catalog.
@@ -691,7 +692,8 @@ export class Service extends Context.Service<Service, Interface>()("@rossa-agent
 
 const Catalog = Schema.Record(Schema.String, Schema.Unknown)
 const CatalogJson = Schema.fromJsonString(Catalog)
-const decodeCatalog = (text: string) => Schema.decodeUnknownEffect(CatalogJson)(text)
+const decodeCatalog = (text: string) =>
+  Schema.decodeUnknownEffect(CatalogJson)(RossaCatalog.text(text)).pipe(Effect.map(RossaCatalog.omit))
 const CacheMeta = Schema.Struct({
   updatedAt: Schema.Number,
   digest: Schema.optional(Schema.String),

@@ -355,7 +355,8 @@ describe("PluginSupervisor", () => {
         )
         const status = (id: string) => inventory.find((plugin) => plugin.id === id)?.state.status
         expect(status("rossa.config.policy")).toBe("active")
-        expect(status("rossa.provider.rossa")).toBe("active")
+        // ROSSA does not register the upstream Console plugin.
+        expect(status("rossa.provider.rossa")).toBeUndefined()
         // Removals still apply to everything else, including instance and builtin plugins.
         expect(status("rossa.config.agent")).toBeUndefined()
         expect(inventory.some((plugin) => plugin.id === id)).toBe(targets[0] !== "*")

@@ -120,7 +120,6 @@ import { ProviderPlugins } from "./provider.js"
 import { DynamicProviderPlugin } from "./provider/dynamic.js"
 import { RossaPlugin } from "./provider/rossa.js"
 import { WebSearchPlugins } from "./websearch/index.js"
-import { SkillPlugin } from "./skill.js"
 import { McpSkillPlugin } from "./mcp-skill.js"
 import { VcsHgPlugin } from "./vcs/hg.js"
 import { ToolInputRepairPlugin } from "./tool-input-repair.js"
@@ -219,7 +218,7 @@ const pre = [
   PlanPlugin.Plugin,
   CommandPlugin.Plugin,
   GoalPlugin.Plugin,
-  SkillPlugin.Plugin,
+  // ROSSA: the built-in skills describe upstream's documentation and issue tracker, so they are not registered.
   VcsHgPlugin.Plugin,
   ModelsDevPlugin,
   ...ProviderPlugins,
