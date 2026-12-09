@@ -1,24 +1,24 @@
 import { describe, expect } from "bun:test"
 import path from "node:path"
-import { Document, Event, Info, type Entry } from "@opencode/schema/config"
-import { ConfigPolicy } from "@opencode/schema/config/policy"
-import { Permission } from "@opencode/core/permission"
-import { Config } from "@opencode/core/config"
-import { Environment, makeMemoryDriver } from "@opencode/core/environment/index"
-import { Integration } from "@opencode/core/integration"
-import { Machines } from "@opencode/core/machine/machines"
-import { Workspace } from "@opencode/core/workspace"
-import { ConfigPolicyPlugin } from "@opencode/core/config/plugin/policy"
-import { ManagedPolicy } from "@opencode/core/managed-policy"
-import { Bus } from "@opencode/core/bus"
-import { Plugin } from "@opencode/core/plugin"
-import { PluginHost } from "@opencode/core/plugin/host"
-import { Provider } from "@opencode/core/provider"
-import { Credential } from "@opencode/core/credential"
-import { ConfigIntegration } from "@opencode/core/config/integration"
-import { WebSearch } from "@opencode/core/websearch"
-import { WebSearchExa } from "@opencode/core/plugin/websearch/exa"
-import { WebSearchTinyFish } from "@opencode/core/plugin/websearch/tinyfish"
+import { Document, Event, Info, type Entry } from "@rossa-agent/schema/config"
+import { ConfigPolicy } from "@rossa-agent/schema/config/policy"
+import { Permission } from "@rossa-agent/core/permission"
+import { Config } from "@rossa-agent/core/config"
+import { Environment, makeMemoryDriver } from "@rossa-agent/core/environment/index"
+import { Integration } from "@rossa-agent/core/integration"
+import { Machines } from "@rossa-agent/core/machine/machines"
+import { Workspace } from "@rossa-agent/core/workspace"
+import { ConfigPolicyPlugin } from "@rossa-agent/core/config/plugin/policy"
+import { ManagedPolicy } from "@rossa-agent/core/managed-policy"
+import { Bus } from "@rossa-agent/core/bus"
+import { Plugin } from "@rossa-agent/core/plugin"
+import { PluginHost } from "@rossa-agent/core/plugin/host"
+import { Provider } from "@rossa-agent/core/provider"
+import { Credential } from "@rossa-agent/core/credential"
+import { ConfigIntegration } from "@rossa-agent/core/config/integration"
+import { WebSearch } from "@rossa-agent/core/websearch"
+import { WebSearchExa } from "@rossa-agent/core/plugin/websearch/exa"
+import { WebSearchTinyFish } from "@rossa-agent/core/plugin/websearch/tinyfish"
 import { Effect, Schema } from "effect"
 import { FetchHttpClient } from "effect/http"
 import { waitUntil } from "../lib/eventually"
@@ -53,9 +53,9 @@ const orgID = "org_01M3CAP8H43Z49CER6NT0Y3ZF1"
 const lockdown = () =>
   document(
     integration("integration.connect", "deny", "*"),
-    integration("integration.connect", "allow", "opencode"),
+    integration("integration.connect", "allow", "rossa"),
     integration("integration.use", "deny", "*"),
-    integration("integration.use", "allow", `opencode#${orgID}`),
+    integration("integration.use", "allow", `rossa#${orgID}`),
   )
 
 const consoleCredential = (org: string) =>
@@ -280,16 +280,16 @@ describe("ConfigPolicyPlugin.Plugin", () => {
       yield* catalog.transform((catalog) => {
         catalog.update(Provider.ID.openai, () => {})
         catalog.update(Provider.ID.anthropic, () => {})
-        catalog.update(Provider.ID.opencode, () => {})
+        catalog.update(Provider.ID.rossa, () => {})
       })
       yield* addPlugin([
-        organizationPolicy([provider("deny", "*"), provider("allow", "opencode")]),
+        organizationPolicy([provider("deny", "*"), provider("allow", "rossa")]),
         document(provider("allow", "anthropic")),
       ])
 
       expect(yield* catalog.get(Provider.ID.anthropic)).toBeUndefined()
       expect(yield* catalog.get(Provider.ID.openai)).toBeUndefined()
-      expect(yield* catalog.get(Provider.ID.opencode)).toBeDefined()
+      expect(yield* catalog.get(Provider.ID.rossa)).toBeDefined()
     }),
   )
 
@@ -325,16 +325,16 @@ describe("ConfigPolicyPlugin.Plugin", () => {
       const bus = yield* Bus.Service
       const test = yield* Config.Test
       const host = yield* PluginHost.make(yield* Plugin.Service, "test")
-      const opencode = Integration.ID.make("opencode")
+      const rossa = Integration.ID.make("rossa")
       yield* catalog.transform((catalog) => catalog.update(Provider.ID.openai, () => {}))
       yield* ConfigPolicyPlugin.Plugin.effect(host)
       expect(yield* catalog.get(Provider.ID.openai)).toBeDefined()
 
-      yield* test.integration?.(opencode, organizationPolicy([provider("deny", "openai")])) ?? Effect.void
+      yield* test.integration?.(rossa, organizationPolicy([provider("deny", "openai")])) ?? Effect.void
       yield* bus.publish(Event.Updated, {})
       yield* waitUntil(catalog.get(Provider.ID.openai).pipe(Effect.map((provider) => provider === undefined)))
 
-      yield* test.integration?.(opencode, undefined) ?? Effect.void
+      yield* test.integration?.(rossa, undefined) ?? Effect.void
       yield* bus.publish(Event.Updated, {})
       yield* waitUntil(catalog.get(Provider.ID.openai).pipe(Effect.map((provider) => provider !== undefined)))
     }).pipe(Effect.provide(Config.testLayer())),
@@ -354,25 +354,25 @@ describe("integration policy", () => {
         execute: () => Effect.succeed([]),
       })
       yield* catalog.transform((catalog) => {
-        // The signed-out free tier enables OpenCode without any connection.
-        catalog.update(Provider.ID.opencode, (provider) => {
+        // The signed-out free tier enables ROSSA without any connection.
+        catalog.update(Provider.ID.rossa, (provider) => {
           provider.activation = "enabled"
         })
         // An env API key: Anthropic's integration with no account.
         catalog.update(Provider.ID.anthropic, (provider) => {
           provider.activation = "enabled"
         })
-        // A provider authored in opencode.json.
+        // A provider authored in agent.json.
         catalog.update(Provider.ID.make("my-llm"), (provider) => {
           provider.activation = "enabled"
         })
         // A provider the Console organization supplies.
         catalog.update(Provider.ID.make("acme-gateway"), (provider) => {
-          provider.integrationID = Integration.ID.make("opencode")
+          provider.integrationID = Integration.ID.make("rossa")
         })
       })
       yield* websearch.transform((editor) => {
-        editor.add(search("opencode"))
+        editor.add(search("rossa"))
         editor.add(search("exa"))
       })
       yield* ConfigPolicyPlugin.Plugin.effect(host)
@@ -387,16 +387,16 @@ describe("integration policy", () => {
 
       // A personal Console account is a different account of the same integration.
       const personal = yield* credentials.create({
-        integrationID: Integration.ID.make("opencode"),
+        integrationID: Integration.ID.make("rossa"),
         value: consoleCredential("org_personal"),
       })
       expect(yield* available()).toEqual([])
 
       // Only the required organization's connection works, and with it everything that organization supplies.
-      yield* credentials.create({ integrationID: Integration.ID.make("opencode"), value: consoleCredential(orgID) })
+      yield* credentials.create({ integrationID: Integration.ID.make("rossa"), value: consoleCredential(orgID) })
       yield* waitUntil(available().pipe(Effect.map((ids) => ids.length > 0)))
-      expect(yield* available()).toEqual(["acme-gateway", "opencode"])
-      expect(yield* searches()).toEqual(["opencode"])
+      expect(yield* available()).toEqual(["acme-gateway", "rossa"])
+      expect(yield* searches()).toEqual(["rossa"])
 
       // Switching back to the personal account revokes it again.
       yield* credentials.activate(personal.id)
@@ -410,23 +410,23 @@ describe("integration policy", () => {
       const catalog = yield* Provider.Service
       const credentials = yield* Credential.Service
       yield* credentials.create({
-        integrationID: Integration.ID.make("opencode"),
+        integrationID: Integration.ID.make("rossa"),
         value: consoleCredential("org_other"),
       })
       yield* catalog.transform((catalog) => {
-        catalog.update(Provider.ID.opencode, () => {})
+        catalog.update(Provider.ID.rossa, () => {})
         catalog.update(Provider.ID.anthropic, () => {})
       })
       yield* addPlugin([
         document(
           integration("integration.use", "deny", "*"),
           integration("integration.use", "allow", "anthropic"),
-          integration("integration.use", "allow", "opencode"),
+          integration("integration.use", "allow", "rossa"),
         ),
       ])
       expect(yield* catalog.get(Provider.ID.anthropic)).toBeDefined()
-      // `opencode` names only account-less use; a connected account needs `opencode#*` or its own ID.
-      expect(yield* catalog.get(Provider.ID.opencode)).toBeUndefined()
+      // `agent` names only account-less use; a connected account needs `rossa#*` or its own ID.
+      expect(yield* catalog.get(Provider.ID.rossa)).toBeUndefined()
     }),
   )
 
@@ -452,13 +452,13 @@ describe("integration policy", () => {
             type: "document",
             integrationID: origin,
             info: decode({
-              providers: { "acme-gateway": { package: "@opencode/ai/providers/openai-compatible", models: {} } },
+              providers: { "acme-gateway": { package: "@rossa-agent/ai/providers/openai-compatible", models: {} } },
             }),
           }),
           new Document({
             type: "document",
             info: decode({
-              providers: { "my-llm": { package: "@opencode/ai/providers/openai-compatible", models: {} } },
+              providers: { "my-llm": { package: "@rossa-agent/ai/providers/openai-compatible", models: {} } },
             }),
           }),
         ])

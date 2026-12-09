@@ -1,23 +1,23 @@
 import { expect } from "bun:test"
-import { Agent } from "@opencode/core/agent"
-import { Automation } from "@opencode/core/automation"
-import { AutomationTable } from "@opencode/core/automation/sql"
-import { Bus } from "@opencode/core/bus"
-import { Database } from "@opencode/core/database/database"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { Instance } from "@opencode/core/instance/service"
-import { Permission } from "@opencode/core/permission"
-import { PersistentPty } from "@opencode/core/persistent-pty"
-import { PluginHooks } from "@opencode/core/plugin/hooks"
-import { Session } from "@opencode/core/session"
-import { SessionEvent } from "@opencode/core/session/event"
-import { SessionExecution } from "@opencode/core/session/execution"
-import { SessionMessage } from "@opencode/core/session/message"
-import { SessionInboxTable } from "@opencode/core/session/sql"
-import { AbsolutePath } from "@opencode/schema/schema"
-import { Tool } from "@opencode/schema/tool"
-import { Workspace } from "@opencode/core/workspace"
-import { LayerNode } from "@opencode/util/effect/layer-node"
+import { Agent } from "@rossa-agent/core/agent"
+import { Automation } from "@rossa-agent/core/automation"
+import { AutomationTable } from "@rossa-agent/core/automation/sql"
+import { Bus } from "@rossa-agent/core/bus"
+import { Database } from "@rossa-agent/core/database/database"
+import { AppNodeBuilder } from "@rossa-agent/core/effect/app-node-builder"
+import { Instance } from "@rossa-agent/core/instance/service"
+import { Permission } from "@rossa-agent/core/permission"
+import { PersistentPty } from "@rossa-agent/core/persistent-pty"
+import { PluginHooks } from "@rossa-agent/core/plugin/hooks"
+import { Session } from "@rossa-agent/core/session"
+import { SessionEvent } from "@rossa-agent/core/session/event"
+import { SessionExecution } from "@rossa-agent/core/session/execution"
+import { SessionMessage } from "@rossa-agent/core/session/message"
+import { SessionInboxTable } from "@rossa-agent/core/session/sql"
+import { AbsolutePath } from "@rossa-agent/schema/schema"
+import { Tool } from "@rossa-agent/schema/tool"
+import { Workspace } from "@rossa-agent/core/workspace"
+import { LayerNode } from "@rossa-agent/util/effect/layer-node"
 import { eq } from "drizzle-orm"
 import { Clock, Effect, Fiber, Layer, Schedule } from "effect"
 import { rm } from "node:fs/promises"
@@ -44,7 +44,7 @@ it.live("approves the fixed command once and records a failed exit without wakin
   Effect.gen(function* () {
     const directory = AbsolutePath.make((yield* tmpdirScoped()).path)
     yield* Effect.promise(() =>
-      Bun.write(path.join(directory, "opencode.json"), JSON.stringify({ permission: { shell: "ask" } })),
+      Bun.write(path.join(directory, "agent.json"), JSON.stringify({ permission: { shell: "ask" } })),
     )
     const sessions = yield* Session.Service
     const session = yield* sessions.create({ location: { directory } })
@@ -140,7 +140,7 @@ it.live("reports a manual shell run as running until its command exits", () =>
 it.live("pauses a command whose session becomes confined to a workspace environment", () =>
   Effect.gen(function* () {
     const directory = AbsolutePath.make((yield* tmpdirScoped()).path)
-    yield* Effect.promise(() => Bun.write(path.join(directory, "opencode.json"), JSON.stringify({ automations: true })))
+    yield* Effect.promise(() => Bun.write(path.join(directory, "agent.json"), JSON.stringify({ automations: true })))
     const sessions = yield* Session.Service
     const session = yield* sessions.create({
       location: { directory },
@@ -181,7 +181,7 @@ it.live("uses the saved location after the creating session moves and pauses if 
   Effect.gen(function* () {
     const directory = AbsolutePath.make((yield* tmpdirScoped()).path)
     const destination = AbsolutePath.make((yield* tmpdirScoped()).path)
-    yield* Effect.promise(() => Bun.write(path.join(directory, "opencode.json"), JSON.stringify({ automations: true })))
+    yield* Effect.promise(() => Bun.write(path.join(directory, "agent.json"), JSON.stringify({ automations: true })))
     const sessions = yield* Session.Service
     const session = yield* sessions.create({
       location: { directory },
@@ -249,7 +249,7 @@ it.live("rejects a shell action that changes to a denied external directory", ()
     const directory = AbsolutePath.make((yield* tmpdirScoped()).path)
     yield* Effect.promise(() =>
       Bun.write(
-        path.join(directory, "opencode.json"),
+        path.join(directory, "agent.json"),
         JSON.stringify({
           permission: { shell: "allow", external_directory: "deny" },
         }),
@@ -293,7 +293,7 @@ it.live("scheduled code uses session capabilities after one-time approval", () =
     const directory = AbsolutePath.make((yield* tmpdirScoped()).path)
     yield* Effect.promise(() =>
       Bun.write(
-        path.join(directory, "opencode.json"),
+        path.join(directory, "agent.json"),
         JSON.stringify({
           experimental: { full_codemode: true },
           permission: {

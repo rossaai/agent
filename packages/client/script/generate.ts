@@ -1,5 +1,5 @@
 import { NodeFileSystem } from "@effect/platform-node"
-import { compile, emitEffectImported, emitEffectShape, emitPromise, write } from "@opencode/httpapi-codegen"
+import { compile, emitEffectImported, emitEffectShape, emitPromise, write } from "@rossa-agent/httpapi-codegen"
 import {
   ClientApi,
   clientNamespace,
@@ -7,53 +7,53 @@ import {
   effectOmitEndpoints,
   groupNames,
   promiseOmitEndpoints,
-} from "@opencode/protocol/client"
-import { Agent } from "@opencode/schema/agent"
-import { Artifact } from "@opencode/schema/artifact"
-import { Automation } from "@opencode/schema/automation"
-import { BlobStore } from "@opencode/schema/blob-store"
-import { Command } from "@opencode/schema/command"
-import { Config } from "@opencode/schema/config"
-import { Credential } from "@opencode/schema/credential"
-import { Event } from "@opencode/schema/event"
-import { EventLog } from "@opencode/schema/event-log"
-import { FileDiff } from "@opencode/schema/file-diff"
-import { FileSystem } from "@opencode/schema/filesystem"
-import { Form } from "@opencode/schema/form"
-import { Generate } from "@opencode/schema/generate"
-import { Instruction } from "@opencode/schema/instruction"
-import { InstructionEntry } from "@opencode/schema/instruction-entry"
-import { Integration } from "@opencode/schema/integration"
-import { Job } from "@opencode/schema/job"
-import { Location } from "@opencode/schema/location"
-import { Mcp } from "@opencode/schema/mcp"
-import { Model } from "@opencode/schema/model"
-import { Money } from "@opencode/schema/money"
-import { Permission } from "@opencode/schema/permission"
-import { PermissionSaved } from "@opencode/schema/permission-saved"
-import { Plugin } from "@opencode/schema/plugin"
-import { Project } from "@opencode/schema/project"
-import { Worktree } from "@opencode/schema/worktree"
-import { AgentAttachment, FileAttachment, Prompt, PromptMention } from "@opencode/schema/prompt"
-import { PromptInput } from "@opencode/schema/prompt-input"
-import { Provider } from "@opencode/schema/provider"
-import { Pty } from "@opencode/schema/pty"
-import { Push } from "@opencode/schema/push"
-import { PtyTicket } from "@opencode/schema/pty-ticket"
-import { Question } from "@opencode/schema/question"
-import { Reference } from "@opencode/schema/reference"
-import { AbsolutePath, RelativePath } from "@opencode/schema/schema"
-import { Session } from "@opencode/schema/session"
-import { SessionContextUsage } from "@opencode/schema/session-context-usage"
-import { SessionMessage } from "@opencode/schema/session-message"
-import { SessionInbox } from "@opencode/schema/session-inbox"
-import { Shell } from "@opencode/schema/shell"
-import { Skill } from "@opencode/schema/skill"
-import { Snapshot } from "@opencode/schema/snapshot"
-import { UsageLimits } from "@opencode/schema/usage-limits"
-import { Vcs } from "@opencode/schema/vcs"
-import { WebSearch } from "@opencode/schema/websearch"
-import { Workspace } from "@opencode/schema/workspace"
+} from "@rossa-agent/protocol/client"
+import { Agent } from "@rossa-agent/schema/agent"
+import { Artifact } from "@rossa-agent/schema/artifact"
+import { Automation } from "@rossa-agent/schema/automation"
+import { BlobStore } from "@rossa-agent/schema/blob-store"
+import { Command } from "@rossa-agent/schema/command"
+import { Config } from "@rossa-agent/schema/config"
+import { Credential } from "@rossa-agent/schema/credential"
+import { Event } from "@rossa-agent/schema/event"
+import { EventLog } from "@rossa-agent/schema/event-log"
+import { FileDiff } from "@rossa-agent/schema/file-diff"
+import { FileSystem } from "@rossa-agent/schema/filesystem"
+import { Form } from "@rossa-agent/schema/form"
+import { Generate } from "@rossa-agent/schema/generate"
+import { Instruction } from "@rossa-agent/schema/instruction"
+import { InstructionEntry } from "@rossa-agent/schema/instruction-entry"
+import { Integration } from "@rossa-agent/schema/integration"
+import { Job } from "@rossa-agent/schema/job"
+import { Location } from "@rossa-agent/schema/location"
+import { Mcp } from "@rossa-agent/schema/mcp"
+import { Model } from "@rossa-agent/schema/model"
+import { Money } from "@rossa-agent/schema/money"
+import { Permission } from "@rossa-agent/schema/permission"
+import { PermissionSaved } from "@rossa-agent/schema/permission-saved"
+import { Plugin } from "@rossa-agent/schema/plugin"
+import { Project } from "@rossa-agent/schema/project"
+import { Worktree } from "@rossa-agent/schema/worktree"
+import { AgentAttachment, FileAttachment, Prompt, PromptMention } from "@rossa-agent/schema/prompt"
+import { PromptInput } from "@rossa-agent/schema/prompt-input"
+import { Provider } from "@rossa-agent/schema/provider"
+import { Pty } from "@rossa-agent/schema/pty"
+import { Push } from "@rossa-agent/schema/push"
+import { PtyTicket } from "@rossa-agent/schema/pty-ticket"
+import { Question } from "@rossa-agent/schema/question"
+import { Reference } from "@rossa-agent/schema/reference"
+import { AbsolutePath, RelativePath } from "@rossa-agent/schema/schema"
+import { Session } from "@rossa-agent/schema/session"
+import { SessionContextUsage } from "@rossa-agent/schema/session-context-usage"
+import { SessionMessage } from "@rossa-agent/schema/session-message"
+import { SessionInbox } from "@rossa-agent/schema/session-inbox"
+import { Shell } from "@rossa-agent/schema/shell"
+import { Skill } from "@rossa-agent/schema/skill"
+import { Snapshot } from "@rossa-agent/schema/snapshot"
+import { UsageLimits } from "@rossa-agent/schema/usage-limits"
+import { Vcs } from "@rossa-agent/schema/vcs"
+import { WebSearch } from "@rossa-agent/schema/websearch"
+import { Workspace } from "@rossa-agent/schema/workspace"
 import { Effect, Schema } from "effect"
 import { fileURLToPath } from "url"
 
@@ -70,57 +70,57 @@ const effectContract = compile(ClientApi, {
   aliases: deprecatedClientPaths,
 })
 const effectTypeReferences = [
-  ...namespaceTypes("Agent", "@opencode/schema/agent", Agent),
-  ...namespaceTypes("Artifact", "@opencode/schema/artifact", Artifact),
-  ...namespaceTypes("BlobStore", "@opencode/schema/blob-store", BlobStore),
-  ...namespaceTypes("Automation", "@opencode/schema/automation", Automation),
-  ...namespaceTypes("Command", "@opencode/schema/command", Command),
-  ...namespaceTypes("Config", "@opencode/schema/config", Config),
-  ...namespaceTypes("Credential", "@opencode/schema/credential", Credential),
-  ...namespaceTypes("Event", "@opencode/schema/event", Event),
-  ...namespaceTypes("EventLog", "@opencode/schema/event-log", EventLog),
-  ...namespaceTypes("FileDiff", "@opencode/schema/file-diff", FileDiff),
-  ...namespaceTypes("FileSystem", "@opencode/schema/filesystem", FileSystem),
-  ...namespaceTypes("Form", "@opencode/schema/form", Form),
-  ...namespaceTypes("Generate", "@opencode/schema/generate", Generate),
-  ...namespaceTypes("Instruction", "@opencode/schema/instruction", Instruction),
-  ...namespaceTypes("InstructionEntry", "@opencode/schema/instruction-entry", InstructionEntry),
-  ...namespaceTypes("Integration", "@opencode/schema/integration", Integration),
-  ...namespaceTypes("Job", "@opencode/schema/job", Job),
-  typeReference("Location.PublicRef", "@opencode/schema/location", Location.PublicRef),
-  typeReference("Location.PublicInfo", "@opencode/schema/location", Location.PublicInfo),
-  ...namespaceTypes("Mcp", "@opencode/schema/mcp", Mcp),
-  ...namespaceTypes("Model", "@opencode/schema/model", Model),
-  ...namespaceTypes("Money", "@opencode/schema/money", Money),
-  ...namespaceTypes("Permission", "@opencode/schema/permission", Permission),
-  ...namespaceTypes("PermissionSaved", "@opencode/schema/permission-saved", PermissionSaved),
-  ...namespaceTypes("Plugin", "@opencode/schema/plugin", Plugin),
-  ...namespaceTypes("Project", "@opencode/schema/project", Project),
-  ...namespaceTypes("Worktree", "@opencode/schema/worktree", Worktree),
-  ...namespaceTypes("PromptInput", "@opencode/schema/prompt-input", PromptInput),
-  ...namespaceTypes("Provider", "@opencode/schema/provider", Provider),
-  ...namespaceTypes("Pty", "@opencode/schema/pty", Pty),
-  ...namespaceTypes("Push", "@opencode/schema/push", Push),
-  ...namespaceTypes("PtyTicket", "@opencode/schema/pty-ticket", PtyTicket),
-  ...namespaceTypes("Question", "@opencode/schema/question", Question),
-  ...namespaceTypes("Reference", "@opencode/schema/reference", Reference),
-  ...namespaceTypes("Session", "@opencode/schema/session", Session),
-  ...namespaceTypes("SessionContextUsage", "@opencode/schema/session-context-usage", SessionContextUsage),
-  ...namespaceTypes("SessionMessage", "@opencode/schema/session-message", SessionMessage),
-  ...namespaceTypes("SessionInbox", "@opencode/schema/session-inbox", SessionInbox),
-  ...namespaceTypes("Shell", "@opencode/schema/shell", Shell),
-  ...namespaceTypes("Skill", "@opencode/schema/skill", Skill),
-  ...namespaceTypes("Snapshot", "@opencode/schema/snapshot", Snapshot),
-  ...namespaceTypes("UsageLimits", "@opencode/schema/usage-limits", UsageLimits),
-  ...namespaceTypes("Vcs", "@opencode/schema/vcs", Vcs),
-  ...namespaceTypes("WebSearch", "@opencode/schema/websearch", WebSearch),
-  ...namespaceTypes("Workspace", "@opencode/schema/workspace", Workspace),
-  typeReference("Prompt", "@opencode/schema/prompt", Prompt),
-  typeReference("PromptMention", "@opencode/schema/prompt", PromptMention),
-  typeReference("FileAttachment", "@opencode/schema/prompt", FileAttachment),
-  typeReference("AgentAttachment", "@opencode/schema/prompt", AgentAttachment),
-  typeReference("AbsolutePath", "@opencode/schema/schema", AbsolutePath),
-  typeReference("RelativePath", "@opencode/schema/schema", RelativePath),
+  ...namespaceTypes("Agent", "@rossa-agent/schema/agent", Agent),
+  ...namespaceTypes("Artifact", "@rossa-agent/schema/artifact", Artifact),
+  ...namespaceTypes("BlobStore", "@rossa-agent/schema/blob-store", BlobStore),
+  ...namespaceTypes("Automation", "@rossa-agent/schema/automation", Automation),
+  ...namespaceTypes("Command", "@rossa-agent/schema/command", Command),
+  ...namespaceTypes("Config", "@rossa-agent/schema/config", Config),
+  ...namespaceTypes("Credential", "@rossa-agent/schema/credential", Credential),
+  ...namespaceTypes("Event", "@rossa-agent/schema/event", Event),
+  ...namespaceTypes("EventLog", "@rossa-agent/schema/event-log", EventLog),
+  ...namespaceTypes("FileDiff", "@rossa-agent/schema/file-diff", FileDiff),
+  ...namespaceTypes("FileSystem", "@rossa-agent/schema/filesystem", FileSystem),
+  ...namespaceTypes("Form", "@rossa-agent/schema/form", Form),
+  ...namespaceTypes("Generate", "@rossa-agent/schema/generate", Generate),
+  ...namespaceTypes("Instruction", "@rossa-agent/schema/instruction", Instruction),
+  ...namespaceTypes("InstructionEntry", "@rossa-agent/schema/instruction-entry", InstructionEntry),
+  ...namespaceTypes("Integration", "@rossa-agent/schema/integration", Integration),
+  ...namespaceTypes("Job", "@rossa-agent/schema/job", Job),
+  typeReference("Location.PublicRef", "@rossa-agent/schema/location", Location.PublicRef),
+  typeReference("Location.PublicInfo", "@rossa-agent/schema/location", Location.PublicInfo),
+  ...namespaceTypes("Mcp", "@rossa-agent/schema/mcp", Mcp),
+  ...namespaceTypes("Model", "@rossa-agent/schema/model", Model),
+  ...namespaceTypes("Money", "@rossa-agent/schema/money", Money),
+  ...namespaceTypes("Permission", "@rossa-agent/schema/permission", Permission),
+  ...namespaceTypes("PermissionSaved", "@rossa-agent/schema/permission-saved", PermissionSaved),
+  ...namespaceTypes("Plugin", "@rossa-agent/schema/plugin", Plugin),
+  ...namespaceTypes("Project", "@rossa-agent/schema/project", Project),
+  ...namespaceTypes("Worktree", "@rossa-agent/schema/worktree", Worktree),
+  ...namespaceTypes("PromptInput", "@rossa-agent/schema/prompt-input", PromptInput),
+  ...namespaceTypes("Provider", "@rossa-agent/schema/provider", Provider),
+  ...namespaceTypes("Pty", "@rossa-agent/schema/pty", Pty),
+  ...namespaceTypes("Push", "@rossa-agent/schema/push", Push),
+  ...namespaceTypes("PtyTicket", "@rossa-agent/schema/pty-ticket", PtyTicket),
+  ...namespaceTypes("Question", "@rossa-agent/schema/question", Question),
+  ...namespaceTypes("Reference", "@rossa-agent/schema/reference", Reference),
+  ...namespaceTypes("Session", "@rossa-agent/schema/session", Session),
+  ...namespaceTypes("SessionContextUsage", "@rossa-agent/schema/session-context-usage", SessionContextUsage),
+  ...namespaceTypes("SessionMessage", "@rossa-agent/schema/session-message", SessionMessage),
+  ...namespaceTypes("SessionInbox", "@rossa-agent/schema/session-inbox", SessionInbox),
+  ...namespaceTypes("Shell", "@rossa-agent/schema/shell", Shell),
+  ...namespaceTypes("Skill", "@rossa-agent/schema/skill", Skill),
+  ...namespaceTypes("Snapshot", "@rossa-agent/schema/snapshot", Snapshot),
+  ...namespaceTypes("UsageLimits", "@rossa-agent/schema/usage-limits", UsageLimits),
+  ...namespaceTypes("Vcs", "@rossa-agent/schema/vcs", Vcs),
+  ...namespaceTypes("WebSearch", "@rossa-agent/schema/websearch", WebSearch),
+  ...namespaceTypes("Workspace", "@rossa-agent/schema/workspace", Workspace),
+  typeReference("Prompt", "@rossa-agent/schema/prompt", Prompt),
+  typeReference("PromptMention", "@rossa-agent/schema/prompt", PromptMention),
+  typeReference("FileAttachment", "@rossa-agent/schema/prompt", FileAttachment),
+  typeReference("AgentAttachment", "@rossa-agent/schema/prompt", AgentAttachment),
+  typeReference("AbsolutePath", "@rossa-agent/schema/schema", AbsolutePath),
+  typeReference("RelativePath", "@rossa-agent/schema/schema", RelativePath),
 ]
 
 await Effect.runPromise(
@@ -145,8 +145,8 @@ await Effect.runPromise(
           typeReferences: effectTypeReferences,
           outputTypes: {
             "event.subscribe": {
-              name: "OpenCodeEvent",
-              import: 'import type { OpenCodeEvent } from "@opencode/protocol/groups/event"',
+              name: "ROSSAEvent",
+              import: 'import type { ROSSAEvent } from "@rossa-agent/protocol/groups/event"',
             },
           },
         }),

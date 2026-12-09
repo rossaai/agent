@@ -1,9 +1,9 @@
 import { createResource, onCleanup, type JSX } from "solid-js"
-import { pluginIconName, type Entry } from "@opencode/plugin/gui/host"
-import { pluralCategory } from "@opencode/ui/context/i18n"
-import { registerIcons } from "@opencode/ui/icons/registry"
-import { useTheme } from "@opencode/ui/theme/context"
-import { toaster } from "@opencode/ui/toast"
+import { pluginIconName, type Entry } from "@rossa-agent/plugin/gui/host"
+import { pluralCategory } from "@rossa-agent/ui/context/i18n"
+import { registerIcons } from "@rossa-agent/ui/icons/registry"
+import { useTheme } from "@rossa-agent/ui/theme/context"
+import { toaster } from "@rossa-agent/ui/toast"
 import { useLanguage } from "@/runtime/i18n/language"
 import { ui } from "@/runtime/plugin/ui"
 import { showToast } from "@/shell/notifications/toast"
@@ -109,7 +109,7 @@ function createLabContext(id: string, definition: Entry) {
  */
 export function createLabHostApis(platform: App["platform"]) {
   const language = useLanguage()
-  const app: App = { name: "opencode", version: "", channel: "dev", platform, packaged: false }
+  const app: App = { name: "rossa", version: "", channel: "dev", platform, packaged: false }
   // Built-ins such as the debug bar also override the direction.
   const locale: BuiltinLocale = {
     locale: language.intl,

@@ -4,9 +4,9 @@ import type {
   SessionMessageInfo,
   SessionMessageUser,
   SessionStatus,
-} from "@opencode/client/promise"
-import { useI18n } from "@opencode/ui/context/i18n"
-import { SessionTurn } from "@opencode/util/session-turn"
+} from "@rossa-agent/client/promise"
+import { useI18n } from "@rossa-agent/ui/context/i18n"
+import { SessionTurn } from "@rossa-agent/util/session-turn"
 import { Predicate } from "effect"
 import {
   For,
@@ -22,10 +22,10 @@ import {
   type Accessor,
   type JSX,
 } from "solid-js"
-import { DiffChanges } from "@opencode/ui/diff-changes"
-import { Icon } from "@opencode/ui/icon"
-import { Spring, frameLoop, prefersReducedMotion } from "@opencode/ui/motion"
-import { springStyle } from "@opencode/ui/motion/solid"
+import { DiffChanges } from "@rossa-agent/ui/diff-changes"
+import { Icon } from "@rossa-agent/ui/icon"
+import { Spring, frameLoop, prefersReducedMotion } from "@rossa-agent/ui/motion"
+import { springStyle } from "@rossa-agent/ui/motion/solid"
 import { Dynamic } from "solid-js/web"
 import type { SessionUserActions, SessionUserAttachmentReference, SessionUserComment } from "../actions"
 import { useData } from "../context"
@@ -55,7 +55,7 @@ import {
   shouldSnapUserRun,
   transitionSteerArrival,
 } from "../timeline/steer-arrival-machine"
-import { Badge } from "@opencode/ui/badge"
+import { Badge } from "@rossa-agent/ui/badge"
 import { attached } from "../components/message-file"
 import { findSourceExecute } from "./codemode"
 import { CompactionMessage, CompactionQueued } from "./compaction"

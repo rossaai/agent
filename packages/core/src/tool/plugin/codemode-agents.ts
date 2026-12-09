@@ -2,9 +2,9 @@
 
 export * as CodeModeAgentsPlugin from "./codemode-agents.js"
 
-import { ToolFailure } from "@opencode/ai/effect"
-import type { Context } from "@opencode/plugin/effect/plugin"
-import type { SessionHooks } from "@opencode/plugin/effect/session"
+import { ToolFailure } from "@rossa-agent/ai/effect"
+import type { Context } from "@rossa-agent/plugin/effect/plugin"
+import type { SessionHooks } from "@rossa-agent/plugin/effect/session"
 import { Cause, Effect, Exit, Result, type Schema, Scope } from "effect"
 import { Agent } from "../../agent.js"
 import { CodeModeAgents } from "../../codemode/agents.js"
@@ -48,7 +48,7 @@ export const SkillDescription =
   "Read before writing a Code Mode script that calls agent(), agent.start() or llm(): the full API, schemas, and patterns for fanning work out, verifying it and combining the results."
 
 export const Plugin = {
-  id: "opencode.tool.codemode-agents",
+  id: "rossa.tool.codemode-agents",
   effect: Effect.fn("CodeModeAgentsPlugin")(function* (ctx: Context) {
     if (!(yield* Flag.enabled("codemode_agents"))) return
     // Only full Code Mode resumes a script as a background job that outlives its session's turn.

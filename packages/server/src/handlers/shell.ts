@@ -1,9 +1,9 @@
-import { FileAccess } from "@opencode/core/file-access"
-import { Shell } from "@opencode/core/shell"
-import { Location } from "@opencode/core/location"
+import { FileAccess } from "@rossa-agent/core/file-access"
+import { Shell } from "@rossa-agent/core/shell"
+import { Location } from "@rossa-agent/core/location"
 import { Effect } from "effect"
 import { HttpApiBuilder, HttpApiSchema } from "effect/http-api"
-import { ServiceUnavailableError, ShellNotFoundError } from "@opencode/protocol/errors"
+import { ServiceUnavailableError, ShellNotFoundError } from "@rossa-agent/protocol/errors"
 import { Api } from "../api"
 import { response } from "../location"
 

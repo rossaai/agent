@@ -1,9 +1,9 @@
 ---
 title: "企業"
-description: "控制組織中的人員可以在 OpenCode 中使用哪些模型、供應商與整合。"
+description: "控制組織中的人員可以在 ROSSA 中使用哪些模型、供應商與整合。"
 ---
 
-使用[原則](/policies)控制 OpenCode 能在組織的機器上使用什麼。請將它們放在受管理
+使用[原則](/policies)控制 ROSSA 能在組織的機器上使用什麼。請將它們放在受管理
 設定中，讓使用者與專案無法變更。
 
 ## 部署
@@ -12,17 +12,17 @@ description: "控制組織中的人員可以在 OpenCode 中使用哪些模型�
 
 | 平台 | 檔案 |
 | --- | --- |
-| macOS | `/Library/Application Support/opencode/opencode.json` |
-| Linux | `/etc/opencode/opencode.json` |
-| Windows | `%ProgramData%\opencode\opencode.json` |
+| macOS | `/Library/Application Support/rossa-agent/agent.json` |
+| Linux | `/etc/rossa-agent/agent.json` |
+| Windows | `%ProgramData%\rossa\agent.json` |
 
-在 macOS 上，你也可以透過 MDM 將它們部署為 `ai.opencode.managed` 網域的受管理偏好設定。請參閱
+在 macOS 上，你也可以透過 MDM 將它們部署為 `ai.rossa.managed` 網域的受管理偏好設定。請參閱
 [設定位置](/config#locations)。
 
-```jsonc title="/etc/opencode/opencode.json"
+```jsonc title="/etc/rossa-agent/agent.json"
 {
-  "$schema": "https://opencode.ai/config.json",
-  "policies": [{ "action": "integration.use", "resource": "opencode", "effect": "deny" }],
+  "$schema": "https://rossa.ai/config.json",
+  "policies": [{ "action": "integration.use", "resource": "rossa", "effect": "deny" }],
 }
 ```
 
@@ -35,18 +35,18 @@ description: "控制組織中的人員可以在 OpenCode 中使用哪些模型�
 
 ```jsonc
 {
-  "policies": [{ "action": "integration.use", "resource": "opencode", "effect": "deny" }],
+  "policies": [{ "action": "integration.use", "resource": "rossa", "effect": "deny" }],
 }
 ```
 
-免費方案是沒有帳號的 `opencode` 整合。已登入的控制台帳號是 `opencode#<account>`，因此
+免費方案是沒有帳號的 `agent` 整合。已登入的控制台帳號是 `rossa#<account>`，因此
 此陳述式不會影響它們。
 
 控制台工作區也可以提供免費模型。若要封鎖它們：
 
 - 在你自己的工作區中，於控制台的「模型」分頁關閉 **Free models**。請參閱
-  [OpenCode 模型](/console/providers#opencode-models)。
-- 若要在每個帳號中隱藏免費模型，請在 OpenCode 服務上設定 `OPENCODE_DISABLE_FREE_MODELS=1`。請參閱
+  [ROSSA 模型](/console/providers#rossa-models)。
+- 若要在每個帳號中隱藏免費模型，請在 ROSSA 服務上設定 `ROSSA_AGENT_DISABLE_FREE_MODELS=1`。請參閱
   [免費模型](/models#free-models)。
 
 ## 要求使用你的控制台工作區
@@ -57,16 +57,16 @@ description: "控制組織中的人員可以在 OpenCode 中使用哪些模型�
 {
   "policies": [
     { "action": "integration.connect", "resource": "*", "effect": "deny" },
-    { "action": "integration.connect", "resource": "opencode", "effect": "allow" },
+    { "action": "integration.connect", "resource": "rossa", "effect": "allow" },
     { "action": "integration.use", "resource": "*", "effect": "deny" },
-    { "action": "integration.use", "resource": "opencode#org_01M3CAP8H43Z49CER6NT0Y3ZF1", "effect": "allow" },
+    { "action": "integration.use", "resource": "rossa#org_01M3CAP8H43Z49CER6NT0Y3ZF1", "effect": "allow" },
   ],
 }
 ```
 
-- `/connect` 只會列出 OpenCode 控制台，讓人們可以登入。
+- `/connect` 只會列出 ROSSA 控制台，讓人們可以登入。
 - 只有你的工作區可運作。免費方案、個人控制台帳號、其他組織、來自環境
-  變數的 API 金鑰，以及來自 `opencode.json` 的供應商都會被封鎖。
+  變數的 API 金鑰，以及來自 `agent.json` 的供應商都會被封鎖。
 - 你工作區的模型、MCP 伺服器與網路搜尋可運作。在控制台中變更它們，無需重新部署原則。
 
 請將 `org_01M3CAP8H43Z49CER6NT0Y3ZF1` 替換為你工作區的組織 ID。若也要在工作區中封鎖免費模型，
@@ -80,7 +80,7 @@ description: "控制組織中的人員可以在 OpenCode 中使用哪些模型�
 {
   "providers": {
     "company-ai": {
-      "package": "@opencode/ai/providers/openai-compatible",
+      "package": "@rossa-agent/ai/providers/openai-compatible",
       "settings": { "baseURL": "https://ai.company.example/v1" },
     },
   },

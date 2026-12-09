@@ -1,9 +1,9 @@
-import type { FileDiffInfo } from "@opencode/client/promise"
-import type { SessionReviewLineComment } from "@opencode/session-ui/session-review"
-import { previewSelectedLines } from "@opencode/session-ui/pierre/selection-bridge"
-import { artifactMime } from "@opencode/util/artifact"
-import { bytesToBase64 } from "@opencode/util/base64"
-import { checksum } from "@opencode/util/encode"
+import type { FileDiffInfo } from "@rossa-agent/client/promise"
+import type { SessionReviewLineComment } from "@rossa-agent/session-ui/session-review"
+import { previewSelectedLines } from "@rossa-agent/session-ui/pierre/selection-bridge"
+import { artifactMime } from "@rossa-agent/util/artifact"
+import { bytesToBase64 } from "@rossa-agent/util/base64"
+import { checksum } from "@rossa-agent/util/encode"
 import { focusManager, useQueryClient } from "@tanstack/solid-query"
 import { debounce } from "@solid-primitives/scheduled"
 import { createMemo, createSignal, on, onCleanup, untrack, type Accessor } from "solid-js"
@@ -13,7 +13,7 @@ import {
   type MountedSession,
   type SessionScreen,
   type SetupContext,
-} from "@opencode/plugin/gui"
+} from "@rossa-agent/plugin/gui"
 import type Review from "./index"
 import {
   filterRenderableDiff,

@@ -1,21 +1,21 @@
 ---
 title: "API の概要"
-description: "パーソナル API キーやサービスアカウントキーで OpenCode Console API へのリクエストを認証し、キーごとに許可する操作を指定します。"
+description: "パーソナル API キーやサービスアカウントキーで ROSSA Console API へのリクエストを認証し、キーごとに許可する操作を指定します。"
 ---
 
 Console API を使うと、スクリプトや連携機能からモデルを呼び出したり、使用量をエクスポートしたりできます。すべてのリクエストは API キーで認証します。
 
 ```bash
-curl --fail-with-body "https://opencode.ai/inference/v1/models" \
+curl --fail-with-body "https://rossa.ai/inference/v1/models" \
   --header "Authorization: Bearer oc_sk_..."
 ```
 
 | API                                       | エンドポイント                                    |
 | ----------------------------------------- | ------------------------------------------------- |
-| [モデル](/console/api/models)             | `https://opencode.ai/console/api/v1/models`       |
-| [推論](/console/api/inference)            | `https://opencode.ai/inference/...`               |
-| [プロバイダー](/console/api/providers)    | `https://opencode.ai/inference/custom/...`        |
-| [使用量のエクスポート](/console/api/usage-export) | `https://opencode.ai/console/api/v2/usage/export` |
+| [モデル](/console/api/models)             | `https://rossa.ai/console/api/v1/models`       |
+| [推論](/console/api/inference)            | `https://rossa.ai/inference/...`               |
+| [プロバイダー](/console/api/providers)    | `https://rossa.ai/inference/custom/...`        |
+| [使用量のエクスポート](/console/api/usage-export) | `https://rossa.ai/console/api/v2/usage/export` |
 
 ## API キー
 

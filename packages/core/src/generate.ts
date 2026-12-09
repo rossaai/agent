@@ -9,19 +9,19 @@ import {
   type VideoAspectRatio,
   type VideoModel,
   type VideoStatus,
-} from "@opencode/ai/effect"
+} from "@rossa-agent/ai/effect"
 import type {
   DecisionRequest,
   DecisionResult,
   ImageRequest,
   ImageResult,
   VideoRequest,
-} from "@opencode/schema/generate"
-import { Money } from "@opencode/schema/money"
-import { SessionID } from "@opencode/schema/session-id"
+} from "@rossa-agent/schema/generate"
+import { Money } from "@rossa-agent/schema/money"
+import { SessionID } from "@rossa-agent/schema/session-id"
 import { absurd, Context, Effect, Layer, Schema, Stream } from "effect"
-import { RequestExecutor } from "@opencode/ai/internal"
-import { makeLocationNode } from "@opencode/util/effect/app-node"
+import { RequestExecutor } from "@rossa-agent/ai/internal"
+import { makeLocationNode } from "@rossa-agent/util/effect/app-node"
 import { aiClient, requestExecutor } from "./effect/app-node-platform.js"
 import { Integration } from "./integration.js"
 import { ModelResolver } from "./model-resolver.js"
@@ -132,7 +132,7 @@ export interface Interface {
   }
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/Generate") {}
+export class Service extends Context.Service<Service, Interface>()("@rossa-agent/Generate") {}
 
 export const layer = Layer.effect(
   Service,
@@ -330,7 +330,7 @@ function resolutionError(ref: Model.Ref | undefined, type: Model.Type, error: Mo
         providerID: ref.providerID,
         modelID: ref.id,
         capability: type,
-        message: `${ref.providerID}/${ref.id} has no ${type} API opencode can call (package ${error.package})`,
+        message: `${ref.providerID}/${ref.id} has no ${type} API rossa can call (package ${error.package})`,
       })
     case "SessionRunnerModel.ModelConfigurationError":
     case "SessionRunnerModel.ModelInitializationError":

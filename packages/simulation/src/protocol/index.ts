@@ -6,7 +6,7 @@ export {
   JsonRpc,
   SimulationRequestError,
   UiRpcs,
-} from "@opencode/protocol/simulation"
-export { Terminal } from "@opencode/protocol/simulation/terminal"
-export { Image } from "@opencode/protocol/simulation/image"
-export * as SimulationProtocol from "@opencode/protocol/simulation"
+} from "@rossa-agent/protocol/simulation"
+export { Terminal } from "@rossa-agent/protocol/simulation/terminal"
+export { Image } from "@rossa-agent/protocol/simulation/image"
+export * as SimulationProtocol from "@rossa-agent/protocol/simulation"

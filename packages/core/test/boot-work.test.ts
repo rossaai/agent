@@ -7,24 +7,24 @@ import path from "path"
 import whichPkg from "which"
 import { Effect, Layer } from "effect"
 import { ChildProcessSpawner } from "effect/process"
-import { LanguageModel } from "@opencode/ai/effect"
-import { OpenAIChat } from "@opencode/ai/internal/protocols"
-import { TestLLM } from "@opencode/ai/testing"
-import { Agent } from "@opencode/core/agent"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { LayerNodePlatform } from "@opencode/core/effect/app-node-platform"
-import { Watcher } from "@opencode/core/filesystem/watcher"
-import { LocationServiceMap } from "@opencode/core/location-service-map"
-import { Model } from "@opencode/core/model"
-import { Plugin } from "@opencode/core/plugin"
-import { Provider } from "@opencode/core/provider"
-import { AbsolutePath } from "@opencode/core/schema"
-import { Session } from "@opencode/core/session"
-import { SessionRunnerModel } from "@opencode/core/session/runner/model"
-import { gitExecutable } from "@opencode/core/util/git-executable"
-import { CrossSpawnSpawner } from "@opencode/util/cross-spawn-spawner"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Global } from "@opencode/util/global"
+import { LanguageModel } from "@rossa-agent/ai/effect"
+import { OpenAIChat } from "@rossa-agent/ai/internal/protocols"
+import { TestLLM } from "@rossa-agent/ai/testing"
+import { Agent } from "@rossa-agent/core/agent"
+import { AppNodeBuilder } from "@rossa-agent/core/effect/app-node-builder"
+import { LayerNodePlatform } from "@rossa-agent/core/effect/app-node-platform"
+import { Watcher } from "@rossa-agent/core/filesystem/watcher"
+import { LocationServiceMap } from "@rossa-agent/core/location-service-map"
+import { Model } from "@rossa-agent/core/model"
+import { Plugin } from "@rossa-agent/core/plugin"
+import { Provider } from "@rossa-agent/core/provider"
+import { AbsolutePath } from "@rossa-agent/core/schema"
+import { Session } from "@rossa-agent/core/session"
+import { SessionRunnerModel } from "@rossa-agent/core/session/runner/model"
+import { gitExecutable } from "@rossa-agent/core/util/git-executable"
+import { CrossSpawnSpawner } from "@rossa-agent/util/cross-spawn-spawner"
+import { LayerNode } from "@rossa-agent/util/effect/layer-node"
+import { Global } from "@rossa-agent/util/global"
 import { tempGlobalLayer } from "./fixture/global"
 import { initRepo } from "./fixture/git"
 import { offlineModels } from "./fixture/models"
@@ -51,7 +51,7 @@ const countingSpawner = CrossSpawnSpawner.node.replace(
 )
 
 const isAzure = (provider: Provider.Info) =>
-  provider.id === Provider.ID.azure || provider.package.startsWith("@opencode/ai/providers/azure/")
+  provider.id === Provider.ID.azure || provider.package.startsWith("@rossa-agent/ai/providers/azure/")
 
 // `ctx.model.list()` reads `Model.available()`. Every editor list/get/update clones the models it touches.
 const countingModels = Model.node.replace(
@@ -166,7 +166,7 @@ describe("boot work", () => {
       const tmp = yield* tmpdirScoped()
       yield* Effect.promise(() => initRepo(tmp.path))
       yield* Effect.promise(() =>
-        Bun.write(path.join(tmp.path, "opencode.json"), JSON.stringify({ providers: { azure: {} } })),
+        Bun.write(path.join(tmp.path, "agent.json"), JSON.stringify({ providers: { azure: {} } })),
       )
       const executable = gitExecutable()
       counters.gitSpawns = []

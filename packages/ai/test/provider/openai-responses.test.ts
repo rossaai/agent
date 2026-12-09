@@ -1320,10 +1320,10 @@ describe("OpenAI Responses route", () => {
         RequestExecutor.Service,
         RequestExecutor.Service.of({ execute: () => Effect.die("unexpected HTTP request") }),
       )
-      const entra = Azure.azure({ resourceName: "opencode-test" }).model("deployment")
+      const entra = Azure.azure({ resourceName: "rossa-test" }).model("deployment")
       const cases = [
         {
-          model: Azure.azure({ resourceName: "opencode-test", apiKey: "azure-key" }).model("deployment"),
+          model: Azure.azure({ resourceName: "rossa-test", apiKey: "azure-key" }).model("deployment"),
           headers: { "api-key": "azure-key", authorization: undefined },
         },
         {
@@ -1338,7 +1338,7 @@ describe("OpenAI Responses route", () => {
             webSocket: {
               execute: (exchange) =>
                 Effect.gen(function* () {
-                  expect(exchange.connect.url).toBe("wss://opencode-test.openai.azure.com/openai/v1/responses")
+                  expect(exchange.connect.url).toBe("wss://rossa-test.openai.azure.com/openai/v1/responses")
                   expect(exchange.connect.rotateAfterMs).toBe(55 * 60 * 1000)
                   expect(exchange.connect.headers.authorization).toBe(item.headers.authorization)
                   expect(exchange.connect.headers["api-key"]).toBe(item.headers["api-key"])
@@ -1368,19 +1368,19 @@ describe("OpenAI Responses route", () => {
       const cases = [
         {
           model: Azure.azure({
-            resourceName: "opencode-test",
+            resourceName: "rossa-test",
             apiKey: "azure-key",
             apiVersion: "2025-04-01-preview",
           }).model("deployment"),
-          url: "https://opencode-test.openai.azure.com/openai/v1/responses?api-version=2025-04-01-preview",
+          url: "https://rossa-test.openai.azure.com/openai/v1/responses?api-version=2025-04-01-preview",
         },
         {
           model: Azure.azure({
-            resourceName: "opencode-test",
+            resourceName: "rossa-test",
             apiKey: "azure-key",
             useDeploymentBasedUrls: true,
           }).model("deployment"),
-          url: "https://opencode-test.openai.azure.com/openai/deployments/deployment/responses?api-version=v1",
+          url: "https://rossa-test.openai.azure.com/openai/deployments/deployment/responses?api-version=v1",
         },
         {
           model: Azure.azure({ baseURL: "https://gateway.example/azure", apiKey: "azure-key" }).model("deployment"),
@@ -1649,7 +1649,7 @@ describe("OpenAI Responses route", () => {
         .generate({
           ...request,
           model: Azure.azure({
-            baseURL: "https://opencode-test.openai.azure.com/openai/",
+            baseURL: "https://rossa-test.openai.azure.com/openai/",
             apiKey: "azure-key",
             headers: { authorization: "Bearer stale" },
           }).model("gpt-4.1-mini"),
@@ -1659,7 +1659,7 @@ describe("OpenAI Responses route", () => {
             dynamicResponse((input) =>
               Effect.gen(function* () {
                 const web = yield* HttpClientRequest.toWeb(input.request).pipe(Effect.orDie)
-                expect(web.url).toBe("https://opencode-test.openai.azure.com/openai/v1/responses?api-version=v1")
+                expect(web.url).toBe("https://rossa-test.openai.azure.com/openai/v1/responses?api-version=v1")
                 expect(web.headers.get("api-key")).toBe("azure-key")
                 expect(web.headers.get("authorization")).toBeNull()
                 return input.respond(sseEvents({ type: "response.completed", response: {} }), {
@@ -2451,7 +2451,7 @@ describe("OpenAI Responses route", () => {
           type: "response.completed",
           response: {
             id: "resp_1",
-            usage: { input_tokens: 5, output_tokens: 2, cost: 0, opencode: { allowance: 0.0042 } },
+            usage: { input_tokens: 5, output_tokens: 2, cost: 0, rossa: { allowance: 0.0042 } },
           },
         },
       )

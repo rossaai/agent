@@ -1,13 +1,13 @@
 {
-  "name": "@opencode/desktop",
+  "name": "@rossa-agent/desktop",
   "private": true,
   "version": "2.4.6",
   "type": "module",
   "license": "MIT",
-  "homepage": "https://opencode.ai",
+  "homepage": "https://rossa.ai",
   "author": {
-    "name": "OpenCode",
-    "email": "hello@opencode.ai"
+    "name": "ROSSA",
+    "email": "hello@rossa.ai"
   },
   "scripts": {
     "typecheck": "bun check --no-script -b",
@@ -33,12 +33,12 @@
     "@effect/platform-node": "catalog:",
     "@hona/strobe": "catalog:",
     "@lydell/node-pty": "catalog:",
-    "@opencode/app": "workspace:*",
-    "@opencode/gui-plugins": "workspace:*",
-    "@opencode/plugin": "workspace:*",
-    "@opencode/client": "workspace:*",
-    "@opencode/schema": "workspace:*",
-    "@opencode/ui": "workspace:*",
+    "@rossa-agent/app": "workspace:*",
+    "@rossa-agent/gui-plugins": "workspace:*",
+    "@rossa-agent/plugin": "workspace:*",
+    "@rossa-agent/client": "workspace:*",
+    "@rossa-agent/schema": "workspace:*",
+    "@rossa-agent/ui": "workspace:*",
     "@sentry/solid": "catalog:",
     "@solidjs/router": "catalog:",
     "@types/bun": "catalog:",

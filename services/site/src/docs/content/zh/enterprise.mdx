@@ -1,9 +1,9 @@
 ---
 title: "企业版"
-description: "控制组织中的成员可以在 OpenCode 中使用哪些模型、提供商和集成。"
+description: "控制组织中的成员可以在 ROSSA 中使用哪些模型、提供商和集成。"
 ---
 
-用[策略](/policies)控制 OpenCode 在组织机器上能使用哪些内容。请把它们放在托管配置中，这样用户和项目就无法更改。
+用[策略](/policies)控制 ROSSA 在组织机器上能使用哪些内容。请把它们放在托管配置中，这样用户和项目就无法更改。
 
 ## 部署
 
@@ -11,16 +11,16 @@ description: "控制组织中的成员可以在 OpenCode 中使用哪些模型�
 
 | 平台 | 文件                                                  |
 | -------- | ----------------------------------------------------- |
-| macOS    | `/Library/Application Support/opencode/opencode.json` |
-| Linux    | `/etc/opencode/opencode.json`                         |
-| Windows  | `%ProgramData%\opencode\opencode.json`                |
+| macOS    | `/Library/Application Support/rossa-agent/agent.json` |
+| Linux    | `/etc/rossa-agent/agent.json`                         |
+| Windows  | `%ProgramData%\rossa\agent.json`                |
 
-在 macOS 上，你也可以通过 MDM 将它们作为 `ai.opencode.managed` 域的托管偏好设置部署。请参阅[配置位置](/config#locations)。
+在 macOS 上，你也可以通过 MDM 将它们作为 `ai.rossa.managed` 域的托管偏好设置部署。请参阅[配置位置](/config#locations)。
 
-```jsonc title="/etc/opencode/opencode.json"
+```jsonc title="/etc/rossa-agent/agent.json"
 {
-  "$schema": "https://opencode.ai/config.json",
-  "policies": [{ "action": "integration.use", "resource": "opencode", "effect": "deny" }],
+  "$schema": "https://rossa.ai/config.json",
+  "policies": [{ "action": "integration.use", "resource": "rossa", "effect": "deny" }],
 }
 ```
 
@@ -32,16 +32,16 @@ description: "控制组织中的成员可以在 OpenCode 中使用哪些模型�
 
 ```jsonc
 {
-  "policies": [{ "action": "integration.use", "resource": "opencode", "effect": "deny" }],
+  "policies": [{ "action": "integration.use", "resource": "rossa", "effect": "deny" }],
 }
 ```
 
-免费层级是没有账号的 `opencode` 集成。已登录的控制台账号是 `opencode#<account>`，因此该语句不会影响它们。
+免费层级是没有账号的 `agent` 集成。已登录的控制台账号是 `rossa#<account>`，因此该语句不会影响它们。
 
 控制台工作区也可以提供免费模型。要屏蔽它们：
 
-- 在你自己的工作区中，关闭控制台 Models 标签页上的 **Free models**。请参阅 [OpenCode 模型](/console/providers#opencode-models)。
-- 要在每个账号中隐藏免费模型，请在 OpenCode 服务上设置 `OPENCODE_DISABLE_FREE_MODELS=1`。请参阅[免费模型](/models#free-models)。
+- 在你自己的工作区中，关闭控制台 Models 标签页上的 **Free models**。请参阅 [ROSSA 模型](/console/providers#rossa-models)。
+- 要在每个账号中隐藏免费模型，请在 ROSSA 服务上设置 `ROSSA_AGENT_DISABLE_FREE_MODELS=1`。请参阅[免费模型](/models#free-models)。
 
 ## 要求使用你的控制台工作区
 
@@ -51,15 +51,15 @@ description: "控制组织中的成员可以在 OpenCode 中使用哪些模型�
 {
   "policies": [
     { "action": "integration.connect", "resource": "*", "effect": "deny" },
-    { "action": "integration.connect", "resource": "opencode", "effect": "allow" },
+    { "action": "integration.connect", "resource": "rossa", "effect": "allow" },
     { "action": "integration.use", "resource": "*", "effect": "deny" },
-    { "action": "integration.use", "resource": "opencode#org_01M3CAP8H43Z49CER6NT0Y3ZF1", "effect": "allow" },
+    { "action": "integration.use", "resource": "rossa#org_01M3CAP8H43Z49CER6NT0Y3ZF1", "effect": "allow" },
   ],
 }
 ```
 
-- `/connect` 只会列出 OpenCode 控制台，以便成员登录。
-- 仅你的工作区可用。免费层级、个人控制台账号、其他组织、来自环境变量的 API 密钥，以及 `opencode.json` 中的提供商都会被阻止。
+- `/connect` 只会列出 ROSSA 控制台，以便成员登录。
+- 仅你的工作区可用。免费层级、个人控制台账号、其他组织、来自环境变量的 API 密钥，以及 `agent.json` 中的提供商都会被阻止。
 - 你工作区的模型、MCP 服务器和网页搜索仍然可用。在控制台中更改它们即可，无需重新部署策略。
 
 将 `org_01M3CAP8H43Z49CER6NT0Y3ZF1` 替换为你工作区的组织 ID。如果还要在工作区中屏蔽免费模型，请在控制台中关闭 **Free models**。
@@ -72,7 +72,7 @@ description: "控制组织中的成员可以在 OpenCode 中使用哪些模型�
 {
   "providers": {
     "company-ai": {
-      "package": "@opencode/ai/providers/openai-compatible",
+      "package": "@rossa-agent/ai/providers/openai-compatible",
       "settings": { "baseURL": "https://ai.company.example/v1" },
     },
   },

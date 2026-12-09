@@ -3,23 +3,23 @@ title: "OpenClaw"
 description: "Console ve Go modellerini OpenClaw'dan kullanın."
 ---
 
-[OpenClaw](https://openclaw.ai), OpenCode'un kullandıkça öde ve Go sağlayıcılarını destekler. Her ücretli model veya Go modeli için uygun API'yi seçer ve her Go isteğinde bir oturum kimliği gönderir. Ücretsiz sohbet modelleri yalnızca OpenCode'da kullanılabilir; OpenClaw'dan bu modellere yapılan istekler HTTP `403` ile reddedilir.
+[OpenClaw](https://openclaw.ai), ROSSA'un kullandıkça öde ve Go sağlayıcılarını destekler. Her ücretli model veya Go modeli için uygun API'yi seçer ve her Go isteğinde bir oturum kimliği gönderir. Ücretsiz sohbet modelleri yalnızca ROSSA'da kullanılabilir; OpenClaw'dan bu modellere yapılan istekler HTTP `403` ile reddedilir.
 
 <Callout>
-  [Console CLI](/console/harnesses#console-cli), OpenClaw'u çalışma alanının politikaları, MCP sunucuları, skill'leri ve talimatlarıyla birlikte tek komutla kurar. `npx @opencode/console setup openclaw` komutunu, ardından `openclaw gateway
+  [Console CLI](/console/harnesses#console-cli), OpenClaw'u çalışma alanının politikaları, MCP sunucuları, skill'leri ve talimatlarıyla birlikte tek komutla kurar. `npx @rossa-agent/console setup openclaw` komutunu, ardından `openclaw gateway
   restart` komutunu çalıştırın. Aşağıdaki adımlar elle kurulum içindir.
 </Callout>
 
 | Sağlayıcı     | Plan           | Model öneki       |
 | ------------- | -------------- | ----------------- |
-| `opencode`    | Kullandıkça öde | `opencode/...`   |
-| `opencode-go` | Go             | `opencode-go/...` |
+| `agent`    | Kullandıkça öde | `rossa/...`   |
+| `rossa-go` | Go             | `rossa-go/...` |
 
 Go sağlayıcısı OpenClaw ile birlikte gelir. Kullandıkça öde sağlayıcısı bir eklentidir; `openclaw models list` onu
 göstermiyorsa kurun.
 
 ```bash
-openclaw plugins install @openclaw/opencode-provider
+openclaw plugins install @openclaw/rossa-provider
 ```
 
 ## Oturum açma
@@ -27,36 +27,36 @@ openclaw plugins install @openclaw/opencode-provider
 Anahtar yapıştırmak yerine tarayıcıdan oturum açın. OpenClaw 2026.11.7 veya üstünü gerektirir.
 
 ```bash
-openclaw models auth login --provider opencode-go --method oauth
+openclaw models auth login --provider rossa-go --method oauth
 ```
 
 OpenClaw'un yazdırdığı bağlantıyı açın, kodu Console'da onaylayın ve [Go](/console/go) aboneliği olan bir çalışma alanı
 seçin. OpenClaw oturumu kendisi saklar ve yeniler.
 
-Her sağlayıcı için ayrı oturum açmanız gerekir. Kullandıkça öde modelleri için `opencode` sağlayıcısında da oturum açın.
+Her sağlayıcı için ayrı oturum açmanız gerekir. Kullandıkça öde modelleri için `agent` sağlayıcısında da oturum açın.
 
 ```bash
-openclaw models auth login --provider opencode --method oauth
+openclaw models auth login --provider agent --method oauth
 ```
 
 `openclaw onboard` sırasında, sohbette `/login` ile veya **Settings › Models › Add account** bölümünden
-**OpenCode Go (browser sign-in)** seçeneğini de seçebilirsiniz.
+**ROSSA Go (browser sign-in)** seçeneğini de seçebilirsiniz.
 
 ## API anahtarı kullanma
 
-İki sağlayıcı da aynı anahtarı `OPENCODE_API_KEY` üzerinden okur. Bir
+İki sağlayıcı da aynı anahtarı `ROSSA_AGENT_API_KEY` üzerinden okur. Bir
 [kişisel API anahtarı](/console/harnesses#get-an-api-key) oluşturun ve onboarding'e iletin.
 
 ```bash
-openclaw onboard --opencode-go-api-key "$OPENCODE_API_KEY"
+openclaw onboard --rossa-go-api-key "$ROSSA_AGENT_API_KEY"
 ```
 
 Veya `~/.openclaw/openclaw.json` içinde ayarlayın.
 
 ```json5 title="~/.openclaw/openclaw.json"
 {
-  env: { vars: { OPENCODE_API_KEY: "oc_sk_..." } },
-  agents: { defaults: { model: { primary: "opencode-go/kimi-k3" } } },
+  env: { vars: { ROSSA_AGENT_API_KEY: "oc_sk_..." } },
+  agents: { defaults: { model: { primary: "rossa-go/kimi-k3" } } },
 }
 ```
 
@@ -70,13 +70,13 @@ tablosundaki kimliklerle seçin. OpenClaw model listesini Console'dan okur; bu n
 görünür.
 
 ```bash
-openclaw models list --provider opencode-go
+openclaw models list --provider rossa-go
 ```
 
 Agent'larınız için varsayılan modeli ayarlayın.
 
 ```bash
-openclaw config set agents.defaults.model.primary "opencode-go/kimi-k3"
+openclaw config set agents.defaults.model.primary "rossa-go/kimi-k3"
 ```
 
 ## Console MCP
@@ -85,6 +85,6 @@ openclaw config set agents.defaults.model.primary "opencode-go/kimi-k3"
 oturum açın.
 
 ```bash
-openclaw mcp set opencode-console '{"url":"https://opencode.ai/console/mcp","transport":"streamable-http","auth":"oauth"}'
-openclaw mcp login opencode-console
+openclaw mcp set rossa-console '{"url":"https://rossa.ai/console/mcp","transport":"streamable-http","auth":"oauth"}'
+openclaw mcp login rossa-console
 ```

@@ -3,17 +3,17 @@
 use std::path::PathBuf;
 use std::sync::Arc;
 
-use opencode_api::transport::{Reqwest, Transport};
-use opencode_local::channel::Channels;
-use opencode_local::paths::Paths;
-use opencode_local::registration;
-use opencode_local::service_config::{Edit, ServiceConfig};
-use opencode_service::connect::{self, Env};
-use opencode_service::delegate;
-use opencode_service::discover::{self, Found};
-use opencode_service::stop::{self, Poll, Pty};
-use opencode_service::ts_command::TsCommand;
-use opencode_util::error;
+use rossa_api::transport::{Reqwest, Transport};
+use rossa_local::channel::Channels;
+use rossa_local::paths::Paths;
+use rossa_local::registration;
+use rossa_local::service_config::{Edit, ServiceConfig};
+use rossa_service::connect::{self, Env};
+use rossa_service::delegate;
+use rossa_service::discover::{self, Found};
+use rossa_service::stop::{self, Poll, Pty};
+use rossa_service::ts_command::TsCommand;
+use rossa_util::error;
 
 use super::Context;
 use super::client::block_on;
@@ -72,7 +72,7 @@ impl Local {
 
     pub fn new(paths: Paths, env: Env) -> Self {
         let channel = Channels::from_vars(|name| match name {
-            "OPENCODE_CHANNEL" => env.channel.clone().map(Into::into),
+            "ROSSA_AGENT_CHANNEL" => env.channel.clone().map(Into::into),
             _ => None,
         })
         .channel;

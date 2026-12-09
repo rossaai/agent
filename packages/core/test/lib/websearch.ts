@@ -2,12 +2,12 @@ export * as TestWebSearch from "./websearch"
 
 import { Context, Deferred, Effect, Layer } from "effect"
 import { HttpClientError, HttpClientRequest, HttpClientResponse } from "effect/http"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Bus } from "@opencode/core/bus"
-import { KV } from "@opencode/core/kv"
-import { WebSearch } from "@opencode/core/websearch"
-import type { Session } from "@opencode/schema/session"
+import { AppNodeBuilder } from "@rossa-agent/core/effect/app-node-builder"
+import { LayerNode } from "@rossa-agent/util/effect/layer-node"
+import { Bus } from "@rossa-agent/core/bus"
+import { KV } from "@rossa-agent/core/kv"
+import { WebSearch } from "@rossa-agent/core/websearch"
+import type { Session } from "@rossa-agent/schema/session"
 
 export interface Interface extends WebSearch.Interface {
   readonly queries: readonly WebSearch.Input[]

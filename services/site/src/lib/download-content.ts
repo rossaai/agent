@@ -95,8 +95,8 @@ export function productDownloads(slug: PageSlug, route: (path: string) => string
           : slug === "mini"
             ? {
                 ...none,
-                lead: "Mini comes with the OpenCode CLI. Install it with any of these, then run opencode mini.",
-                commands: [...installs, { id: "run", command: "opencode mini" }],
+                lead: "Mini comes with the ROSSA CLI. Install it with any of these, then run agent mini.",
+                commands: [...installs, { id: "run", command: "agent mini" }],
               }
             : none
   return result
@@ -146,26 +146,26 @@ function downloadAppsMarkdown(context: MarkdownContext) {
 }
 
 /**
- * Pairing a phone with OpenCode on a computer, for the Mobile page (pair-panel.tsx) and its Markdown.
- * From `opencode pair` (packages/cli/src/commands/handlers/pair.ts: one-time links that expire in 5
+ * Pairing a phone with ROSSA on a computer, for the Mobile page (pair-panel.tsx) and its Markdown.
+ * From `agent pair` (packages/cli/src/commands/handlers/pair.ts: one-time links that expire in 5
  * minutes, and a QR code of the reachable addresses; --remote pairs through the OpenTunnel address,
  * turning remote access on if needed) and the iOS app (scan the code or paste the link; Pair From
  * Anywhere; after pairing, the computer's recent sessions open).
  */
 export function pairContent() {
-  const command = "opencode pair --remote"
+  const command = "agent pair --remote"
   return {
     title: "Connect your phone",
     cardTitle: "Pair your phone with one command",
     intro:
-      "OpenCode Mobile is a remote for OpenCode on your computer. Your sessions keep running there; the app shows them and lets you steer them.",
+      "ROSSA Mobile is a remote for ROSSA on your computer. Your sessions keep running there; the app shows them and lets you steer them.",
     command,
     steps: [
       {
         title: "Get the app",
         body: androidSoon
-          ? "Install OpenCode on your iPhone from the App Store. The Android app is coming soon."
-          : "Install OpenCode on your iPhone from the App Store, or on your Android phone from Google Play.",
+          ? "Install ROSSA on your iPhone from the App Store. The Android app is coming soon."
+          : "Install ROSSA on your iPhone from the App Store, or on your Android phone from Google Play.",
       },
       {
         title: "Run this on your computer",
@@ -177,12 +177,12 @@ export function pairContent() {
         body: "Scan the QR code with the app, or paste the link. Your computer's recent sessions open on your phone.",
       },
     ],
-    note: "--remote connects through an OpenTunnel address, so it works from any network. On the same Wi-Fi, run opencode service set hostname 0.0.0.0 once, then opencode pair.",
+    note: "--remote connects through an OpenTunnel address, so it works from any network. On the same Wi-Fi, run agent service set hostname 0.0.0.0 once, then agent pair.",
     facts: [
       "Pairing works from any network, because --remote connects through an OpenTunnel address.",
       "The link and code work once and expire in 5 minutes.",
       "Keep the computer on, because the agent runs there and not on the phone.",
-      "On the same Wi-Fi, run opencode service set hostname 0.0.0.0 once, then opencode pair.",
+      "On the same Wi-Fi, run agent service set hostname 0.0.0.0 once, then agent pair.",
     ],
   }
 }

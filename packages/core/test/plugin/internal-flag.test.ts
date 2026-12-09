@@ -1,33 +1,33 @@
 import { describe, expect } from "bun:test"
 import { Duration, Effect, Layer, Stream } from "effect"
-import { Config } from "@opencode/core/config"
-import { Document, Event, Info } from "@opencode/schema/config"
-import { ConfigExperimental } from "@opencode/schema/config/experimental"
-import { PluginHost } from "@opencode/core/plugin/host"
-import { ArtifactTools } from "@opencode/core/tool/plugin/artifact"
-import { AutomationTools } from "@opencode/core/tool/plugin/automation"
-import { ImageGenerateTool } from "@opencode/core/tool/plugin/image-generate"
-import { VideoGenerateTool } from "@opencode/core/tool/plugin/video-generate"
-import { WebSearchTool } from "@opencode/core/tool/plugin/websearch"
-import { SessionInterruptTool } from "@opencode/core/tool/plugin/session-interrupt"
-import { CancelTool } from "@opencode/core/tool/plugin/cancel"
+import { Config } from "@rossa-agent/core/config"
+import { Document, Event, Info } from "@rossa-agent/schema/config"
+import { ConfigExperimental } from "@rossa-agent/schema/config/experimental"
+import { PluginHost } from "@rossa-agent/core/plugin/host"
+import { ArtifactTools } from "@rossa-agent/core/tool/plugin/artifact"
+import { AutomationTools } from "@rossa-agent/core/tool/plugin/automation"
+import { ImageGenerateTool } from "@rossa-agent/core/tool/plugin/image-generate"
+import { VideoGenerateTool } from "@rossa-agent/core/tool/plugin/video-generate"
+import { WebSearchTool } from "@rossa-agent/core/tool/plugin/websearch"
+import { SessionInterruptTool } from "@rossa-agent/core/tool/plugin/session-interrupt"
+import { CancelTool } from "@rossa-agent/core/tool/plugin/cancel"
 import { PluginTestLayer } from "./fixture"
 import { drain } from "../lib/clock"
-import { App } from "@opencode/core/app"
-import { ConfigPluginSource } from "@opencode/core/config/plugin/source"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { Flag } from "@opencode/core/flag"
-import { Instance } from "@opencode/core/instance"
-import { Location } from "@opencode/core/location"
-import { LocationServiceMap } from "@opencode/core/location-services"
-import { Plugin } from "@opencode/core/plugin"
-import { SdkPlugins } from "@opencode/core/plugin/sdk"
-import { AbsolutePath } from "@opencode/core/schema"
-import { Tool } from "@opencode/core/tool"
-import { TodoTool } from "@opencode/core/tool/plugin/todo"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Global } from "@opencode/util/global"
-import { Npm } from "@opencode/util/npm"
+import { App } from "@rossa-agent/core/app"
+import { ConfigPluginSource } from "@rossa-agent/core/config/plugin/source"
+import { AppNodeBuilder } from "@rossa-agent/core/effect/app-node-builder"
+import { Flag } from "@rossa-agent/core/flag"
+import { Instance } from "@rossa-agent/core/instance"
+import { Location } from "@rossa-agent/core/location"
+import { LocationServiceMap } from "@rossa-agent/core/location-services"
+import { Plugin } from "@rossa-agent/core/plugin"
+import { SdkPlugins } from "@rossa-agent/core/plugin/sdk"
+import { AbsolutePath } from "@rossa-agent/core/schema"
+import { Tool } from "@rossa-agent/core/tool"
+import { TodoTool } from "@rossa-agent/core/tool/plugin/todo"
+import { LayerNode } from "@rossa-agent/util/effect/layer-node"
+import { Global } from "@rossa-agent/util/global"
+import { Npm } from "@rossa-agent/util/npm"
 import { Bus } from "../../src/bus"
 import { Database } from "../../src/database/database"
 import { tempGlobalLayer } from "../fixture/global"
@@ -106,9 +106,9 @@ describe("PluginInternal flags", () => {
         Effect.provide(locations.get(Location.Ref.make({ directory: AbsolutePath.make(directory.path) }))),
       )
 
-      expect(registered).toContain("opencode_artifact_create")
+      expect(registered).toContain("rossa_artifact_create")
       expect(registered).toContain("shell")
-      expect(registered).toContain("opencode_session_interrupt")
+      expect(registered).toContain("rossa_session_interrupt")
       expect(registered).not.toContain(TodoTool.name)
       expect(direct).not.toContain("shell")
     }).pipe(Effect.provideService(Flag.Overrides, undefined)),
@@ -142,7 +142,7 @@ describe("Flag-driven tool reloads", () => {
       expect((yield* tools.list()).map((tool) => tool.id)).not.toContain(TodoTool.name)
       expect((yield* tools.list()).map((tool) => tool.id)).not.toContain(CancelTool.name)
       // Not gated on full_codemode.
-      expect((yield* tools.list()).map((tool) => tool.id)).toContain("opencode_session_interrupt")
+      expect((yield* tools.list()).map((tool) => tool.id)).toContain("rossa_session_interrupt")
       expect((yield* toolDefinitions(tools)).map((tool) => tool.name)).toContain("websearch")
 
       yield* config.setEntries([new Document({ type: "document", info: new Info({ shell: "/bin/sh" }) })])
@@ -162,7 +162,7 @@ describe("Flag-driven tool reloads", () => {
       yield* drain
       expect(builds.count).toBe(initial + 1)
       expect((yield* tools.list()).map((tool) => tool.id)).toContain(TodoTool.name)
-      expect((yield* tools.list()).map((tool) => tool.id)).toContain("opencode_artifact_create")
+      expect((yield* tools.list()).map((tool) => tool.id)).toContain("rossa_artifact_create")
       // A top-level tool even with full_codemode.
       expect((yield* toolDefinitions(tools)).map((tool) => tool.name)).toContain(CancelTool.name)
       expect((yield* toolDefinitions(tools)).map((tool) => tool.name)).not.toContain("websearch")

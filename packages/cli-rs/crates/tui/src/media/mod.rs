@@ -12,12 +12,12 @@ pub mod zoom;
 use std::collections::HashSet;
 use std::time::Instant;
 
-use opencode_local::cli_config::Info;
+use rossa_local::cli_config::Info;
 use opentui::app::TimerId;
 use opentui::native::{CapabilityFlags, ImageProtocol, KittyImageTransport, Multiplexer};
 use opentui::widget::WeakWidget;
 
-use opencode_api::generated::LocationRef;
+use rossa_api::generated::LocationRef;
 
 use self::model::MediaItem;
 use crate::prelude::*;
@@ -429,7 +429,7 @@ fn measure(view: &View, screen: Clip, scrolls: &[(u32, WeakWidget)]) -> (f64, bo
 /// A file however its URL is encoded and its drive letter cased, or a hash of other URIs, so a data URI of many
 /// megabytes is not kept as a key.
 fn duration_key(item: &MediaItem) -> String {
-    model::media_file_key(item).unwrap_or_else(|| opencode_util::hash::sha256_hex(item.uri.as_bytes()))
+    model::media_file_key(item).unwrap_or_else(|| rossa_util::hash::sha256_hex(item.uri.as_bytes()))
 }
 
 /// Opens the viewer over the media of `session` at `item`: each file once, the session's media in transcript order.
@@ -485,15 +485,15 @@ fn collect(tui: &Tui, session: &SessionID, limit: usize) -> Vec<MediaItem> {
 
 /// The mentions of this TUI: `~/` paths name this machine's home while the server runs here.
 pub fn mentioned<'a>(tui: &Tui, exists: &'a dyn Fn(&str, &LocationRef) -> bool) -> model::Mentioned<'a> {
-    static HOME: std::sync::LazyLock<String> = std::sync::LazyLock::new(opencode_local::paths::home);
+    static HOME: std::sync::LazyLock<String> = std::sync::LazyLock::new(rossa_local::paths::home);
     let home = (tui.startup.args.local && !HOME.is_empty()).then_some(HOME.as_str());
     model::Mentioned { home, exists }
 }
 
-/// `useRichMedia`: the `rich_media` flag, from the TUI's own config, its channel (`OPENCODE_TUI_CHANNEL`, else
-/// `OPENCODE_CHANNEL`) and `OPENCODE_FLAGS`.
+/// `useRichMedia`: the `rich_media` flag, from the TUI's own config, its channel (`ROSSA_AGENT_TUI_CHANNEL`, else
+/// `ROSSA_AGENT_CHANNEL`) and `ROSSA_AGENT_FLAGS`.
 pub fn rich_media(info: &Info, channel: &str, overrides: Option<&str>) -> bool {
-    opencode_local::flag::enabled("rich_media", info.experimental.as_ref(), channel, overrides)
+    rossa_local::flag::enabled("rich_media", info.experimental.as_ref(), channel, overrides)
 }
 
 /// `useTranscriptMedia`: whether the transcript shows the files tools return: with rich media unless

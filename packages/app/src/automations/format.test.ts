@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test"
-import type { AutomationInfo } from "@opencode/client/promise"
+import type { AutomationInfo } from "@rossa-agent/client/promise"
 import { dict } from "@/runtime/i18n/en"
 import { triggerLabel } from "./format"
 

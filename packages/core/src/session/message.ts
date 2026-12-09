@@ -1,2 +1,2 @@
-export * as SessionMessage from "@opencode/schema/session-message"
-export * from "@opencode/schema/session-message"
+export * as SessionMessage from "@rossa-agent/schema/session-message"
+export * from "@rossa-agent/schema/session-message"

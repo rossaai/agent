@@ -1,6 +1,6 @@
 import { Schema } from "effect"
-import { NonNegativeInt } from "@opencode/schema"
-import { Tool } from "@opencode/schema/tool"
+import { NonNegativeInt } from "@rossa-agent/schema"
+import { Tool } from "@rossa-agent/schema/tool"
 import { ProviderID, RouteID } from "./ids.js"
 import type { TextResponse } from "./events.js"
 import { awsErrorType, providerCodes } from "../utils/provider-codes.js"

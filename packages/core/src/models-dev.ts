@@ -1,17 +1,17 @@
 import { Cause, Clock, Context, Duration, Effect, Layer, Option, Result, Schedule, Schema, Semaphore } from "effect"
 import { HttpClient, HttpClientError, HttpClientRequest, HttpClientResponse } from "effect/http"
-import { ConfigProvider } from "@opencode/schema/config/provider"
-import { MaxTokensField, MediaInput } from "@opencode/schema/model-compatibility"
-import { ModelsDev } from "@opencode/schema/models-dev"
-import { Money } from "@opencode/schema/money"
-import { FreeformFormat } from "@opencode/schema/tool"
+import { ConfigProvider } from "@rossa-agent/schema/config/provider"
+import { MaxTokensField, MediaInput } from "@rossa-agent/schema/model-compatibility"
+import { ModelsDev } from "@rossa-agent/schema/models-dev"
+import { Money } from "@rossa-agent/schema/money"
+import { FreeformFormat } from "@rossa-agent/schema/tool"
 import { App } from "./app.js"
-import { bytesToBase64 } from "@opencode/util/base64"
-import { Hash } from "@opencode/util/hash"
-import { FSUtil } from "@opencode/util/fs-util"
+import { bytesToBase64 } from "@rossa-agent/util/base64"
+import { Hash } from "@rossa-agent/util/hash"
+import { FSUtil } from "@rossa-agent/util/fs-util"
 import { Bus } from "./bus.js"
-import { makeGlobalNode } from "@opencode/util/effect/app-node"
-import { httpClient } from "@opencode/util/effect/app-node-platform"
+import { makeGlobalNode } from "@rossa-agent/util/effect/app-node"
+import { httpClient } from "@rossa-agent/util/effect/app-node-platform"
 import { Model } from "./model.js"
 import { AISDKNative } from "./aisdk-native.js"
 import { Provider } from "./provider.js"
@@ -20,7 +20,7 @@ import { KV } from "./kv.js"
 import { bundled } from "./models-dev/bundled.js"
 import { isV1, toV2 } from "./models-dev/v1.js"
 
-// Only the fields opencode reads are decoded. Unknown keys are ignored, and a model that
+// Only the fields rossa reads are decoded. Unknown keys are ignored, and a model that
 // doesn't match is skipped rather than failing the whole catalog.
 const Price = Money.USDPerMillionTokens
 const CacheWrite = Schema.Union([Price, Schema.Record(Schema.String, Price)])
@@ -137,7 +137,7 @@ const SourceProvider = Schema.Struct({
   models: Schema.Record(Schema.String, Schema.Unknown),
 })
 
-// The model types opencode keeps. Only chat models are offered for sessions; the others are listed by type, realtime
+// The model types rossa keeps. Only chat models are offered for sessions; the others are listed by type, realtime
 // ones that answer in speech also as voice models.
 const TYPES: readonly string[] = ["chat", "decision", "image", "video", "realtime", "embedding", "transcription"]
 
@@ -198,19 +198,19 @@ type Route = {
 // These packages build their URL from provider settings (region, resource, account, project…), which
 // only happens when no baseURL is set. The catalog's URL for them is a template or SDK default.
 const BUILDS_OWN_URL = new Set([
-  "@opencode/ai/providers/amazon-bedrock",
-  "@opencode/ai/providers/azure/chat",
-  "@opencode/ai/providers/azure/images",
-  "@opencode/ai/providers/azure/messages",
-  "@opencode/ai/providers/azure/responses",
-  "@opencode/ai/providers/cloudflare-ai-gateway",
-  "@opencode/ai/providers/cloudflare-ai-gateway/decisions",
-  "@opencode/ai/providers/cloudflare-workers-ai",
-  "@opencode/ai/providers/cloudflare-workers-ai/decisions",
-  "@opencode/ai/providers/cloudflare-workers-ai/images",
-  "@opencode/ai/providers/google-vertex/gemini",
-  "@opencode/ai/providers/google-vertex/images",
-  "@opencode/ai/providers/google-vertex/messages",
+  "@rossa-agent/ai/providers/amazon-bedrock",
+  "@rossa-agent/ai/providers/azure/chat",
+  "@rossa-agent/ai/providers/azure/images",
+  "@rossa-agent/ai/providers/azure/messages",
+  "@rossa-agent/ai/providers/azure/responses",
+  "@rossa-agent/ai/providers/cloudflare-ai-gateway",
+  "@rossa-agent/ai/providers/cloudflare-ai-gateway/decisions",
+  "@rossa-agent/ai/providers/cloudflare-workers-ai",
+  "@rossa-agent/ai/providers/cloudflare-workers-ai/decisions",
+  "@rossa-agent/ai/providers/cloudflare-workers-ai/images",
+  "@rossa-agent/ai/providers/google-vertex/gemini",
+  "@rossa-agent/ai/providers/google-vertex/images",
+  "@rossa-agent/ai/providers/google-vertex/messages",
   ...AISDKNative.SAP_AI_CORE_PACKAGES.map(Provider.aisdk),
   "aisdk:watsonx-ai-provider",
 ])
@@ -324,7 +324,7 @@ function route(
   recommended: boolean,
 ): Route | undefined {
   // A chat model uses its first API with a package. Other types (image, decision…) only run through the
-  // opencode entrypoint for their type (`providers/<P>/images`) that this build can load, and are skipped
+  // rossa entrypoint for their type (`providers/<P>/images`) that this build can load, and are skipped
   // without one: a chat entrypoint loads a chat model, which can't generate images or decisions.
   const apis = entries(model.api, decodeApi).map(
     ([protocol, entry]) => [protocol, entry, loadable(entry.sdk?.opencodeai, unknown)] as const,
@@ -381,10 +381,10 @@ function route(
   }
 }
 
-// Newer catalogs may name @opencode/ai entrypoints that older builds don't ship, so those count as no package.
+// Newer catalogs may name @rossa-agent/ai entrypoints that older builds don't ship, so those count as no package.
 function loadable(opencodeai: string | undefined, unknown: Set<string>) {
   const name = Provider.packageName(opencodeai)
-  if (!name?.startsWith("@opencode/ai/") || Provider.builtinPackages.has(name)) return opencodeai
+  if (!name?.startsWith("@rossa-agent/ai/") || Provider.builtinPackages.has(name)) return opencodeai
   unknown.add(name)
   return undefined
 }
@@ -403,12 +403,12 @@ function released(date: string) {
   return Number.isFinite(time) ? time : 0
 }
 
-const COMPATIBLE = new Set(["@opencode/ai/providers/openai-compatible", "@opencode/ai/providers/anthropic-compatible"])
+const COMPATIBLE = new Set(["@rossa-agent/ai/providers/openai-compatible", "@rossa-agent/ai/providers/anthropic-compatible"])
 
 const zero = Money.USDPerMillionTokens.zero
 
 // Only per-token text prices are kept: per-image, per-second and similar prices have
-// no place in opencode's cost yet. Context overrides become tiers; other conditions
+// no place in rossa's cost yet. Context overrides become tiers; other conditions
 // (service tier, time of day…) are left out.
 function cost(input: SourceCost | undefined): Model.Info["cost"] {
   const text = perTokenText(input)
@@ -449,7 +449,7 @@ function cost(input: SourceCost | undefined): Model.Info["cost"] {
   return [base, ...tiers.values()]
 }
 
-// Both text prices, when both are set and per token; otherwise opencode can't price the model.
+// Both text prices, when both are set and per token; otherwise rossa can't price the model.
 function perTokenText(source: SourceCost | undefined) {
   const text = source?.text
   const perToken = (unit: string | undefined) => unit === undefined || unit === "token"
@@ -457,7 +457,7 @@ function perTokenText(source: SourceCost | undefined) {
   return { input: text.input, output: text.output }
 }
 
-// opencode has one cache write price: the first TTL listed, else the explicit cache's.
+// rossa has one cache write price: the first TTL listed, else the explicit cache's.
 function cacheWrite(cache: typeof CachePrices.Type | undefined) {
   const first = (write: typeof CacheWrite.Type | undefined) =>
     typeof write === "object" ? Object.values(write)[0] : write
@@ -600,12 +600,12 @@ function factorAt(factor: Factor, path: readonly string[]): number {
   )
   if (node === undefined) return 1
   if (typeof node === "number") return node
-  // A cache write factor is keyed by TTL; opencode keeps the first one.
+  // A cache write factor is keyed by TTL; rossa keeps the first one.
   const first = Object.values(node)[0]
   return typeof first === "number" ? first : 1
 }
 
-// v2 lists exact MIME types; opencode's capabilities use the broad kind.
+// v2 lists exact MIME types; rossa's capabilities use the broad kind.
 function modality(value: string) {
   if (value === "application/pdf") return "pdf"
   const kind = value.split("/")[0]
@@ -672,7 +672,7 @@ function modelInfo(
   }
 }
 
-export { Event } from "@opencode/schema/models-dev"
+export { Event } from "@rossa-agent/schema/models-dev"
 
 export interface Interface {
   readonly get: () => Effect.Effect<readonly Snapshot[]>
@@ -687,7 +687,7 @@ export const Options = Schema.Struct({
 })
 export type Options = typeof Options.Type
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/ModelsDev") {}
+export class Service extends Context.Service<Service, Interface>()("@rossa-agent/ModelsDev") {}
 
 const Catalog = Schema.Record(Schema.String, Schema.Unknown)
 const CatalogJson = Schema.fromJsonString(Catalog)
@@ -704,9 +704,9 @@ const Cache = Schema.Struct({
   base: Schema.String,
   dateCosts: Schema.Array(DateCostSchema),
 })
-const defaultSource = "https://models.opencode.ai"
+const defaultSource = "https://models.rossa.ai"
 
-// The experimental v2 API, limited to the model types opencode keeps, with the hidden OpenAI subscription lists included.
+// The experimental v2 API, limited to the model types rossa keeps, with the hidden OpenAI subscription lists included.
 export const catalogPath = `/experimental/v2.0/api.json?type=${TYPES.join(",")}&include=${OPENAI_SUBSCRIPTIONS.join(",")}`
 
 export const decodeSnapshot = (text: string) =>

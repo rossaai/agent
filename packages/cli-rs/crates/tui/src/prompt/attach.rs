@@ -1,7 +1,7 @@
 use opentui::native::ImageFit;
 use opentui::widget::ImageView;
 
-pub use opencode_ui::prompt_input::attach::*;
+pub use rossa_ui::prompt_input::attach::*;
 
 use super::editor::Inner;
 
@@ -194,7 +194,7 @@ pub fn draft_media(prompt: &Value, local: bool) -> Vec<crate::media::model::Medi
             let typed =
                 uri.strip_prefix("data:").map(|rest| rest[..rest.find([';', ',']).unwrap_or(rest.len())].to_owned());
             let named =
-                media_mime(path.as_deref().unwrap_or(&uri), opencode_util::path::Flavor::NATIVE).map(str::to_owned);
+                media_mime(path.as_deref().unwrap_or(&uri), rossa_util::path::Flavor::NATIVE).map(str::to_owned);
             let mime = typed.or(named).unwrap_or_default();
             let kind = media_kind(&mime, name.as_deref());
             let readable = uri.starts_with("data:") || path.is_some() || (uri.starts_with("file:") && local);

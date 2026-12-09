@@ -1,16 +1,16 @@
-import type { PluginInfo } from "@opencode/client"
-import { Button } from "@opencode/ui/button"
-import { Dialog, DialogBody, DialogHeader, DialogTitleGroup } from "@opencode/ui/dialog"
-import { ErrorDetails } from "@opencode/ui/error-details"
-import { Icon } from "@opencode/ui/icon"
-import { Loader } from "@opencode/ui/loader"
-import { createMcpSignIn, type McpSignInFailure } from "@opencode/ui/mcp-sign-in"
-import { MenuScroll } from "@opencode/ui/menu-scroll"
-import { RedirectPasteForm } from "@opencode/ui/redirect-paste"
-import { Switch } from "@opencode/ui/switch"
-import { showToast } from "@opencode/ui/toast"
-import { Tooltip } from "@opencode/ui/tooltip"
-import { TruncatedText } from "@opencode/ui/truncated-text"
+import type { PluginInfo } from "@rossa-agent/client"
+import { Button } from "@rossa-agent/ui/button"
+import { Dialog, DialogBody, DialogHeader, DialogTitleGroup } from "@rossa-agent/ui/dialog"
+import { ErrorDetails } from "@rossa-agent/ui/error-details"
+import { Icon } from "@rossa-agent/ui/icon"
+import { Loader } from "@rossa-agent/ui/loader"
+import { createMcpSignIn, type McpSignInFailure } from "@rossa-agent/ui/mcp-sign-in"
+import { MenuScroll } from "@rossa-agent/ui/menu-scroll"
+import { RedirectPasteForm } from "@rossa-agent/ui/redirect-paste"
+import { Switch } from "@rossa-agent/ui/switch"
+import { showToast } from "@rossa-agent/ui/toast"
+import { Tooltip } from "@rossa-agent/ui/tooltip"
+import { TruncatedText } from "@rossa-agent/ui/truncated-text"
 import {
   children,
   createMemo,
@@ -26,9 +26,9 @@ import {
   type JSX,
 } from "solid-js"
 import { createStore } from "solid-js/store"
-import { createKeyed, useDrawer, usePlugin, type MountedSession, type ServerRef } from "@opencode/plugin/gui"
+import { createKeyed, useDrawer, usePlugin, type MountedSession, type ServerRef } from "@rossa-agent/plugin/gui"
 import { globalConfigDirectory, serviceConfigFile } from "./config-file"
-import { builtinContext } from "@opencode/plugin/gui/builtin"
+import { builtinContext } from "@rossa-agent/plugin/gui/builtin"
 import { createFlyoutMotion } from "./flyout-motion"
 import {
   configActionView,
@@ -995,7 +995,7 @@ function ServiceConfigLink(props: { owner: ServiceProps; service: Service }) {
   )
 }
 
-// Starts a draft session in the global configuration's directory that asks OpenCode to set the service up.
+// Starts a draft session in the global configuration's directory that asks ROSSA to set the service up.
 function ServiceSetup(props: { owner: ServiceProps; service: Service }) {
   const ctx = usePlugin()
 

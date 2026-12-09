@@ -1,5 +1,5 @@
 {
-  "name": "opencode-site-dev",
+  "name": "rossa-site-dev",
   "compatibilityDate": "2026-07-25",
   "compatibilityFlags": ["nodejs_compat"],
   "assets": {
@@ -73,10 +73,10 @@
       "!/tr/docs/pagefind/*"
     ]
   },
-  "domains": ["dev.opencode.ai", "docs.dev.opencode.ai"],
+  "domains": ["dev.rossa.ai", "docs.dev.rossa.ai"],
   "triggers": [
-    { "type": "fetch", "pattern": "dev.opencode.ai", "zone": "dev.opencode.ai" },
-    { "type": "fetch", "pattern": "dev.opencode.ai/*", "zone": "dev.opencode.ai" }
+    { "type": "fetch", "pattern": "dev.rossa.ai", "zone": "dev.rossa.ai" },
+    { "type": "fetch", "pattern": "dev.rossa.ai/*", "zone": "dev.rossa.ai" }
   ],
   "observability": { "enabled": true },
   "workersDev": false,

@@ -1,8 +1,8 @@
-import { Generate } from "@opencode/core/generate"
-import { VideoGeneration } from "@opencode/core/video-generation"
-import { Location } from "@opencode/core/location"
-import { LocationServiceMap } from "@opencode/core/location-service-map"
-import { AbsolutePath } from "@opencode/core/schema"
+import { Generate } from "@rossa-agent/core/generate"
+import { VideoGeneration } from "@rossa-agent/core/video-generation"
+import { Location } from "@rossa-agent/core/location"
+import { LocationServiceMap } from "@rossa-agent/core/location-service-map"
+import { AbsolutePath } from "@rossa-agent/core/schema"
 import {
   VideoNotFoundError,
   InvalidRequestError,
@@ -10,10 +10,10 @@ import {
   ProviderRequestError,
   ServiceUnavailableError,
   UnsupportedModelError,
-} from "@opencode/protocol/errors"
-import type { DecisionRequest, VideoID, ImageRequest, VideoRequest } from "@opencode/schema/generate"
-import { Global } from "@opencode/util/global"
-import { Model } from "@opencode/schema/model"
+} from "@rossa-agent/protocol/errors"
+import type { DecisionRequest, VideoID, ImageRequest, VideoRequest } from "@rossa-agent/schema/generate"
+import { Global } from "@rossa-agent/util/global"
+import { Model } from "@rossa-agent/schema/model"
 import { Effect } from "effect"
 import { HttpApiBuilder } from "effect/http-api"
 import { Api } from "../api"

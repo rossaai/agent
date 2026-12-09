@@ -1,5 +1,5 @@
-import type { FormInfo, PermissionRequest, SessionInfo } from "@opencode/client/promise"
-import type { Data } from "@opencode/client/solid"
+import type { FormInfo, PermissionRequest, SessionInfo } from "@rossa-agent/client/promise"
+import type { Data } from "@rossa-agent/client/solid"
 
 function sessionTreeRequest<T>(
   session: SessionInfo[],

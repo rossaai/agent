@@ -1,5 +1,5 @@
-import { getFilename } from "@opencode/util/path"
-import type { PromptAttachment } from "@opencode/client/promise"
+import { getFilename } from "@rossa-agent/util/path"
+import type { PromptAttachment } from "@rossa-agent/client/promise"
 
 export function attached(file: PromptAttachment) {
   const source = file.source

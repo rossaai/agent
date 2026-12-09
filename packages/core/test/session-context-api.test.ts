@@ -1,27 +1,27 @@
 import { describe, expect } from "bun:test"
-import { Agent } from "@opencode/core/agent"
-import { CodeModeApi } from "@opencode/core/codemode/api"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { Environment } from "@opencode/core/environment/index"
-import { FileMutation } from "@opencode/core/file-mutation"
-import { FileWrite } from "@opencode/core/file-write"
-import { Flag } from "@opencode/core/flag"
-import { Formatter } from "@opencode/core/formatter"
-import { InstructionBuiltIns } from "@opencode/core/instructions/builtins"
-import { InstructionDiscovery } from "@opencode/core/instruction-discovery"
-import { Instructions } from "@opencode/core/instructions/index"
-import { Location } from "@opencode/core/location"
-import { Mcp } from "@opencode/core/mcp/index"
-import { Model } from "@opencode/core/model"
-import { Project } from "@opencode/core/project"
-import { Provider } from "@opencode/core/provider"
-import { ReferenceInstructions } from "@opencode/core/reference/instructions"
-import { AbsolutePath } from "@opencode/core/schema"
-import { Session } from "@opencode/core/session"
-import { SessionContext } from "@opencode/core/session/context"
-import { SkillInstructions } from "@opencode/core/skill/instructions"
-import { Workspace } from "@opencode/core/workspace"
-import { LayerNode } from "@opencode/util/effect/layer-node"
+import { Agent } from "@rossa-agent/core/agent"
+import { CodeModeApi } from "@rossa-agent/core/codemode/api"
+import { AppNodeBuilder } from "@rossa-agent/core/effect/app-node-builder"
+import { Environment } from "@rossa-agent/core/environment/index"
+import { FileMutation } from "@rossa-agent/core/file-mutation"
+import { FileWrite } from "@rossa-agent/core/file-write"
+import { Flag } from "@rossa-agent/core/flag"
+import { Formatter } from "@rossa-agent/core/formatter"
+import { InstructionBuiltIns } from "@rossa-agent/core/instructions/builtins"
+import { InstructionDiscovery } from "@rossa-agent/core/instruction-discovery"
+import { Instructions } from "@rossa-agent/core/instructions/index"
+import { Location } from "@rossa-agent/core/location"
+import { Mcp } from "@rossa-agent/core/mcp/index"
+import { Model } from "@rossa-agent/core/model"
+import { Project } from "@rossa-agent/core/project"
+import { Provider } from "@rossa-agent/core/provider"
+import { ReferenceInstructions } from "@rossa-agent/core/reference/instructions"
+import { AbsolutePath } from "@rossa-agent/core/schema"
+import { Session } from "@rossa-agent/core/session"
+import { SessionContext } from "@rossa-agent/core/session/context"
+import { SkillInstructions } from "@rossa-agent/core/skill/instructions"
+import { Workspace } from "@rossa-agent/core/workspace"
+import { LayerNode } from "@rossa-agent/util/effect/layer-node"
 import { Effect, Layer } from "effect"
 import { testEffect } from "./lib/effect"
 import { toolIdentity } from "./lib/tool"
@@ -104,17 +104,17 @@ const localRef = Location.Ref.make({ directory: AbsolutePath.make("/project") })
 const sandboxRef = Location.Ref.make({ directory, workspaceID })
 
 describe("SessionContext Code Mode API", () => {
-  local.effect("reaches the server's API through opencode:// fetch on the local environment", () =>
+  local.effect("reaches the server's API through rossa:// fetch on the local environment", () =>
     Effect.gen(function* () {
-      expect(yield* run(localRef, 'return await (await fetch("opencode:///api/info")).text()')).toBe("api-ok")
+      expect(yield* run(localRef, 'return await (await fetch("rossa:///api/info")).text()')).toBe("api-ok")
     }),
   )
 
   sandbox.effect("makes CodeModeApi unavailable in a wrk_ workspace environment", () =>
     Effect.gen(function* () {
       expect(
-        yield* run(sandboxRef, 'try { await fetch("opencode:///api/info") } catch (error) { return error.message }'),
-      ).toContain("opencode:// URLs are unavailable in this environment.")
+        yield* run(sandboxRef, 'try { await fetch("rossa:///api/info") } catch (error) { return error.message }'),
+      ).toContain("rossa:// URLs are unavailable in this environment.")
     }),
   )
 })

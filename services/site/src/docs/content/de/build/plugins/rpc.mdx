@@ -11,7 +11,7 @@ und von anderen Plugins oder Clients aufgerufen werden können.
 Nutze `Rpc.define`, um Methoden, Fehler und Events des RPC aufzulisten.
 
 ```ts title="src/rpc.ts"
-import { Rpc } from "@opencode/plugin/rpc"
+import { Rpc } from "@rossa-agent/plugin/rpc"
 
 export const Acme = Rpc.define({
   id: "acme",
@@ -115,7 +115,7 @@ errors: {
 }
 ```
 
-Fehlernamen, die mit `rpc.` beginnen, sind von OpenCode reserviert.
+Fehlernamen, die mit `rpc.` beginnen, sind von ROSSA reserviert.
 
 ### Events
 
@@ -139,7 +139,7 @@ Skalare, Arrays, `null` und `undefined` sind keine gültigen Event-Daten.
 Registriere die Implementierung in `setup`:
 
 ```ts title="src/index.ts"
-import { Plugin } from "@opencode/plugin"
+import { Plugin } from "@rossa-agent/plugin"
 import { Acme } from "./rpc.js"
 
 export default Plugin.define({
@@ -175,14 +175,14 @@ Sobald der RPC registriert ist, kann er über HTTP oder aus einem anderen Plugin
 
 ### HTTP
 
-Erstelle einen OpenCode-Client und nutze dann `client.rpc`, um einen Subclient für den
+Erstelle einen ROSSA-Client und nutze dann `client.rpc`, um einen Subclient für den
 RPC zu erstellen:
 
 ```ts
-import { OpenCode } from "@opencode/client"
-import { Acme } from "opencode-acme-plugin/rpc"
+import { ROSSA } from "@rossa-agent/client"
+import { Acme } from "rossa-acme-plugin/rpc"
 
-const client = OpenCode.make({
+const client = ROSSA.make({
   baseUrl: "http://localhost:4096",
 })
 
@@ -192,12 +192,12 @@ const result = await acme.search({ query: "hello" })
 
 ### Plugin
 
-Plugins haben bereits einen OpenCode-Client. Ein TUI-Plugin kann zum Beispiel denselben
+Plugins haben bereits einen ROSSA-Client. Ein TUI-Plugin kann zum Beispiel denselben
 RPC-Subclient aus `context.client` erstellen:
 
 ```ts title="src/tui.ts"
-import { Plugin } from "@opencode/plugin/tui"
-import { Acme } from "opencode-acme-plugin/rpc"
+import { Plugin } from "@rossa-agent/plugin/tui"
+import { Acme } from "rossa-acme-plugin/rpc"
 
 export default Plugin.define({
   id: "acme-tui",
@@ -212,8 +212,8 @@ export default Plugin.define({
 Ein [GUI-Plugin](/build/plugins/gui) liest den Client des eigenen Servers der Desktop-App aus `ctx.client`:
 
 ```tsx title="src/gui.tsx"
-import { Command, Plugin } from "@opencode/plugin/gui"
-import { Acme } from "opencode-acme-plugin/rpc"
+import { Command, Plugin } from "@rossa-agent/plugin/gui"
+import { Acme } from "rossa-acme-plugin/rpc"
 
 export default Plugin.define({
   setup(ctx) {

@@ -1,7 +1,7 @@
 export * as WebSearchTool from "./websearch.js"
 
-import type { Context } from "@opencode/plugin/effect/plugin"
-import { ToolFailure } from "@opencode/ai/effect"
+import type { Context } from "@rossa-agent/plugin/effect/plugin"
+import { ToolFailure } from "@rossa-agent/ai/effect"
 import { Effect, Schema, Semaphore } from "effect"
 import { HttpClientError } from "effect/http"
 import { Flag } from "../../flag.js"
@@ -35,7 +35,7 @@ const Output = Schema.Array(
   }),
 )
 export const Plugin = {
-  id: "opencode.tool.websearch",
+  id: "rossa.tool.websearch",
   effect: Effect.fn("WebSearchTool.Plugin")(function* (ctx: Context) {
     const permission = yield* Permission.Service
     const forms = yield* Form.Service

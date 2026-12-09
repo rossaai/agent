@@ -5,12 +5,12 @@ use crate::support;
 use std::sync::Arc;
 use std::time::Duration;
 
-use opencode_api::generated::SessionID;
-use opencode_api::memory::{Memory, Route as MemoryRoute};
-use opencode_store::SessionStatus;
-use opencode_tui::Deps;
-use opencode_tui::dialogs::settings;
-use opencode_ui::motion::{SPINNER_FRAMES, SPINNER_INTERVAL};
+use rossa_api::generated::SessionID;
+use rossa_api::memory::{Memory, Route as MemoryRoute};
+use rossa_store::SessionStatus;
+use rossa_tui::Deps;
+use rossa_tui::dialogs::settings;
+use rossa_ui::motion::{SPINNER_FRAMES, SPINNER_INTERVAL};
 use opentui::prelude::Color;
 use serde_json::{Value, json};
 

@@ -1,5 +1,5 @@
-import { Badge } from "@opencode/ui/badge"
-import { useI18n } from "@opencode/ui/context/i18n"
+import { Badge } from "@rossa-agent/ui/badge"
+import { useI18n } from "@rossa-agent/ui/context/i18n"
 import { For, Show, createMemo } from "solid-js"
 import { BasicTool } from "../components/basic-tool"
 import { useData } from "../context/data"

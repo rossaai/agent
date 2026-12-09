@@ -1,7 +1,7 @@
-import { Badge } from "@opencode/ui/badge"
-import { useI18n } from "@opencode/ui/context/i18n"
-import { TextShimmer } from "@opencode/ui/text-shimmer"
-import { getFilename } from "@opencode/util/path"
+import { Badge } from "@rossa-agent/ui/badge"
+import { useI18n } from "@rossa-agent/ui/context/i18n"
+import { TextShimmer } from "@rossa-agent/ui/text-shimmer"
+import { getFilename } from "@rossa-agent/util/path"
 import { Predicate } from "effect"
 import { createEffect, createMemo, createSignal, For, onCleanup, Show } from "solid-js"
 import { BasicTool } from "../../components/basic-tool"
@@ -278,7 +278,7 @@ export function CodeModeSearchTool(props: ToolProps) {
     return Predicate.isString(value) && value.trim() ? value.trim() : undefined
   })
 
-  const marker = "__OPENCODE_LOADED_TOOLS__"
+  const marker = "__ROSSA_AGENT_LOADED_TOOLS__"
   const loadedParts = createMemo(() => i18n.t("ui.timeline.codemode.loadedTools", { name: marker }).split(marker))
 
   return (

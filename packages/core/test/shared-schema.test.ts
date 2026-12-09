@@ -1,32 +1,32 @@
 import { expect, test } from "bun:test"
 import { Schema } from "effect"
-import { Agent } from "@opencode/core/agent"
-import { Session } from "@opencode/core/session"
-import { SessionStore } from "@opencode/core/session/store"
-import { Location } from "@opencode/schema/location"
-import { Model } from "@opencode/schema/model"
-import { Provider } from "@opencode/schema/provider"
-import { Project } from "@opencode/schema/project"
-import { Worktree } from "@opencode/schema/worktree"
-import { Prompt } from "@opencode/schema/prompt"
-import { SessionInbox } from "@opencode/schema/session-inbox"
-import { SessionMessage } from "@opencode/schema/session-message"
-import { Workspace } from "@opencode/schema/workspace"
-import { Command } from "@opencode/schema/command"
-import { Connection } from "@opencode/schema/connection"
-import { Credential } from "@opencode/schema/credential"
-import { FileSystem } from "@opencode/schema/filesystem"
-import { Integration } from "@opencode/schema/integration"
-import { LLM } from "@opencode/schema/llm"
-import { Permission } from "@opencode/schema/permission"
-import { Pty } from "@opencode/schema/pty"
-import { Reference } from "@opencode/schema/reference"
-import { Skill } from "@opencode/schema/skill"
-import { AbsolutePath, optional, statics } from "@opencode/schema/schema"
+import { Agent } from "@rossa-agent/core/agent"
+import { Session } from "@rossa-agent/core/session"
+import { SessionStore } from "@rossa-agent/core/session/store"
+import { Location } from "@rossa-agent/schema/location"
+import { Model } from "@rossa-agent/schema/model"
+import { Provider } from "@rossa-agent/schema/provider"
+import { Project } from "@rossa-agent/schema/project"
+import { Worktree } from "@rossa-agent/schema/worktree"
+import { Prompt } from "@rossa-agent/schema/prompt"
+import { SessionInbox } from "@rossa-agent/schema/session-inbox"
+import { SessionMessage } from "@rossa-agent/schema/session-message"
+import { Workspace } from "@rossa-agent/schema/workspace"
+import { Command } from "@rossa-agent/schema/command"
+import { Connection } from "@rossa-agent/schema/connection"
+import { Credential } from "@rossa-agent/schema/credential"
+import { FileSystem } from "@rossa-agent/schema/filesystem"
+import { Integration } from "@rossa-agent/schema/integration"
+import { LLM } from "@rossa-agent/schema/llm"
+import { Permission } from "@rossa-agent/schema/permission"
+import { Pty } from "@rossa-agent/schema/pty"
+import { Reference } from "@rossa-agent/schema/reference"
+import { Skill } from "@rossa-agent/schema/skill"
+import { AbsolutePath, optional, statics } from "@rossa-agent/schema/schema"
 
 test("Core reuses the canonical shared schemas", async () => {
-  const schemaAgent = await import("@opencode/schema/agent")
-  const schemaSession = await import("@opencode/schema/session")
+  const schemaAgent = await import("@rossa-agent/schema/agent")
+  const schemaSession = await import("@rossa-agent/schema/session")
   const [
     coreCommand,
     coreConnection,
@@ -48,25 +48,25 @@ test("Core reuses the canonical shared schemas", async () => {
     coreSchema,
     coreWorkspace,
   ] = await Promise.all([
-    import("@opencode/core/command"),
-    import("@opencode/core/integration/connection"),
-    import("@opencode/core/credential"),
-    import("@opencode/core/filesystem"),
-    import("@opencode/core/integration"),
-    import("@opencode/core/location"),
-    import("@opencode/ai/effect"),
-    import("@opencode/core/model"),
-    import("@opencode/core/permission"),
-    import("@opencode/core/worktree"),
-    import("@opencode/core/pty"),
-    import("@opencode/core/project/schema"),
-    import("@opencode/core/provider"),
-    import("@opencode/core/reference"),
-    import("@opencode/core/session/inbox"),
-    import("@opencode/core/session/message"),
-    import("@opencode/core/skill"),
-    import("@opencode/core/schema"),
-    import("@opencode/core/workspace"),
+    import("@rossa-agent/core/command"),
+    import("@rossa-agent/core/integration/connection"),
+    import("@rossa-agent/core/credential"),
+    import("@rossa-agent/core/filesystem"),
+    import("@rossa-agent/core/integration"),
+    import("@rossa-agent/core/location"),
+    import("@rossa-agent/ai/effect"),
+    import("@rossa-agent/core/model"),
+    import("@rossa-agent/core/permission"),
+    import("@rossa-agent/core/worktree"),
+    import("@rossa-agent/core/pty"),
+    import("@rossa-agent/core/project/schema"),
+    import("@rossa-agent/core/provider"),
+    import("@rossa-agent/core/reference"),
+    import("@rossa-agent/core/session/inbox"),
+    import("@rossa-agent/core/session/message"),
+    import("@rossa-agent/core/skill"),
+    import("@rossa-agent/core/schema"),
+    import("@rossa-agent/core/workspace"),
   ])
 
   const schemas = [

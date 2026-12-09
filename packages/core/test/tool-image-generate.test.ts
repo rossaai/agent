@@ -1,26 +1,26 @@
 import { describe, expect } from "bun:test"
 import fs from "fs/promises"
 import path from "path"
-import { Bus } from "@opencode/core/bus"
-import { Config } from "@opencode/core/config"
-import { Generate } from "@opencode/core/generate"
-import { Job } from "@opencode/core/job"
-import { Location } from "@opencode/core/location"
-import { Machines } from "@opencode/core/machine/machines"
-import { Model } from "@opencode/core/model"
-import { Permission } from "@opencode/core/permission"
-import { Plugin } from "@opencode/core/plugin"
-import { PluginHost } from "@opencode/core/plugin/host"
-import { Provider } from "@opencode/core/provider"
-import { Session } from "@opencode/core/session"
-import { SessionEvent } from "@opencode/core/session/event"
-import { Tool } from "@opencode/core/tool"
-import { ImageGenerateTool } from "@opencode/core/tool/plugin/image-generate"
-import { OpenCodeTools } from "@opencode/core/tool/plugin/opencode"
-import { Document, Event, Info } from "@opencode/schema/config"
-import { ConfigExperimental } from "@opencode/schema/config/experimental"
-import type { ImageRequest, ImageResult } from "@opencode/schema/generate"
-import { Global } from "@opencode/util/global"
+import { Bus } from "@rossa-agent/core/bus"
+import { Config } from "@rossa-agent/core/config"
+import { Generate } from "@rossa-agent/core/generate"
+import { Job } from "@rossa-agent/core/job"
+import { Location } from "@rossa-agent/core/location"
+import { Machines } from "@rossa-agent/core/machine/machines"
+import { Model } from "@rossa-agent/core/model"
+import { Permission } from "@rossa-agent/core/permission"
+import { Plugin } from "@rossa-agent/core/plugin"
+import { PluginHost } from "@rossa-agent/core/plugin/host"
+import { Provider } from "@rossa-agent/core/provider"
+import { Session } from "@rossa-agent/core/session"
+import { SessionEvent } from "@rossa-agent/core/session/event"
+import { Tool } from "@rossa-agent/core/tool"
+import { ImageGenerateTool } from "@rossa-agent/core/tool/plugin/image-generate"
+import { ROSSATools } from "@rossa-agent/core/tool/plugin/rossa"
+import { Document, Event, Info } from "@rossa-agent/schema/config"
+import { ConfigExperimental } from "@rossa-agent/schema/config/experimental"
+import type { ImageRequest, ImageResult } from "@rossa-agent/schema/generate"
+import { Global } from "@rossa-agent/util/global"
 import { Deferred, Effect, Layer, Schedule, Stream } from "effect"
 import { makeWorker } from "./fixture/machine-worker"
 import { tmpdirScoped } from "./fixture/tmpdir"
@@ -116,7 +116,7 @@ const setup = (providerID = "test") =>
     const location = yield* Location.Service
     const host = yield* PluginHost.make(plugins, "test")
     yield* ImageGenerateTool.Plugin.effect(host)
-    yield* OpenCodeTools.Plugin.effect(host)
+    yield* ROSSATools.Plugin.effect(host)
     const session = yield* sessions.create({
       location: Location.Ref.make({ directory: location.directory }),
       model: Model.Ref.make({ providerID: Provider.ID.make(providerID), id: Model.ID.make("chat") }),
@@ -589,7 +589,7 @@ describe("generate_image", () => {
             type: "tool-call",
             id: `models-${JSON.stringify(input)}`,
             name: "execute",
-            input: { code: `return await tools.opencode.models(${JSON.stringify(input)})` },
+            input: { code: `return await tools.rossa.models(${JSON.stringify(input)})` },
           },
         }).pipe(
           Effect.map((result) =>

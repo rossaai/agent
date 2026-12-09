@@ -2,7 +2,7 @@ export * as GoRefusal from "./go-refusal.js"
 
 import { Effect, Option, Schema } from "effect"
 
-/** The next step OpenCode Console offers on a Go refusal; clients label it by kind and open its URL. */
+/** The next step ROSSA Console offers on a Go refusal; clients label it by kind and open its URL. */
 export const ActionKind = Schema.Literals(["renew", "pay", "update_payment", "resume", "extra_usage", "upgrade"])
 export type ActionKind = typeof ActionKind.Type
 
@@ -34,7 +34,7 @@ const decodeBody = Schema.decodeUnknownOption(
   ),
 )
 
-/** What OpenCode Console's Go refusal says in its envelope's top-level `metadata`, from a provider error body. */
+/** What ROSSA Console's Go refusal says in its envelope's top-level `metadata`, from a provider error body. */
 export function decode(body: string | undefined) {
   if (body === undefined) return undefined
   const metadata = Option.getOrUndefined(decodeBody(body))?.metadata
@@ -49,20 +49,20 @@ export function decode(body: string | undefined) {
   }
 }
 
-// Any provider can send an error body, so only an action that opens OpenCode Console is offered.
+// Any provider can send an error body, so only an action that opens ROSSA Console is offered.
 function consoleAction(action: Action | undefined) {
   const url = action && URL.parse(action.url)
   if (!url || url.protocol !== "https:" || url.username !== "" || url.password !== "") return undefined
-  return url.hostname === "opencode.ai" || url.hostname.endsWith(".opencode.ai")
+  return url.hostname === "rossa.ai" || url.hostname.endsWith(".rossa.ai")
     ? { ...action, url: url.href }
     : undefined
 }
 
 export type Info = NonNullable<ReturnType<typeof decode>>
 
-/** The workspace's Go page in OpenCode Console, or Console's own Go page when the refusal names no workspace. */
+/** The workspace's Go page in ROSSA Console, or Console's own Go page when the refusal names no workspace. */
 export function goPage(workspace: string | undefined) {
   return workspace
-    ? `https://opencode.ai/console/${encodeURIComponent(workspace)}/go`
-    : "https://opencode.ai/console/go"
+    ? `https://rossa.ai/console/${encodeURIComponent(workspace)}/go`
+    : "https://rossa.ai/console/go"
 }

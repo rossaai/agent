@@ -1,19 +1,19 @@
 export * as ServerProcess from "./process"
 
 import { NodeHttpServer } from "@effect/platform-node"
-import { BrowserTunnelGateway } from "@opencode/core/experimental/browser-tunnel"
-import { Bus } from "@opencode/core/bus"
-import { SessionRestart } from "@opencode/core/session/execution/restart"
-import { Automation } from "@opencode/core/automation"
-import { SessionSearchBuild } from "@opencode/core/session/search-build"
-import { InstallationEvent } from "@opencode/schema/installation-event"
-import { hasPtyConnectTicketURL } from "@opencode/protocol/groups/pty"
-import { hasPersistentPtyConnectTicketURL } from "@opencode/protocol/groups/persistent-pty"
-import { hasBrowserTunnelUpgrade } from "@opencode/protocol/groups/experimental/browser-tunnel"
-import { hasMcpClientTicketURL } from "@opencode/protocol/groups/mcp"
-import { hasMachineFileTicketURL, isMachineLinkUpgrade } from "@opencode/protocol/groups/machine"
-import { isPairingConnectURL } from "@opencode/protocol/groups/server"
-import { Global } from "@opencode/util/global"
+import { BrowserTunnelGateway } from "@rossa-agent/core/experimental/browser-tunnel"
+import { Bus } from "@rossa-agent/core/bus"
+import { SessionRestart } from "@rossa-agent/core/session/execution/restart"
+import { Automation } from "@rossa-agent/core/automation"
+import { SessionSearchBuild } from "@rossa-agent/core/session/search-build"
+import { InstallationEvent } from "@rossa-agent/schema/installation-event"
+import { hasPtyConnectTicketURL } from "@rossa-agent/protocol/groups/pty"
+import { hasPersistentPtyConnectTicketURL } from "@rossa-agent/protocol/groups/persistent-pty"
+import { hasBrowserTunnelUpgrade } from "@rossa-agent/protocol/groups/experimental/browser-tunnel"
+import { hasMcpClientTicketURL } from "@rossa-agent/protocol/groups/mcp"
+import { hasMachineFileTicketURL, isMachineLinkUpgrade } from "@rossa-agent/protocol/groups/machine"
+import { isPairingConnectURL } from "@rossa-agent/protocol/groups/server"
+import { Global } from "@rossa-agent/util/global"
 import { Cause, Context, Effect, Exit, Latch, Layer, Option, Ref, Scope } from "effect"
 import { HttpMiddleware, HttpRouter, HttpServerRequest, HttpServerResponse, UrlParams } from "effect/http"
 import { NetAddress } from "effect/net"
@@ -135,7 +135,7 @@ export const start = Effect.fn("ServerProcess.start")(function* <E, R>(
         Effect.provideService(Scope.Scope, applicationScope),
       )
     }
-    // Automations run from any server process (`service`, `opencode serve`, or `--standalone`); the table holds all their state.
+    // Automations run from any server process (`service`, `agent serve`, or `--standalone`); the table holds all their state.
     yield* Effect.forkIn(Context.get(context, Automation.Service).run, applicationScope)
     // Likewise the one-time session search build, once a location has sqlite_fts on.
     yield* Effect.forkIn(Context.get(context, SessionSearchBuild.Service).run, applicationScope)
@@ -219,7 +219,7 @@ function dispatch(
   urls: () => ReadonlyArray<string>,
   tmp: string,
 ): App {
-  const auth = ServerAuth.Config.of({ password: Option.some(password), username: "opencode" })
+  const auth = ServerAuth.Config.of({ password: Option.some(password), username: "rossa" })
   return Effect.gen(function* () {
     const request = yield* HttpServerRequest.HttpServerRequest
     const url = rawRequestURL(request.url)
@@ -286,7 +286,7 @@ function unavailable(status: Status.State) {
       {
         code: "service_failed",
         message: "The background service could not start.",
-        action: "Run `opencode service restart` after checking the service logs.",
+        action: "Run `agent service restart` after checking the service logs.",
       },
       { status: 503 },
     )

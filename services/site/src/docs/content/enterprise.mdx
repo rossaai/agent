@@ -1,9 +1,9 @@
 ---
 title: "Enterprise"
-description: "Control which models, providers, and integrations people in your organization can use in OpenCode."
+description: "Control which models, providers, and integrations people in your organization can use in ROSSA."
 ---
 
-Use [policies](/policies) to control what OpenCode can use on your organization's machines. Put them in managed
+Use [policies](/policies) to control what ROSSA can use on your organization's machines. Put them in managed
 configuration so users and projects can't change them.
 
 ## Deploy
@@ -12,17 +12,17 @@ Put the policies in the system configuration file:
 
 | Platform | File                                                  |
 | -------- | ----------------------------------------------------- |
-| macOS    | `/Library/Application Support/opencode/opencode.json` |
-| Linux    | `/etc/opencode/opencode.json`                         |
-| Windows  | `%ProgramData%\opencode\opencode.json`                |
+| macOS    | `/Library/Application Support/rossa-agent/agent.json` |
+| Linux    | `/etc/rossa-agent/agent.json`                         |
+| Windows  | `%ProgramData%\rossa\agent.json`                |
 
-On macOS, you can also deploy them with MDM as managed preferences for the `ai.opencode.managed` domain. See
+On macOS, you can also deploy them with MDM as managed preferences for the `ai.rossa.managed` domain. See
 [config locations](/config#locations).
 
-```jsonc title="/etc/opencode/opencode.json"
+```jsonc title="/etc/rossa-agent/agent.json"
 {
-  "$schema": "https://opencode.ai/config.json",
-  "policies": [{ "action": "integration.use", "resource": "opencode", "effect": "deny" }],
+  "$schema": "https://rossa.ai/config.json",
+  "policies": [{ "action": "integration.use", "resource": "rossa", "effect": "deny" }],
 }
 ```
 
@@ -35,18 +35,18 @@ Deny the signed-out free tier. Everything else still works, and people can conne
 
 ```jsonc
 {
-  "policies": [{ "action": "integration.use", "resource": "opencode", "effect": "deny" }],
+  "policies": [{ "action": "integration.use", "resource": "rossa", "effect": "deny" }],
 }
 ```
 
-The free tier is the `opencode` integration with no account. Signed-in Console accounts are `opencode#<account>`, so
+The free tier is the `agent` integration with no account. Signed-in Console accounts are `rossa#<account>`, so
 this statement doesn't affect them.
 
 A Console workspace can also offer free models. To block them:
 
 - In your own workspace, turn off **Free models** on the Console's Models tab. See
-  [OpenCode models](/console/providers#opencode-models).
-- To hide free models in every account, set `OPENCODE_DISABLE_FREE_MODELS=1` on the OpenCode service. See
+  [ROSSA models](/console/providers#rossa-models).
+- To hide free models in every account, set `ROSSA_AGENT_DISABLE_FREE_MODELS=1` on the ROSSA service. See
   [free models](/models#free-models).
 
 ## Require your Console workspace
@@ -57,16 +57,16 @@ Allow only your organization's Console workspace. Nothing else can be connected 
 {
   "policies": [
     { "action": "integration.connect", "resource": "*", "effect": "deny" },
-    { "action": "integration.connect", "resource": "opencode", "effect": "allow" },
+    { "action": "integration.connect", "resource": "rossa", "effect": "allow" },
     { "action": "integration.use", "resource": "*", "effect": "deny" },
-    { "action": "integration.use", "resource": "opencode#org_01M3CAP8H43Z49CER6NT0Y3ZF1", "effect": "allow" },
+    { "action": "integration.use", "resource": "rossa#org_01M3CAP8H43Z49CER6NT0Y3ZF1", "effect": "allow" },
   ],
 }
 ```
 
-- `/connect` lists only the OpenCode Console, so people can sign in.
+- `/connect` lists only the ROSSA Console, so people can sign in.
 - Only your workspace works. The free tier, personal Console accounts, other organizations, API keys from environment
-  variables, and providers from `opencode.json` are blocked.
+  variables, and providers from `agent.json` are blocked.
 - Your workspace's models, MCP servers, and web search work. Change them in the Console without redeploying the policy.
 
 Replace `org_01M3CAP8H43Z49CER6NT0Y3ZF1` with your workspace's organization ID. To block free models in the workspace
@@ -80,7 +80,7 @@ Deny every provider, then allow the ones you approve. This example allows only a
 {
   "providers": {
     "company-ai": {
-      "package": "@opencode/ai/providers/openai-compatible",
+      "package": "@rossa-agent/ai/providers/openai-compatible",
       "settings": { "baseURL": "https://ai.company.example/v1" },
     },
   },
@@ -114,9 +114,9 @@ See [MCP servers, skills, and plugins](/policies#mcp-servers-skills-and-plugins)
 
 Put this template in the system configuration file (see [Deploy](#deploy)).
 
-```jsonc title="/etc/opencode/opencode.json"
+```jsonc title="/etc/rossa-agent/agent.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "policies": [
     { "action": "tool.use", "resource": "browser:*", "effect": "deny" },
     { "action": "mcp.use", "resource": "*", "effect": "deny" },
@@ -148,7 +148,7 @@ To also require a person's approval for every shell command, add these statement
 ### Remote access
 
 The background service listens on `127.0.0.1` and requires a password it generates on first start. Remote access is
-off until someone runs `opencode pair --remote` or `opencode service set remote true`. Either command serves OpenCode on
+off until someone runs `agent pair --remote` or `agent service set remote true`. Either command serves ROSSA on
 the internet through an OpenTunnel address under `opentunnel.xyz`.
 
 To turn remote access off, add this statement to the system configuration file or MDM managed preferences
@@ -160,27 +160,27 @@ To turn remote access off, add this statement to the system configuration file o
 }
 ```
 
-OpenCode then refuses pairing links, devices that already paired, and connections from other machines, and doesn't start
+ROSSA then refuses pairing links, devices that already paired, and connections from other machines, and doesn't start
 the tunnel. The CLI, desktop app and editors on the same machine keep working.
 
 Managed configuration holds from the moment the service starts, before it connects to the Console, and stops the tunnel
 from starting. A Console workspace policy loads asynchronously after startup: once loaded it blocks pairing, paired
 sessions, and non-loopback connections, but it will not prevent the tunnel from starting on restart — use managed
-configuration for that. After deploying or changing a managed statement, run `opencode service restart` as each user
+configuration for that. After deploying or changing a managed statement, run `agent service restart` as each user
 so it stops a running tunnel and closes open connections.
 
 Older clients ignore the statement, and service settings live in each user's configuration directory, where users can
 change them. Run these as each user too:
 
-1. Run `opencode service get remote`. If it prints `true`, run `opencode service set remote false`.
-2. Run `opencode service get hostname`. If it prints an address other than `127.0.0.1`, run
-   `opencode service unset hostname`. Under the policy, a service bound to a network address refuses even its own
+1. Run `agent service get remote`. If it prints `true`, run `agent service set remote false`.
+2. Run `agent service get hostname`. If it prints an address other than `127.0.0.1`, run
+   `agent service unset hostname`. Under the policy, a service bound to a network address refuses even its own
    local clients.
 3. Block `opentunnel.xyz` and `*.opentunnel.xyz` in your network or endpoint controls. This holds even if a user turns
    remote access back on.
 
 Block other tunnel services, such as ngrok and Cloudflare Tunnel, the same way. They can expose any local port,
-including OpenCode's.
+including ROSSA's.
 
 ### Console workspace
 
@@ -200,7 +200,7 @@ The Console rule that limits members to approved MCP servers covers only the ser
 - Check the server log for warnings. A statement that fails validation is dropped and the rest still apply.
 - A blocked tool call fails with `Blocked by configuration policy`, or `Blocked by <workspace>'s policy` when the rule
   comes from a Console workspace. To check the browser block, ask an agent in the desktop app to open a web page.
-- Run `opencode debug config` to print every configuration source OpenCode loaded, with its `policies`.
+- Run `agent debug config` to print every configuration source ROSSA loaded, with its `policies`.
 
 ## Versions
 

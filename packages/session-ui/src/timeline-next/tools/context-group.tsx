@@ -1,8 +1,8 @@
-import type { SessionMessageAssistantTool } from "@opencode/client/promise"
-import { AnimatedNumber } from "@opencode/ui/animated-number"
-import { Badge } from "@opencode/ui/badge"
-import { type UiI18n, useI18n } from "@opencode/ui/context/i18n"
-import { TextShimmer } from "@opencode/ui/text-shimmer"
+import type { SessionMessageAssistantTool } from "@rossa-agent/client/promise"
+import { AnimatedNumber } from "@rossa-agent/ui/animated-number"
+import { Badge } from "@rossa-agent/ui/badge"
+import { type UiI18n, useI18n } from "@rossa-agent/ui/context/i18n"
+import { TextShimmer } from "@rossa-agent/ui/text-shimmer"
 import { createMemo, For, Index, type JSX, Match, Show, Switch } from "solid-js"
 import { BasicTool } from "../../components/basic-tool"
 import { useData } from "../../context"
@@ -507,7 +507,7 @@ function SkillsItem(props: { tools: SessionMessageAssistantTool[] }) {
     }),
   )
 
-  const marker = "__OPENCODE_LOADED_SKILL__"
+  const marker = "__ROSSA_AGENT_LOADED_SKILL__"
   const loaded = createMemo(() => i18n.plural("ui.tool.loadedSkills", skills().length, { name: marker }))
 
   return (

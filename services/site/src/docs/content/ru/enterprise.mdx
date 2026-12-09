@@ -1,9 +1,9 @@
 ---
 title: "Для компаний"
-description: "Управляйте тем, какие модели, провайдеры и интеграции могут использовать сотрудники вашей организации в OpenCode."
+description: "Управляйте тем, какие модели, провайдеры и интеграции могут использовать сотрудники вашей организации в ROSSA."
 ---
 
-Используйте [политики](/policies), чтобы управлять тем, что OpenCode может использовать на машинах вашей организации. Размещайте их в управляемой конфигурации, чтобы пользователи и проекты не могли их изменить.
+Используйте [политики](/policies), чтобы управлять тем, что ROSSA может использовать на машинах вашей организации. Размещайте их в управляемой конфигурации, чтобы пользователи и проекты не могли их изменить.
 
 ## Развёртывание
 
@@ -11,16 +11,16 @@ description: "Управляйте тем, какие модели, провай
 
 | Платформа | Файл                                                  |
 | --------- | ----------------------------------------------------- |
-| macOS     | `/Library/Application Support/opencode/opencode.json` |
-| Linux     | `/etc/opencode/opencode.json`                         |
-| Windows   | `%ProgramData%\opencode\opencode.json`                |
+| macOS     | `/Library/Application Support/rossa-agent/agent.json` |
+| Linux     | `/etc/rossa-agent/agent.json`                         |
+| Windows   | `%ProgramData%\rossa\agent.json`                |
 
-В macOS их также можно развернуть через MDM как управляемые настройки для домена `ai.opencode.managed`. См. [расположение конфигурации](/config#locations).
+В macOS их также можно развернуть через MDM как управляемые настройки для домена `ai.rossa.managed`. См. [расположение конфигурации](/config#locations).
 
-```jsonc title="/etc/opencode/opencode.json"
+```jsonc title="/etc/rossa-agent/agent.json"
 {
-  "$schema": "https://opencode.ai/config.json",
-  "policies": [{ "action": "integration.use", "resource": "opencode", "effect": "deny" }],
+  "$schema": "https://rossa.ai/config.json",
+  "policies": [{ "action": "integration.use", "resource": "rossa", "effect": "deny" }],
 }
 ```
 
@@ -32,17 +32,17 @@ description: "Управляйте тем, какие модели, провай
 
 ```jsonc
 {
-  "policies": [{ "action": "integration.use", "resource": "opencode", "effect": "deny" }],
+  "policies": [{ "action": "integration.use", "resource": "rossa", "effect": "deny" }],
 }
 ```
 
-Бесплатный уровень — это интеграция `opencode` без аккаунта. Аккаунты Console после входа — `opencode#<account>`, поэтому это правило их не затрагивает.
+Бесплатный уровень — это интеграция `agent` без аккаунта. Аккаунты Console после входа — `rossa#<account>`, поэтому это правило их не затрагивает.
 
 В рабочем пространстве Console тоже могут быть доступны бесплатные модели. Чтобы заблокировать их:
 
 - В своём рабочем пространстве отключите **Free models** на вкладке Models в Console. См.
-  [Модели OpenCode](/console/providers#opencode-models).
-- Чтобы скрыть бесплатные модели во всех аккаунтах, установите `OPENCODE_DISABLE_FREE_MODELS=1` для сервиса OpenCode. См.
+  [Модели ROSSA](/console/providers#rossa-models).
+- Чтобы скрыть бесплатные модели во всех аккаунтах, установите `ROSSA_AGENT_DISABLE_FREE_MODELS=1` для сервиса ROSSA. См.
   [бесплатные модели](/models#free-models).
 
 ## Доступ только к вашему рабочему пространству Console
@@ -53,15 +53,15 @@ description: "Управляйте тем, какие модели, провай
 {
   "policies": [
     { "action": "integration.connect", "resource": "*", "effect": "deny" },
-    { "action": "integration.connect", "resource": "opencode", "effect": "allow" },
+    { "action": "integration.connect", "resource": "rossa", "effect": "allow" },
     { "action": "integration.use", "resource": "*", "effect": "deny" },
-    { "action": "integration.use", "resource": "opencode#org_01M3CAP8H43Z49CER6NT0Y3ZF1", "effect": "allow" },
+    { "action": "integration.use", "resource": "rossa#org_01M3CAP8H43Z49CER6NT0Y3ZF1", "effect": "allow" },
   ],
 }
 ```
 
-- `/connect` показывает только OpenCode Console, чтобы пользователи могли войти.
-- Работает только ваше рабочее пространство. Бесплатный уровень, личные аккаунты Console, другие организации, API-ключи из переменных окружения и провайдеры из `opencode.json` заблокированы.
+- `/connect` показывает только ROSSA Console, чтобы пользователи могли войти.
+- Работает только ваше рабочее пространство. Бесплатный уровень, личные аккаунты Console, другие организации, API-ключи из переменных окружения и провайдеры из `agent.json` заблокированы.
 - Модели, MCP-серверы и веб-поиск вашего рабочего пространства доступны. Меняйте их в Console без повторного развёртывания политики.
 
 Замените `org_01M3CAP8H43Z49CER6NT0Y3ZF1` на ID организации, которой принадлежит ваше рабочее пространство. Чтобы заблокировать бесплатные модели и в нём, отключите **Free models** в Console.
@@ -74,7 +74,7 @@ description: "Управляйте тем, какие модели, провай
 {
   "providers": {
     "company-ai": {
-      "package": "@opencode/ai/providers/openai-compatible",
+      "package": "@rossa-agent/ai/providers/openai-compatible",
       "settings": { "baseURL": "https://ai.company.example/v1" },
     },
   },

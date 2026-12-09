@@ -21,7 +21,7 @@ değiştirin:
 // V1
 {
   "plugin": [
-    "opencode-example-plugin",
+    "rossa-example-plugin",
     ["./plugin/local.ts", { "enabled": true }]
   ]
 }
@@ -29,7 +29,7 @@ değiştirin:
 // V2
 {
   "plugins": [
-    "opencode-example-plugin",
+    "rossa-example-plugin",
     {
       "package": "./plugin/local",
       "options": { "enabled": true }
@@ -38,8 +38,8 @@ değiştirin:
 }
 ```
 
-V2 yerel eklentileri hem `.opencode/plugin/` hem de `.opencode/plugins/` altından keşfeder; V2 dosyaları için
-`.opencode/plugins/` kullanın. Yapılandırılmış yerel yollar dizin belirtmelidir. Yukarıdaki örnek için taşınan uygulamayı
+V2 yerel eklentileri hem `.rossa-agent/plugin/` hem de `.rossa-agent/plugins/` altından keşfeder; V2 dosyaları için
+`.rossa-agent/plugins/` kullanın. Yapılandırılmış yerel yollar dizin belirtmelidir. Yukarıdaki örnek için taşınan uygulamayı
 `./plugin/local/index.ts` konumuna taşıyın; yapılandırılmış bir `./plugin/local.ts` dosyası günlükte bir uyarıyla atlanır.
 Eklentiyi taşırken destekleyici modülleri yanında tutun. Yerel eklentiler ve paket eklentileri aynı uygulama API'sini
 kullanır.
@@ -64,7 +64,7 @@ export const ExamplePlugin: Plugin = async ({ directory, project, client }) => {
 ```
 
 ```ts title="V2"
-import { Plugin } from "@opencode/plugin"
+import { Plugin } from "@rossa-agent/plugin"
 
 export default Plugin.define({
   id: "example",
@@ -76,12 +76,12 @@ export default Plugin.define({
 ```
 
 Her V2 eklentisi kararlı bir `id` gerektirir. Eklenti depolaması bu kimliğe göre kapsamlanır ve kimlik eklentiyi durum ile
-tanılamada da tanımlar. Yayımlanmış eklentiler, hedefledikleri OpenCode sürümüyle uyumlu bir `@opencode/plugin`
+tanılamada da tanımlar. Yayımlanmış eklentiler, hedefledikleri ROSSA sürümüyle uyumlu bir `@rossa-agent/plugin`
 sürümüne bağlı olmalıdır.
 
 ## Bağlamı taşıma
 
-V2 bağlamı hem OpenCode istemcisi hem de eklenti API'si olarak kullanılır. Çoğu işlem ayrı bir `client` özelliği altında toplanmak yerine ilgili işlev alanında yer alır.
+V2 bağlamı hem ROSSA istemcisi hem de eklenti API'si olarak kullanılır. Çoğu işlem ayrı bir `client` özelliği altında toplanmak yerine ilgili işlev alanında yer alır.
 
 | V1                                      | V2                                                                  |
 | --------------------------------------- | ------------------------------------------------------------------- |
@@ -102,7 +102,7 @@ worktree'ler ve web araması gibi birçok alan sunar. Bkz. [Eklenti bağlamını
 
 ### Katalog alanını taşıma
 
-Önceki eklenti derlemeleri, sağlayıcıları ve modelleri `ctx.catalog` üzerinden yayımlıyordu. OpenCode artık
+Önceki eklenti derlemeleri, sağlayıcıları ve modelleri `ctx.catalog` üzerinden yayımlıyordu. ROSSA artık
 `ctx.provider` ve `ctx.model` alanlarını ayrı ayrı sunduğundan `ctx.catalog.transform` çağıran eklentiler yüklenmez.
 
 | Önceki katalog API'si | Güncel karşılığı |
@@ -147,7 +147,7 @@ export const GuardPlugin: Plugin = async () => ({
 ```
 
 ```ts title="V2"
-import { Plugin } from "@opencode/plugin"
+import { Plugin } from "@rossa-agent/plugin"
 
 export default Plugin.define({
   id: "company.guard",
@@ -226,7 +226,7 @@ export const RequestPlugin: Plugin = async () => ({
 ```
 
 ```ts title="V2"
-import { Plugin } from "@opencode/plugin"
+import { Plugin } from "@rossa-agent/plugin"
 
 export default Plugin.define({
   id: "review-request",
@@ -271,7 +271,7 @@ export const ToolsPlugin = async () => ({
 ```
 
 ```ts title="V2"
-import { Plugin } from "@opencode/plugin"
+import { Plugin } from "@rossa-agent/plugin"
 
 export default Plugin.define({
   id: "greeting",
@@ -327,7 +327,7 @@ V1'in `event` geri çağırması, genel sunucu olay akışına eşzamansız bir 
 temizleme işlevinden iptal edin.
 
 ```ts title="V2"
-import { Plugin } from "@opencode/plugin"
+import { Plugin } from "@rossa-agent/plugin"
 
 export default Plugin.define({
   id: "notifications",
@@ -365,7 +365,7 @@ Bir paket geçici olarak iki uygulamayı tek varsayılan dışa aktarımdan suna
 çağırır. API'ler ayrı kalır; bu biçim kancaları otomatik olarak çevirmez.
 
 ```ts title="src/index.ts"
-import { Plugin } from "@opencode/plugin"
+import { Plugin } from "@rossa-agent/plugin"
 
 export default {
   ...Plugin.define({
@@ -386,7 +386,7 @@ export default {
 }
 ```
 
-V1 nesne giriş noktaları OpenCode `1.18.29` ve üstünde desteklenir. Daha eski V1 sürümlerini destekliyorsanız ayrı paket
+V1 nesne giriş noktaları ROSSA `1.18.29` ve üstünde desteklenir. Daha eski V1 sürümlerini destekliyorsanız ayrı paket
 sürümleri veya giriş noktaları kullanın ve desteklediğinizi belirttiğiniz en eski sürümü test edin. Destek pencereniz
 bittiğinde V1 uygulamasını kaldırın.
 

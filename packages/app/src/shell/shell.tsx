@@ -2,9 +2,9 @@ import { Title } from "@solidjs/meta"
 import { createEffect, createMemo, Show, Suspense, type ParentProps } from "solid-js"
 import { createStore } from "solid-js/store"
 import { createMediaQuery } from "@solid-primitives/media"
-import { ResizeHandle } from "@opencode/ui/resize-handle"
-import { useDialog } from "@opencode/ui/context/dialog"
-import { prefersReducedMotion } from "@opencode/ui/motion"
+import { ResizeHandle } from "@rossa-agent/ui/resize-handle"
+import { useDialog } from "@rossa-agent/ui/context/dialog"
+import { prefersReducedMotion } from "@rossa-agent/ui/motion"
 import { Titlebar } from "@/shell/titlebar/titlebar"
 import { usePlatform } from "@/runtime/platform/platform"
 import { ToastRegion } from "@/shell/notifications/toast"
@@ -94,7 +94,7 @@ function SettingsWindowShell(props: ParentProps) {
         "--shell-bottom-inset": "8px",
       }}
     >
-      <Title>{`${language.t("sidebar.settings")} · OpenCode`}</Title>
+      <Title>{`${language.t("sidebar.settings")} · ROSSA`}</Title>
       <Show when={customTitlebar()}>
         <header
           data-slot="settings-window-titlebar"

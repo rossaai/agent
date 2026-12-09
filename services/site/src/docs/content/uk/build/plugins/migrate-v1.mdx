@@ -19,7 +19,7 @@ description: "Перенесіть інструменти й хуки плагі
 // V1
 {
   "plugin": [
-    "opencode-example-plugin",
+    "rossa-example-plugin",
     ["./plugin/local.ts", { "enabled": true }]
   ]
 }
@@ -27,7 +27,7 @@ description: "Перенесіть інструменти й хуки плагі
 // V2
 {
   "plugins": [
-    "opencode-example-plugin",
+    "rossa-example-plugin",
     {
       "package": "./plugin/local",
       "options": { "enabled": true }
@@ -36,7 +36,7 @@ description: "Перенесіть інструменти й хуки плагі
 }
 ```
 
-V2 знаходить локальні плагіни і в `.opencode/plugin/`, і в `.opencode/plugins/`; для файлів V2 використовуйте `.opencode/plugins/`.
+V2 знаходить локальні плагіни і в `.rossa-agent/plugin/`, і в `.rossa-agent/plugins/`; для файлів V2 використовуйте `.rossa-agent/plugins/`.
 Налаштовані локальні шляхи мають указувати на каталоги. Для наведеного прикладу перенесіть реалізацію до
 `./plugin/local/index.ts`; налаштований файл `./plugin/local.ts` пропускається з попередженням у журналі.
 Під час перенесення тримайте допоміжні модулі поруч із плагіном. Локальні плагіни й пакетні плагіни використовують той самий API
@@ -62,7 +62,7 @@ export const ExamplePlugin: Plugin = async ({ directory, project, client }) => {
 ```
 
 ```ts title="V2"
-import { Plugin } from "@opencode/plugin"
+import { Plugin } from "@rossa-agent/plugin"
 
 export default Plugin.define({
   id: "example",
@@ -74,12 +74,12 @@ export default Plugin.define({
 ```
 
 Кожному плагіну V2 потрібен стабільний `id`. Сховище плагіна прив'язане до цього ID, і ID також ідентифікує плагін у статусі
-й діагностиці. Опубліковані плагіни мають залежати від версії `@opencode/plugin`, сумісної з випуском OpenCode,
+й діагностиці. Опубліковані плагіни мають залежати від версії `@rossa-agent/plugin`, сумісної з випуском ROSSA,
 на який вони розраховані.
 
 ## Перенесення контексту
 
-Контекст V2 — це одночасно клієнт OpenCode і API плагінів. Більшість операцій згруповано за доменами, а не
+Контекст V2 — це одночасно клієнт ROSSA і API плагінів. Більшість операцій згруповано за доменами, а не
 зібрано в окремій властивості `client`.
 
 | V1                                      | V2                                                                  |
@@ -101,7 +101,7 @@ export default Plugin.define({
 
 ### Перехід із домену каталогу
 
-У попередніх збірках плагіни публікували провайдерів і моделі через `ctx.catalog`. Тепер OpenCode надає
+У попередніх збірках плагіни публікували провайдерів і моделі через `ctx.catalog`. Тепер ROSSA надає
 окремі домени `ctx.provider` і `ctx.model`, тож плагін, який викликає `ctx.catalog.transform`, не завантажиться.
 
 | Попередній API каталогу                         | Поточний відповідник                                                     |
@@ -145,7 +145,7 @@ export const GuardPlugin: Plugin = async () => ({
 ```
 
 ```ts title="V2"
-import { Plugin } from "@opencode/plugin"
+import { Plugin } from "@rossa-agent/plugin"
 
 export default Plugin.define({
   id: "company.guard",
@@ -225,7 +225,7 @@ export const RequestPlugin: Plugin = async () => ({
 ```
 
 ```ts title="V2"
-import { Plugin } from "@opencode/plugin"
+import { Plugin } from "@rossa-agent/plugin"
 
 export default Plugin.define({
   id: "review-request",
@@ -269,7 +269,7 @@ export const ToolsPlugin = async () => ({
 ```
 
 ```ts title="V2"
-import { Plugin } from "@opencode/plugin"
+import { Plugin } from "@rossa-agent/plugin"
 
 export default Plugin.define({
   id: "greeting",
@@ -323,7 +323,7 @@ await ctx.model.transform((editor) => {
 яку повертає `setup`.
 
 ```ts title="V2"
-import { Plugin } from "@opencode/plugin"
+import { Plugin } from "@rossa-agent/plugin"
 
 export default Plugin.define({
   id: "notifications",
@@ -361,7 +361,7 @@ const settings = await ctx.storage.get("settings")
 `setup()`. API лишаються окремими; ця форма не переносить хуки автоматично.
 
 ```ts title="src/index.ts"
-import { Plugin } from "@opencode/plugin"
+import { Plugin } from "@rossa-agent/plugin"
 
 export default {
   ...Plugin.define({
@@ -382,7 +382,7 @@ export default {
 }
 ```
 
-Точки входу у вигляді об'єкта V1 підтримуються в OpenCode `1.18.29` і новіших. Якщо ви підтримуєте старіші випуски V1, використовуйте окремі
+Точки входу у вигляді об'єкта V1 підтримуються в ROSSA `1.18.29` і новіших. Якщо ви підтримуєте старіші випуски V1, використовуйте окремі
 версії пакета або точки входу й тестуйте найстаріший випуск, який заявляєте як підтримуваний. Приберіть реалізацію V1 після завершення вікна
 підтримки.
 

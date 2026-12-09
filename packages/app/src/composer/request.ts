@@ -1,5 +1,5 @@
-import { encodeFilePath, getFilename } from "@opencode/util/path"
-import { parseSessionMention } from "@opencode/util/session-mention"
+import { encodeFilePath, getFilename } from "@rossa-agent/util/path"
+import { parseSessionMention } from "@rossa-agent/util/session-mention"
 import { collectAttachmentMentions, pathAttachmentReferences, serializePrompt } from "./prompt-parts"
 import type { FileSelection } from "@/workspaces/files/model"
 import type {

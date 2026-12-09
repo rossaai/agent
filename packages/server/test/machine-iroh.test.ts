@@ -1,20 +1,20 @@
 import { expect } from "bun:test"
 import { NodeHttpServer } from "@effect/platform-node"
-import { isInvalidRequestError, OpenCode } from "@opencode/client"
-import { Database } from "@opencode/core/database/database"
-import { Environment } from "@opencode/core/environment/index"
-import { KV } from "@opencode/core/kv"
-import { Frames } from "@opencode/core/machine/frames"
-import { MachineTable } from "@opencode/core/machine/sql"
-import { Identity } from "@opencode/core/machine/identity"
-import { Iroh } from "@opencode/core/machine/iroh"
-import loadBinding, { type Binding } from "@opencode/core/machine/iroh-binding"
-import { Join } from "@opencode/core/machine/join"
-import { Link } from "@opencode/core/machine/link"
-import { Machines } from "@opencode/core/machine/machines"
-import { ConfigExperimental } from "@opencode/schema/config/experimental"
-import { Machine } from "@opencode/schema/machine"
-import { Global } from "@opencode/util/global"
+import { isInvalidRequestError, ROSSA } from "@rossa-agent/client"
+import { Database } from "@rossa-agent/core/database/database"
+import { Environment } from "@rossa-agent/core/environment/index"
+import { KV } from "@rossa-agent/core/kv"
+import { Frames } from "@rossa-agent/core/machine/frames"
+import { MachineTable } from "@rossa-agent/core/machine/sql"
+import { Identity } from "@rossa-agent/core/machine/identity"
+import { Iroh } from "@rossa-agent/core/machine/iroh"
+import loadBinding, { type Binding } from "@rossa-agent/core/machine/iroh-binding"
+import { Join } from "@rossa-agent/core/machine/join"
+import { Link } from "@rossa-agent/core/machine/link"
+import { Machines } from "@rossa-agent/core/machine/machines"
+import { ConfigExperimental } from "@rossa-agent/schema/config/experimental"
+import { Machine } from "@rossa-agent/schema/machine"
+import { Global } from "@rossa-agent/util/global"
 import { Cause, Context, Deferred, Effect, Exit, Layer, Option, Schema, Scope, Stream } from "effect"
 import { HttpRouter, HttpServer, type HttpServerRequest, type HttpServerResponse } from "effect/http"
 import { randomBytes } from "node:crypto"
@@ -102,7 +102,7 @@ const home = Effect.fnUntraced(function* (
     }
   },
 ) {
-  const directory = (yield* tmpdirScoped("opencode-machine-iroh-")).path
+  const directory = (yield* tmpdirScoped("rossa-machine-iroh-")).path
   const server = createServer()
   const http = yield* NodeHttpServer.make(() => server, { port: 0, host: "127.0.0.1" })
   yield* Effect.addFinalizer(() => Effect.sync(() => server.closeAllConnections()))
@@ -158,9 +158,9 @@ const home = Effect.fnUntraced(function* (
     state,
     context,
     machines: Context.get(context, Machines.Service),
-    api: OpenCode.make({
+    api: ROSSA.make({
       baseUrl: HttpServer.formatAddress(http.address),
-      headers: { authorization: `Basic ${btoa("opencode:secret")}` },
+      headers: { authorization: `Basic ${btoa("rossa:secret")}` },
     }),
   }
 })

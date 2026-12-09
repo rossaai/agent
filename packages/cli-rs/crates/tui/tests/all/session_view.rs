@@ -7,12 +7,12 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::time::Duration;
 
-use opencode_api::generated::V2Event;
-use opencode_api::memory::{Memory, Route as MemoryRoute};
-use opencode_api::transport::{BoxFuture, Request, Response, Transport};
-use opencode_plugin::abi;
-use opencode_tui::{Deps, Tui};
-use opencode_ui::theme::TerminalColors;
+use rossa_api::generated::V2Event;
+use rossa_api::memory::{Memory, Route as MemoryRoute};
+use rossa_api::transport::{BoxFuture, Request, Response, Transport};
+use rossa_plugin::abi;
+use rossa_tui::{Deps, Tui};
+use rossa_ui::theme::TerminalColors;
 use opentui::prelude::*;
 use opentui::testing::TestApp;
 use serde_json::{Value, json};
@@ -28,10 +28,10 @@ fn location_at(directory: &str) -> Value {
 
 fn limits(spent: f64) -> Value {
     json!({
-        "workspace": { "id": "wrk_1", "name": "Acme", "usageURL": "https://opencode.ai/console/wrk_1/usage" },
+        "workspace": { "id": "wrk_1", "name": "Acme", "usageURL": "https://rossa.ai/console/wrk_1/usage" },
         "budgets": [{
             "id": "big", "limit": 10, "spent": 0, "scope": "each", "per": "model", "coverage": "models",
-            "models": [{ "providerID": "opencode", "modelID": "big", "name": "Big Pickle", "spent": spent }],
+            "models": [{ "providerID": "rossa", "modelID": "big", "name": "Big Pickle", "spent": spent }],
             "vendors": [], "picked": false, "shared": false, "resetsAt": 1894708800000_i64,
         }],
     })
@@ -41,18 +41,18 @@ fn limits(spent: f64) -> Value {
 fn location_routes(directory: &str, query: Option<&str>, spent: f64) -> Vec<MemoryRoute> {
     let list = |data: Value| json!({ "location": location_at(directory), "data": data });
     let model = json!({
-        "id": "big", "modelID": "big", "providerID": "opencode", "name": "Big Pickle", "status": "active",
+        "id": "big", "modelID": "big", "providerID": "rossa", "name": "Big Pickle", "status": "active",
         "enabled": true, "capabilities": { "tools": true, "input": ["text"], "output": ["text"] },
         "cost": [{ "input": 10.0, "output": 30.0, "cache": { "read": 0, "write": 0 } }],
         "limit": { "context": 200000, "output": 32000 }, "time": { "released": 0 }, "variants": [],
     });
     let provider = json!({
-        "id": "opencode", "name": "OpenCode", "integrationID": "opencode", "activation": "auto",
+        "id": "rossa", "name": "ROSSA", "integrationID": "rossa", "activation": "auto",
         "package": "@ai-sdk/test",
     });
     let agent = json!({
         "id": "build", "name": "build", "mode": "primary", "hidden": false, "permissions": [],
-        "model": { "providerID": "opencode", "id": "big" },
+        "model": { "providerID": "rossa", "id": "big" },
         "request": { "settings": {}, "headers": {}, "body": {} },
     });
     let routes = [
@@ -89,7 +89,7 @@ fn turns(count: u64) -> Vec<Value> {
                         "time": { "created": created } }),
                 json!({
                     "id": format!("msg_{turn:03}b"), "type": "assistant", "agent": "build",
-                    "model": { "providerID": "opencode", "id": "big" },
+                    "model": { "providerID": "rossa", "id": "big" },
                     "time": { "created": created + 1000, "completed": created + 2000 }, "finish": "stop",
                     "content": [{ "type": "text", "text": format!("Answer {turn} one.\n\nAnswer {turn} two.\n\nAnswer {turn} three.") }],
                 }),
@@ -380,10 +380,10 @@ fn a_catalog_read_inside_the_messages_visitor_loads_after_the_render() {
 
 #[test]
 fn the_sidebar_limit_follows_the_selected_model() {
-    use opencode_local::model_pref::Model;
+    use rossa_local::model_pref::Model;
     let model = |id: &str, name: &str| {
         json!({
-            "id": id, "modelID": id, "providerID": "opencode", "name": name, "status": "active",
+            "id": id, "modelID": id, "providerID": "rossa", "name": name, "status": "active",
             "enabled": true, "capabilities": { "tools": true, "input": ["text"], "output": ["text"] },
             "cost": [{ "input": 10.0, "output": 30.0, "cache": { "read": 0, "write": 0 } }],
             "limit": { "context": 200000, "output": 32000 }, "time": { "released": 0 }, "variants": [],
@@ -399,9 +399,9 @@ fn the_sidebar_limit_follows_the_selected_model() {
     h.wait_for("Running low on Big Pickle");
     h.tui.toasts.dismiss();
     h.wait_for("$5 remaining");
-    h.tui.local.set(&Model::new("opencode", "small"), false);
+    h.tui.local.set(&Model::new("rossa", "small"), false);
     h.wait("the limit to go", || !h.app.text().contains("remaining"));
-    h.tui.local.set(&Model::new("opencode", "big"), false);
+    h.tui.local.set(&Model::new("rossa", "big"), false);
     h.wait_for("$5 remaining");
 }
 
@@ -528,7 +528,7 @@ fn a_limits_read_made_stale_is_read_again() {
     h.wait("the held limits request", || h.reads(LIMITS) == 1);
     let event: V2Event = serde_json::from_value(json!({
         "id": "evt_credential", "created": 1, "type": "credential.updated",
-        "data": { "integrationID": "opencode", "credentialID": "credential" },
+        "data": { "integrationID": "rossa", "credentialID": "credential" },
     }))
     .unwrap();
     h.tui.data.apply(vec![event]);
@@ -576,7 +576,7 @@ fn a_credential_change_reads_the_footer_limits_again() {
     let before = h.limits().len();
     let event: V2Event = serde_json::from_value(json!({
         "id": "evt_credential", "created": 1, "type": "credential.updated",
-        "data": { "integrationID": "opencode", "credentialID": "credential" },
+        "data": { "integrationID": "rossa", "credentialID": "credential" },
     }))
     .unwrap();
     h.tui.data.apply(vec![event]);
@@ -589,7 +589,7 @@ fn a_session_view_lets_go_of_its_settings_listeners() {
     h.wait_for("Answer 30 three.");
     let mounted = h.tui.settings.listener_count();
     for _ in 0..5 {
-        h.tui.navigate(opencode_tui::Route::Home);
+        h.tui.navigate(rossa_tui::Route::Home);
         h.tui.navigate(support::session_route("ses_a"));
         h.settle();
     }
@@ -619,7 +619,7 @@ fn mount_tall(earlier: usize, lines: usize, theme: Value) -> Harness {
     let mut tall = vec![
         json!({
             "type": "assistant", "id": "assistant-tall", "agent": "build",
-            "model": { "providerID": "opencode", "id": "big" }, "finish": "stop",
+            "model": { "providerID": "rossa", "id": "big" }, "finish": "stop",
             "time": { "created": 201, "completed": 203 }, "content": content,
         }),
         json!({ "type": "user", "id": "user-tall", "text": "Tall prompt", "time": { "created": 200 } }),
@@ -686,7 +686,7 @@ fn toggling_a_summary_never_moves_it() {
 /// it the rows fill the view exactly, so no offset here clamps on closing.
 #[test]
 fn an_open_group_shows_its_header_on_the_first_line() {
-    for theme in ["system", "opencode"] {
+    for theme in ["system", "rossa"] {
         let h = mount_tall(48, 9, json!({ "name": theme }));
         let (x, top) = support::at(&h.app.text(), "+ 24 commands").unwrap();
         for (steps, command) in [1, 10, 30].into_iter().flat_map(|steps| [(steps, false), (steps, true)]) {
@@ -719,13 +719,13 @@ fn an_open_group_shows_its_header_on_the_first_line() {
 /// shows none.
 #[test]
 fn a_layout_change_keeps_the_header_pinned() {
-    let h = mount_tall(48, 9, json!({ "name": "opencode" }));
+    let h = mount_tall(48, 9, json!({ "name": "rossa" }));
     let (x, top) = support::at(&h.app.text(), "+ 24 commands").unwrap();
     h.app.click(x, top);
     h.app.render();
     (0..4).for_each(|_| h.app.scroll(30, 10, true));
     let away = || {
-        h.tui.navigate(opencode_tui::Route::Home);
+        h.tui.navigate(rossa_tui::Route::Home);
         assert!(!h.app.text().contains("24 commands"), "{}", h.app.text());
         h.tui.navigate(support::session_route("ses_tall"));
         // The reader's place comes back once the session's first read lands, on another thread (`Controls::restore`);

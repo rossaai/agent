@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test"
 import { renderHelp } from "./fixture/help"
-import { ClientError, OpenCode } from "@opencode/client/promise"
-import { OPENCODE_VERSION } from "../src/version"
+import { ClientError, ROSSA } from "@rossa-agent/client/promise"
+import { ROSSA_AGENT_VERSION } from "../src/version"
 import path from "node:path"
 import { createMiniConnection, mergeInput as mergeInteractiveInput, resolveMiniTarget } from "../src/mini"
 import { mergeInput as mergeNonInteractiveInput, parseRunModel } from "../src/run/run"
@@ -33,10 +33,10 @@ describe.concurrent("mini command", () => {
       port: 0,
       fetch() {
         return Response.json({
-          version: OPENCODE_VERSION,
+          version: ROSSA_AGENT_VERSION,
           pid: process.pid,
           urls: [],
-          paths: { tmp: "/tmp/opencode" },
+          paths: { tmp: "/tmp/rossa" },
         })
       },
     })
@@ -45,10 +45,10 @@ describe.concurrent("mini command", () => {
       fetch(request) {
         authorization.push(request.headers.get("authorization"))
         return Response.json({
-          version: OPENCODE_VERSION,
+          version: ROSSA_AGENT_VERSION,
           pid: process.pid,
           urls: [],
-          paths: { tmp: "/tmp/opencode" },
+          paths: { tmp: "/tmp/rossa" },
         })
       },
     })
@@ -81,8 +81,8 @@ describe.concurrent("mini command", () => {
   })
 
   test("re-resolves a managed target when the endpoint moves before transport construction", async () => {
-    const initial = OpenCode.make({ baseUrl: "https://initial.opencode.test" })
-    const replacement = OpenCode.make({ baseUrl: "https://replacement.opencode.test" })
+    const initial = ROSSA.make({ baseUrl: "https://initial.rossa.test" })
+    const replacement = ROSSA.make({ baseUrl: "https://replacement.rossa.test" })
     const controller = new AbortController()
     const seen: (typeof initial)[] = []
     let reconnects = 0
@@ -129,7 +129,7 @@ describe.concurrent("mini command", () => {
 
     expect(result.exitCode).toBe(0)
     expect(result.stdout).toMatch(/^  mini[ \t]+Start the minimal interactive interface\r?$/m)
-    expect(result.stdout).toMatch(/^  run[ \t]+Run OpenCode with a message\r?$/m)
+    expect(result.stdout).toMatch(/^  run[ \t]+Run ROSSA with a message\r?$/m)
   })
 
   test("exposes run without legacy interactive, attach, or command modes", async () => {
@@ -160,10 +160,10 @@ describe.concurrent("mini command", () => {
         requests.push(url.pathname)
         if (url.pathname === "/api/info")
           return Response.json({
-            version: OPENCODE_VERSION,
+            version: ROSSA_AGENT_VERSION,
             pid: process.pid,
             urls: [],
-            paths: { tmp: "/tmp/opencode" },
+            paths: { tmp: "/tmp/rossa" },
           })
         if (url.pathname === "/api/location")
           return Response.json({ directory: process.cwd(), project: { id: "global", directory: process.cwd() } })
@@ -210,7 +210,7 @@ describe.concurrent("mini command", () => {
           version: "incompatible",
           pid: process.pid,
           urls: [],
-          paths: { tmp: "/tmp/opencode" },
+          paths: { tmp: "/tmp/rossa" },
         })
       },
     })
@@ -260,6 +260,6 @@ describe.concurrent("mini command", () => {
     const result = await cli(["mini", "--no-replay", "--server", "http://127.0.0.1:1"])
 
     expect(result.exitCode).toBe(1)
-    expect(result.stderr).toContain("opencode mini requires a TTY stdout")
+    expect(result.stderr).toContain("agent mini requires a TTY stdout")
   })
 })

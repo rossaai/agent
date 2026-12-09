@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import type { SessionMessageAssistant, SessionMessageInfo, SessionMessageUser } from "@opencode/client/promise"
+import type { SessionMessageAssistant, SessionMessageInfo, SessionMessageUser } from "@rossa-agent/client/promise"
 import type { Visit } from "./history/visits"
 import {
   cachedSessionLinks,
@@ -28,34 +28,34 @@ const assistantMessage = (
   type: "assistant",
   agent: "build",
   // SAFETY: test fixture constructs synthetic branded ModelRef values.
-  model: { providerID: "opencode", id: "test" } as SessionMessageAssistant["model"],
+  model: { providerID: "rossa", id: "test" } as SessionMessageAssistant["model"],
   content,
   time: { created: 2 },
 })
 
 describe("classifySessionLink", () => {
   test("classifies GitHub links with deterministic titles and ignores GitHub chrome", () => {
-    expect(classifySessionLink("https://github.com/anomalyco/opencode/pull/412")).toMatchObject({
+    expect(classifySessionLink("https://rossaai/agent/pull/412")).toMatchObject({
       kind: "github",
-      title: "PR #412 · anomalyco/opencode",
-      detail: "github.com/anomalyco/opencode/pull/412",
+      title: "PR #412 · rossaai/agent",
+      detail: "rossaai/agent/pull/412",
       fallbackIcon: "github",
     })
-    expect(classifySessionLink("https://github.com/anomalyco/opencode/issues/88")).toMatchObject({
+    expect(classifySessionLink("https://rossaai/agent/issues/88")).toMatchObject({
       kind: "github",
-      title: "Issue #88 · anomalyco/opencode",
+      title: "Issue #88 · rossaai/agent",
     })
-    expect(classifySessionLink("https://github.com/anomalyco/opencode/actions/runs/9999")).toMatchObject({
+    expect(classifySessionLink("https://rossaai/agent/actions/runs/9999")).toMatchObject({
       kind: "github",
-      title: "Actions run · anomalyco/opencode",
+      title: "Actions run · rossaai/agent",
     })
-    expect(classifySessionLink("https://github.com/anomalyco/opencode/commit/abcdef1234567890")).toMatchObject({
+    expect(classifySessionLink("https://rossaai/agent/commit/abcdef1234567890")).toMatchObject({
       kind: "github",
-      title: "Commit abcdef1 · anomalyco/opencode",
+      title: "Commit abcdef1 · rossaai/agent",
     })
-    expect(classifySessionLink("https://github.com/anomalyco/opencode")).toMatchObject({
+    expect(classifySessionLink("https://rossaai/agent")).toMatchObject({
       kind: "github",
-      title: "anomalyco/opencode",
+      title: "rossaai/agent",
     })
     expect(classifySessionLink("https://github.com/login")).toBeUndefined()
     expect(classifySessionLink("https://github.com/")).toBeUndefined()
@@ -83,8 +83,8 @@ describe("classifySessionLink", () => {
       fallbackIcon: "file-document",
     })
     expect(classifySessionLink("https://share.opncd.ai/")).toBeUndefined()
-    expect(classifySessionLink("https://opencode.ai/console/acme/go")).toBeUndefined()
-    expect(classifySessionLink("https://opencode.ai/auth/authorize")).toBeUndefined()
+    expect(classifySessionLink("https://rossa.ai/console/acme/go")).toBeUndefined()
+    expect(classifySessionLink("https://rossa.ai/auth/authorize")).toBeUndefined()
   })
 
   test("classifies local, Tailscale, LAN, workspace, and file links", () => {
@@ -131,7 +131,7 @@ describe("classifySessionLink", () => {
     for (const url of [
       "https://my-branch-123.trycloudflare.com",
       "https://tunnel-abc.cfargotunnel.com/preview",
-      "https://opencode-pr-42.vercel.app",
+      "https://rossa-pr-42.vercel.app",
       "https://feature-x.my-site.pages.dev",
       "https://deploy-preview-9--site.netlify.app",
       "https://abc123.ngrok-free.app/demo",
@@ -223,7 +223,7 @@ describe("sessionLinks", () => {
     const visits: Visit[] = [
       {
         url: "http://localhost:3000/",
-        title: "OpenCode App",
+        title: "ROSSA App",
         icon: "data:image/png;base64,AAA",
       },
     ]

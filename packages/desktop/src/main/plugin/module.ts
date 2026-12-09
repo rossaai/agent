@@ -4,8 +4,8 @@ import {
   inertModule,
   pluginWindowModules,
   type pluginSharedModules,
-} from "@opencode/plugin/gui/host"
-import type { Plugin } from "@opencode/plugin/gui/main"
+} from "@rossa-agent/plugin/gui/host"
+import type { Plugin } from "@rossa-agent/plugin/gui/main"
 
 const native = createRequire(import.meta.url)
 
@@ -13,12 +13,12 @@ const native = createRequire(import.meta.url)
 // checks against. In main, the window SDK's name resolves to the main SDK.
 const shared = {
   effect: () => import("effect"),
-  "@opencode/plugin/gui": () => import("@opencode/plugin/gui/main"),
-  "@opencode/plugin/gui/main": () => import("@opencode/plugin/gui/main"),
-  "@opencode/plugin/rpc": () => import("@opencode/plugin/rpc"),
-  "@opencode/schema/rpc": () => import("@opencode/schema/rpc"),
-  "@opencode/client": () => import("@opencode/client"),
-  "@opencode/client/effect": () => import("@opencode/client/effect"),
+  "@rossa-agent/plugin/gui": () => import("@rossa-agent/plugin/gui/main"),
+  "@rossa-agent/plugin/gui/main": () => import("@rossa-agent/plugin/gui/main"),
+  "@rossa-agent/plugin/rpc": () => import("@rossa-agent/plugin/rpc"),
+  "@rossa-agent/schema/rpc": () => import("@rossa-agent/schema/rpc"),
+  "@rossa-agent/client": () => import("@rossa-agent/client"),
+  "@rossa-agent/client/effect": () => import("@rossa-agent/client/effect"),
 } satisfies Record<(typeof pluginSharedModules)[number], () => Promise<object>>
 
 const windowOnly = new Set<string>(pluginWindowModules)

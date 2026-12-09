@@ -21,7 +21,7 @@ test.each([
 test.each([
   ["an HTTPS origin", "https://computer.example.com", "https://computer.example.com"],
   ["without trailing slashes", "https://computer.example.com//", "https://computer.example.com"],
-  ["with its port and path", " https://proxy.example:8443/opencode/ ", "https://proxy.example:8443/opencode"],
+  ["with its port and path", " https://proxy.example:8443/rossa/ ", "https://proxy.example:8443/rossa"],
   ["an empty field as remote access", "  ", undefined],
 ])("pairing address: %s", (_, value, expected) => {
   expect(parseAddress(value)).toEqual({ address: expected })

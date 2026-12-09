@@ -1,8 +1,8 @@
 export * as ConfigEntryObserver from "./entry-observer.js"
 
-import type { EventDomain } from "@opencode/plugin/effect/event"
-import type { Entry } from "@opencode/schema/config"
-import { FSUtil } from "@opencode/util/fs-util"
+import type { EventDomain } from "@rossa-agent/plugin/effect/event"
+import type { Entry } from "@rossa-agent/schema/config"
+import { FSUtil } from "@rossa-agent/util/fs-util"
 import { Effect, PubSub, Stream } from "effect"
 import path from "path"
 import { isDeepStrictEqual } from "node:util"

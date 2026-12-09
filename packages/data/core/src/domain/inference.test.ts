@@ -49,24 +49,24 @@ describe("inference stat normalization", () => {
     expect(modelAuthor("OMEN-ALPHA-free:global")).toBe("unknown")
   })
 
-  test("uses provider.model to resolve opencode route providers", () => {
+  test("uses provider.model to resolve rossa route providers", () => {
     expect(statModel("big-pickle", "claude-sonnet-4-5")).toBe("claude-sonnet-4-5")
     expect(statModel("big-pickle", "gpt-5-free")).toBe("gpt-5")
     expect(statModel("big-pickle", "xiaomi/mimo-v2.5")).toBe("mimo-v2.5")
     expect(statModel("big-pickle", "")).toBe("unknown")
-    expect(statProvider("big-pickle", "claude-sonnet-4-5", "opencode")).toBe("anthropic")
-    expect(statProvider("big-pickle", "gpt-5", "opencode")).toBe("openai")
-    expect(statProvider("big-pickle", "", "opencode")).toBe("unknown")
+    expect(statProvider("big-pickle", "claude-sonnet-4-5", "rossa")).toBe("anthropic")
+    expect(statProvider("big-pickle", "gpt-5", "rossa")).toBe("openai")
+    expect(statProvider("big-pickle", "", "rossa")).toBe("unknown")
     expect(statProvider("unknown", "", "custom-provider")).toBe("custom-provider")
   })
 
   test("attributes hy4 preview traffic to Tencent instead of the unknown provider", () => {
     expect(modelAuthor("hy4-preview")).toBe("tencent")
-    expect(toModelAggregate(aggregate("hy4-preview", "opencode"))).toMatchObject([
+    expect(toModelAggregate(aggregate("hy4-preview", "rossa"))).toMatchObject([
       { model: "hy4-preview", provider: "tencent" },
     ])
-    expect(toProviderAggregate(aggregate("hy4-preview", "opencode"))).toMatchObject([{ provider: "tencent" }])
-    expect(toGeoAggregate({ ...aggregate("hy4-preview", "opencode"), country: "US" })).toMatchObject([
+    expect(toProviderAggregate(aggregate("hy4-preview", "rossa"))).toMatchObject([{ provider: "tencent" }])
+    expect(toGeoAggregate({ ...aggregate("hy4-preview", "rossa"), country: "US" })).toMatchObject([
       { model: "hy4-preview", provider: "tencent" },
     ])
   })
@@ -112,10 +112,10 @@ describe("inference stat normalization", () => {
       { model: "omen-alpha", provider: "unknown", eligibleUsers: 12 },
     ])
     ;[
-      ["opencode-go/union-alpha", "union-alpha"],
-      ["opencode/union-alpha", "union-alpha"],
+      ["rossa-go/union-alpha", "union-alpha"],
+      ["rossa/union-alpha", "union-alpha"],
       ["tinsel-alpha-free", "tinsel-alpha"],
-      ["opencode/tinsel-alpha-free", "tinsel-alpha"],
+      ["rossa/tinsel-alpha-free", "tinsel-alpha"],
     ].forEach(([model, stealth]) => {
       expect(statModel(model, "")).toBe(stealth)
       expect(statProvider(model, "gpt-test-model", "test-provider")).toBe("unknown")
@@ -136,9 +136,9 @@ describe("inference stat normalization", () => {
     ;[
       "hungerg",
       "hungerg-free",
-      "opencode/hungerg-free",
-      "opencode-go/hungerg-free",
-      "OPENCODE-GO/HungerG-free:global",
+      "rossa/hungerg-free",
+      "rossa-go/hungerg-free",
+      "ROSSA-GO/HungerG-free:global",
     ].forEach((model) => {
       expect(statModel(model, "")).toBe("step-5")
       expect(statProvider(model, "hidden-route-model", "hidden-provider")).toBe("stepfun")
@@ -158,9 +158,9 @@ describe("inference stat normalization", () => {
   test("rolls Hy4 flash Free traffic up under Hy4 flash and Tencent", () => {
     ;[
       "hy4-flash-free",
-      "opencode/hy4-flash-free",
-      "opencode-go/hy4-flash-free",
-      "OPENCODE-GO/HY4-FLASH-FREE:global",
+      "rossa/hy4-flash-free",
+      "rossa-go/hy4-flash-free",
+      "ROSSA-GO/HY4-FLASH-FREE:global",
     ].forEach((model) => {
       expect(statModel(model, "")).toBe("hy4-flash")
       expect(statProvider(model, "", "unknown")).toBe("tencent")
@@ -221,7 +221,7 @@ describe("inference stat normalization", () => {
       "DEEPSEEK-FLASH-free:global",
       "deepseek-v4.1-flash",
       "deepseek-v4.1-flash-free",
-      "deepseek-v4-1-flash-opencode-bo44an",
+      "deepseek-v4-1-flash-rossa-bo44an",
     ].forEach((model) => {
       expect(statModel(model, "")).toBe("deepseek-v4.1-flash")
       expect(toModelAggregate(aggregate(model, "deepseek"))).toMatchObject([
@@ -235,11 +235,11 @@ describe("inference stat normalization", () => {
       ])
     })
     expect(statModel("big-pickle", "deepseek/deepseek-flash")).toBe("deepseek-v4.1-flash")
-    expect(statModel("big-pickle", "radixark/deepseek-v4-1-flash-opencode-bo44an")).toBe("deepseek-v4.1-flash")
+    expect(statModel("big-pickle", "radixark/deepseek-v4-1-flash-rossa-bo44an")).toBe("deepseek-v4.1-flash")
     expect(statModel("deepseek-v4-flash", "")).toBe("deepseek-v4-flash")
     expect(statModel("deepseek-v4-flash-vision-exp", "")).toBe("deepseek-v4-flash-vision-exp")
     expect(RETIRED_STAT_MODELS).toContain("deepseek-flash")
-    expect(RETIRED_STAT_MODELS).toContain("deepseek-v4-1-flash-opencode-bo44an")
+    expect(RETIRED_STAT_MODELS).toContain("deepseek-v4-1-flash-rossa-bo44an")
     expect(RETIRED_STAT_MODELS).not.toContain("deepseek-v4.1-flash")
   })
 
@@ -255,7 +255,7 @@ describe("inference stat normalization", () => {
     ])
 
     expect(
-      toModelAggregate({ ...aggregate("big-pickle", "opencode"), provider_model: "claude-sonnet-4-5" }),
+      toModelAggregate({ ...aggregate("big-pickle", "rossa"), provider_model: "claude-sonnet-4-5" }),
     ).toMatchObject([
       {
         provider: "anthropic",
@@ -269,7 +269,7 @@ describe("inference stat normalization", () => {
     const catalog = catalogIdentity({
       models: { "meituan/longcat-2.5-preview": {}, "cohere/north-mini-code": {}, "zhipuai/glm-5.3": {} },
       providers: {
-        opencode: {
+        rossa: {
           models: {
             "longcat-2.5-preview-free": { canonical_model_id: "meituan/longcat-2.5-preview" },
             "north-mini-code": { canonical_model_id: "cohere/north-mini-code" },
@@ -290,7 +290,7 @@ describe("inference stat normalization", () => {
     )
 
     expect(query).toContain(
-      "WHEN lower(raw_provider) = 'opencode' AND lower(raw_model) = 'longcat-2.5-preview-free' THEN 'meituan'",
+      "WHEN lower(raw_provider) = 'rossa' AND lower(raw_model) = 'longcat-2.5-preview-free' THEN 'meituan'",
     )
     expect(query).toContain("WHEN lower(model) = 'longcat-2.5-preview' THEN 'meituan'")
     expect(query).toContain("WHEN lower(model) = 'north-mini-code' THEN 'cohere'")
@@ -304,18 +304,18 @@ describe("inference stat normalization", () => {
     ])
   })
 
-  test("provider aggregates never keep opencode as the provider", () => {
-    expect(toProviderAggregate({ ...aggregate("big-pickle", "opencode"), provider_model: "gpt-5" })).toMatchObject([
+  test("provider aggregates never keep rossa as the provider", () => {
+    expect(toProviderAggregate({ ...aggregate("big-pickle", "rossa"), provider_model: "gpt-5" })).toMatchObject([
       { provider: "openai" },
     ])
-    expect(toProviderAggregate(aggregate("big-pickle", "opencode"))).toMatchObject([{ provider: "unknown" }])
+    expect(toProviderAggregate(aggregate("big-pickle", "rossa"))).toMatchObject([{ provider: "unknown" }])
     expect(toProviderAggregate(aggregate("muse-spark-1.2-contributor", "unknown"))).toMatchObject([
       { provider: "meta" },
     ])
   })
 
-  test("geo aggregates never keep opencode or big-pickle dimensions", () => {
-    expect(toGeoAggregate({ ...aggregate("big-pickle", "opencode"), country: "US" })).toMatchObject([
+  test("geo aggregates never keep rossa or big-pickle dimensions", () => {
+    expect(toGeoAggregate({ ...aggregate("big-pickle", "rossa"), country: "US" })).toMatchObject([
       { provider: "unknown", model: "unknown", country: "US" },
     ])
   })
@@ -369,9 +369,9 @@ describe("inference stat normalization", () => {
       expect(query).toContain(
         "CASE\n      WHEN lower(model) IN ('exo', 'frantic-ferret', 'iceman', 'iceman-contributor', 'omen-alpha', 'pulse-alpha', 'seaglass-alpha', 'tidepool-alpha', 'tinsel-alpha', 'union-alpha') THEN 'unknown'\n",
       )
-      expect(query).toContain("= 'opencode-go/union-alpha' THEN 'union-alpha'")
-      expect(query).toContain("= 'opencode/union-alpha' THEN 'union-alpha'")
-      expect(query).toContain("= 'opencode/tinsel-alpha' THEN 'tinsel-alpha'")
+      expect(query).toContain("= 'rossa-go/union-alpha' THEN 'union-alpha'")
+      expect(query).toContain("= 'rossa/union-alpha' THEN 'union-alpha'")
+      expect(query).toContain("= 'rossa/tinsel-alpha' THEN 'tinsel-alpha'")
       expect(query).toContain("= 'hungerg' THEN 'step-5'")
       expect(query).toContain("= 'deepseek-flash' THEN 'deepseek-v4.1-flash'")
     })
@@ -461,8 +461,8 @@ describe("inference stat normalization", () => {
     expect(queries[0]?.query).toContain(
       "CASE\n      WHEN lower(model) IN ('exo', 'frantic-ferret', 'iceman', 'iceman-contributor', 'omen-alpha', 'pulse-alpha', 'seaglass-alpha', 'tidepool-alpha', 'tinsel-alpha', 'union-alpha') THEN 'unknown'\n",
     )
-    expect(queries[0]?.query).toContain("= 'opencode-go/union-alpha' THEN 'union-alpha'")
-    expect(queries[0]?.query).toContain("= 'opencode/union-alpha' THEN 'union-alpha'")
+    expect(queries[0]?.query).toContain("= 'rossa-go/union-alpha' THEN 'union-alpha'")
+    expect(queries[0]?.query).toContain("= 'rossa/union-alpha' THEN 'union-alpha'")
     expect(queries[0]?.query).toContain("COUNT(*) AS model_requests")
     expect(queries[0]?.query).toContain("SUM(model_requests) AS total_requests")
     expect(queries[0]?.query).toContain("MAX(model_requests) AS max_model_requests")

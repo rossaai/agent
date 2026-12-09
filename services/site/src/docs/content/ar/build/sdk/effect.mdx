@@ -1,13 +1,13 @@
 ---
 title: "Effect SDK"
-description: "استضف OpenCode في برنامج Effect بـ@opencode/sdk/effect، وهو SDK المضمّن الأصلي في Effect."
+description: "استضف ROSSA في برنامج Effect بـ@rossa-agent/sdk/effect، وهو SDK المضمّن الأصلي في Effect."
 ---
 
-`@opencode/sdk/effect` هو SDK أصليّ في Effect لتضمين OpenCode. تعيد عملياته Effects وStreams محدّدة الأنواع. وعند إغلاق
+`@rossa-agent/sdk/effect` هو SDK أصليّ في Effect لتضمين ROSSA. تعيد عملياته Effects وStreams محدّدة الأنواع. وعند إغلاق
 النطاق (Scope) الذي يملك المضيف، يتحرّر الموجّه وخدمات Location ووحدات التنفيذ الخفيفة (fibers) وتسجيلات الملحقات.
 
 ```sh
-bun add @opencode/sdk effect@4.0.1
+bun add @rossa-agent/sdk effect@4.0.1
 ```
 
 ## إنشاء مضيف
@@ -15,16 +15,16 @@ bun add @opencode/sdk effect@4.0.1
 أنشئ المضيف داخل `Effect.scoped`، ثم استخدم مجموعات API المولّدة أو الاسم المستعار `sessions`.
 
 ```ts
-import { AbsolutePath, Location, OpenCode } from "@opencode/sdk/effect"
+import { AbsolutePath, Location, ROSSA } from "@rossa-agent/sdk/effect"
 import { Effect } from "effect"
 
 const program = Effect.scoped(
   Effect.gen(function* () {
-    const opencode = yield* OpenCode.create()
-    const session = yield* opencode.sessions.create({
+    const rossa = yield* ROSSA.create()
+    const session = yield* rossa.sessions.create({
       location: Location.Ref.make({ directory: AbsolutePath.make("/workspace") }),
     })
-    yield* opencode.sessions.prompt({
+    yield* rossa.sessions.prompt({
       sessionID: session.id,
       text: "Review the current changes",
     })
@@ -36,11 +36,11 @@ const session = await Effect.runPromise(program)
 ```
 
 ويستخدم المضيف المضمّن قيم المخطط نفسها والأخطاء المعلنة وخيارات الطلب وStreams التي يستخدمها
-`@opencode/client/effect`.
+`@rossa-agent/client/effect`.
 
 ```ts
-const info = yield* opencode.server.info()
-const sessions = yield* opencode.sessions.list()
+const info = yield* rossa.server.info()
+const sessions = yield* rossa.sessions.list()
 ```
 
 ## بثّ الأحداث
@@ -51,19 +51,19 @@ const sessions = yield* opencode.sessions.list()
 ```ts
 import { Effect, Stream } from "effect"
 
-yield* opencode.events.subscribe().pipe(
-  Stream.runForEach((event) => Effect.logInfo("OpenCode event", { type: event.type })),
+yield* rossa.events.subscribe().pipe(
+  Stream.runForEach((event) => Effect.logInfo("ROSSA event", { type: event.type })),
   Effect.forkScoped,
 )
 ```
 
 ## التخصيص
 
-خصّص نسخة OpenCode بتسجيل ملحقات Effect. واستخدم المضيف
+خصّص نسخة ROSSA بتسجيل ملحقات Effect. واستخدم المضيف
 المضمّن لتخصيص الوكلاء والنماذج والأدوات وغيرها من السلوك:
 
 ```ts
-import { Plugin } from "@opencode/plugin/effect"
+import { Plugin } from "@rossa-agent/plugin/effect"
 import { Effect } from "effect"
 
 const plugin = Plugin.define({
@@ -79,7 +79,7 @@ const plugin = Plugin.define({
     }),
 })
 
-yield* opencode.plugin(plugin)
+yield* rossa.plugin(plugin)
 ```
 
 راجع [وثائق ملحقات Effect الكاملة](/build/plugins/effect) لخطافات الملحقات
@@ -87,16 +87,16 @@ yield* opencode.plugin(plugin)
 
 ## الطبقة
 
-استخدم `OpenCode.layer()` عندما ينبغي أن يكون المضيف المضمّن خدمة تطبيق.
+استخدم `ROSSA.layer()` عندما ينبغي أن يكون المضيف المضمّن خدمة تطبيق.
 
 ```ts
-import { OpenCode } from "@opencode/sdk/effect"
+import { ROSSA } from "@rossa-agent/sdk/effect"
 import { Effect } from "effect"
 
 const program = Effect.gen(function* () {
-  const opencode = yield* OpenCode.Service
-  return yield* opencode.server.info()
+  const rossa = yield* ROSSA.Service
+  return yield* rossa.server.info()
 })
 
-const health = await Effect.runPromise(program.pipe(Effect.provide(OpenCode.layer())))
+const health = await Effect.runPromise(program.pipe(Effect.provide(ROSSA.layer())))
 ```

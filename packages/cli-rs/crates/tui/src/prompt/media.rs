@@ -5,7 +5,7 @@ use std::fs;
 use std::io;
 use std::path::{Path, PathBuf};
 
-use opencode_local::jsonl::server_file;
+use rossa_local::jsonl::server_file;
 use serde_json::Value;
 
 /// `promptMediaDirectory`: where history and the stash keep the videos they were given as bytes.
@@ -74,11 +74,11 @@ pub fn kept_video_extension(mime: &str) -> String {
 fn write_video(directory: &Path, base64: &str, mime: &str) -> Option<String> {
     use base64::Engine;
     let bytes = base64::engine::general_purpose::STANDARD.decode(base64.trim()).ok()?;
-    let file = directory.join(format!("{}{}", opencode_util::hash::sha256_hex(&bytes), kept_video_extension(mime)));
+    let file = directory.join(format!("{}{}", rossa_util::hash::sha256_hex(&bytes), kept_video_extension(mime)));
     if file.exists() {
         return Some(file.to_string_lossy().into_owned());
     }
-    let temporary = directory.join(format!("{}.{}.tmp", file.file_name()?.to_string_lossy(), opencode_local::id::v4()));
+    let temporary = directory.join(format!("{}.{}.tmp", file.file_name()?.to_string_lossy(), rossa_local::id::v4()));
     let written = fs::create_dir_all(directory)
         .and_then(|()| fs::write(&temporary, &bytes))
         .and_then(|()| fs::rename(&temporary, &file));
@@ -160,13 +160,13 @@ pub fn read_kept(prompt: &Value) -> Vec<(usize, String, String)> {
         .filter_map(|(index, file)| {
             let uri = file["uri"].as_str().filter(|uri| uri.starts_with("file:"))?;
             let path = file["path"].as_str().filter(|path| !path.is_empty())?;
-            let limit = opencode_ui::prompt_input::attach::MAX_LOCAL_ATTACHMENT_BYTES;
+            let limit = rossa_ui::prompt_input::attach::MAX_LOCAL_ATTACHMENT_BYTES;
             let info = fs::metadata(path).ok().filter(|info| info.is_file() && info.len() <= limit)?;
             let bytes = fs::read(path).ok().filter(|bytes| bytes.len() as u64 == info.len())?;
             let extension =
                 Path::new(path).extension().map(|ext| ext.to_string_lossy().to_lowercase()).unwrap_or_default();
             // The file's type when it is a video's, else a video type named for its extension.
-            let typed = opencode_util::mime::mime_type(path);
+            let typed = rossa_util::mime::mime_type(path);
             let mime = if typed.starts_with("video/") { typed.to_owned() } else { format!("video/{extension}") };
             let data = base64::engine::general_purpose::STANDARD.encode(bytes);
             Some((index, uri.to_owned(), format!("data:{mime};base64,{data}")))

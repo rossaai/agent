@@ -62,7 +62,7 @@ pub fn offset(width: u16, openness: f64) -> u16 {
 pub(crate) fn slides(tui: &Tui) -> bool {
     tui.settings.experiment("quiet-chrome")
         && tui.settings.experiment("drawer-slide")
-        && opencode_ui::motion::enabled(tui.config().info.animations)
+        && rossa_ui::motion::enabled(tui.config().info.animations)
         && (tui.frame.atomic_frames.get() || atomic(&tui.app))
 }
 

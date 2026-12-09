@@ -43,9 +43,9 @@ pub fn no_proxy(upper: Option<&str>, lower: Option<&str>) -> String {
     entries.join(",")
 }
 
-/// `OPENCODE_CLIENT` defaults to `opencode-native`. An explicitly empty value is retained.
+/// `ROSSA_AGENT_CLIENT` defaults to `rossa-native`. An explicitly empty value is retained.
 pub fn client() -> String {
-    std::env::var("OPENCODE_CLIENT").unwrap_or_else(|_| "opencode-native".to_owned())
+    std::env::var("ROSSA_AGENT_CLIENT").unwrap_or_else(|_| "rossa-native".to_owned())
 }
 
 #[cfg(test)]

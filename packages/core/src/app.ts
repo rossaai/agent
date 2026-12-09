@@ -1,7 +1,7 @@
 export * as App from "./app.js"
 
 import { Context, Layer } from "effect"
-import { makeGlobalNode } from "@opencode/util/effect/app-node"
+import { makeGlobalNode } from "@rossa-agent/util/effect/app-node"
 
 export interface Info {
   readonly name: string
@@ -9,11 +9,11 @@ export interface Info {
   readonly channel: string
 }
 
-export class Service extends Context.Service<Service, Info>()("@opencode/App") {}
+export class Service extends Context.Service<Service, Info>()("@rossa-agent/App") {}
 
 export function make(input: Partial<Info> = {}): Info {
   return {
-    name: input.name ?? "opencode",
+    name: input.name ?? "rossa",
     version: input.version ?? "unknown",
     channel: input.channel ?? "unknown",
   }

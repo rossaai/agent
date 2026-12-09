@@ -1,7 +1,7 @@
 //! Rename a session or generate its title.
 
-use opencode_api::generated::SessionUpdateInput;
-use opencode_ui::prompt::{PromptProps, prompt};
+use rossa_api::generated::SessionUpdateInput;
+use rossa_ui::prompt::{PromptProps, prompt};
 
 use crate::prelude::*;
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # backfill-blockmaps.sh <version>...: builds the .blockmap for each published Windows installer and macOS zip of
-# the given stable versions from the signed files on opencode.ai/files and uploads it next to them. Releases before
+# the given stable versions from the signed files on rossa.ai/files and uploads it next to them. Releases before
 # publish-desktop.sh built blockmaps shipped without them, so electron-updater could not update differentially
 # from them. A blockmap that already exists is left alone; a file the version never shipped is skipped.
 . "$(dirname "$0")/lib.sh"
@@ -15,7 +15,7 @@ for version in "$@"; do
     die "Invalid release version: $version"
 done
 
-names=(opencode-desktop-win-arm64.exe opencode-desktop-win-x64.exe opencode-desktop-mac-arm64.zip opencode-desktop-mac-x64.zip)
+names=(rossa-desktop-win-arm64.exe rossa-desktop-win-x64.exe rossa-desktop-mac-arm64.zip rossa-desktop-mac-x64.zip)
 status() {
   curl -sS -o /dev/null -w '%{http_code}' --head "$1"
 }
@@ -24,7 +24,7 @@ credentials=false
 for version in "$@"; do
   dir=$(mktemp -d)
   for name in "${names[@]}"; do
-    url="https://opencode.ai/files/bin/$version/$name"
+    url="https://rossa.ai/files/bin/$version/$name"
     case "$(status "$url.blockmap")" in
       200) echo "$version/$name.blockmap exists" && continue ;;
       404) ;;
@@ -45,7 +45,7 @@ for version in "$@"; do
       r2_credentials
       credentials=true
     fi
-    OPENCODE_VERSION=$version upload_file "$dir/$name.blockmap" "$name.blockmap" application/octet-stream ||
+    ROSSA_AGENT_VERSION=$version upload_file "$dir/$name.blockmap" "$name.blockmap" application/octet-stream ||
       die "Upload failed: $version/$name.blockmap"
     echo "uploaded bin/$version/$name.blockmap"
   done

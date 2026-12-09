@@ -1,15 +1,15 @@
 import { describe, expect, test } from "bun:test"
-import { Message, Media, TextPart } from "@opencode/ai/effect"
-import { Model } from "@opencode/core/model"
-import { Provider } from "@opencode/core/provider"
-import { SessionMessage } from "@opencode/core/session/message"
-import { AgentAttachment, Base64, FileAttachment, SkillAttachment } from "@opencode/schema/prompt"
-import { Skill } from "@opencode/schema/skill"
-import { toLLMMessages } from "@opencode/core/session/runner/to-llm-message"
-import { Agent } from "@opencode/core/agent"
-import { Shell } from "@opencode/schema/shell"
-import { Location } from "@opencode/schema/location"
-import { AbsolutePath } from "@opencode/schema/schema"
+import { Message, Media, TextPart } from "@rossa-agent/ai/effect"
+import { Model } from "@rossa-agent/core/model"
+import { Provider } from "@rossa-agent/core/provider"
+import { SessionMessage } from "@rossa-agent/core/session/message"
+import { AgentAttachment, Base64, FileAttachment, SkillAttachment } from "@rossa-agent/schema/prompt"
+import { Skill } from "@rossa-agent/schema/skill"
+import { toLLMMessages } from "@rossa-agent/core/session/runner/to-llm-message"
+import { Agent } from "@rossa-agent/core/agent"
+import { Shell } from "@rossa-agent/schema/shell"
+import { Location } from "@rossa-agent/schema/location"
+import { AbsolutePath } from "@rossa-agent/schema/schema"
 import { DateTime } from "effect"
 import path from "path"
 import { pathToFileURL } from "url"
@@ -987,15 +987,15 @@ Earlier work
     ])
   })
 
-  test("replays flat state under an OpenCode hosted model's route key", () => {
-    const opencode = Model.Ref.make({ id: Model.ID.make("claude-fable-5"), providerID: Provider.ID.opencode })
+  test("replays flat state under an ROSSA hosted model's route key", () => {
+    const rossa = Model.Ref.make({ id: Model.ID.make("claude-fable-5"), providerID: Provider.ID.rossa })
     const messages = toLLMMessages(
       [
         SessionMessage.Assistant.make({
-          id: id("assistant-opencode-reasoning"),
+          id: id("assistant-rossa-reasoning"),
           type: "assistant",
           agent: build,
-          model: opencode,
+          model: rossa,
           content: [
             SessionMessage.AssistantReasoning.make({
               type: "reasoning",
@@ -1007,7 +1007,7 @@ Earlier work
           time: { created, completed: created },
         }),
       ],
-      opencode,
+      rossa,
       "anthropic",
     )
 

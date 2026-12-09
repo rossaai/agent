@@ -25,14 +25,14 @@ permissions:
 
 jobs:
   backfill:
-    if: github.repository == 'anomalyco/opencode' && github.ref == 'refs/heads/dev'
+    if: github.repository == 'rossaai/agent' && github.ref == 'refs/heads/dev'
     runs-on: ubuntu-24.04
     environment: release
     permissions:
       contents: read
       id-token: write
     env:
-      OPENCODE_DRY_RUN: ${{ inputs.dry_run }}
+      ROSSA_AGENT_DRY_RUN: ${{ inputs.dry_run }}
     steps:
       - name: Check out release scripts
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
@@ -48,8 +48,8 @@ jobs:
         with:
           output-env-credentials: false
           output-credentials: true
-          role-to-assume: arn:aws:iam::604439173067:role/github/opencode-release
-          role-session-name: opencode-${{ github.run_id }}
+          role-to-assume: arn:aws:iam::604439173067:role/github/rossa-release
+          role-session-name: rossa-${{ github.run_id }}
           aws-region: us-east-1
       - name: Cloudflare token
         id: cloudflare-token

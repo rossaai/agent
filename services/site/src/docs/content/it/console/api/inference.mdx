@@ -3,11 +3,11 @@ title: "API di inferenza"
 description: "Chiama modelli compatibili con OpenAI, Anthropic e Gemini tramite l'inferenza di Console con un solo header di autenticazione."
 ---
 
-Console offre API di inferenza compatibili con OpenAI, Anthropic e Gemini all'indirizzo `https://opencode.ai/inference`. Invia una
+Console offre API di inferenza compatibili con OpenAI, Anthropic e Gemini all'indirizzo `https://rossa.ai/inference`. Invia una
 richiesta `POST` JSON all'endpoint che corrisponde alla famiglia API del modello.
 
 ```bash
-curl -X POST "https://opencode.ai/inference/openai/v1/chat/completions" \
+curl -X POST "https://rossa.ai/inference/openai/v1/chat/completions" \
   -H "Authorization: Bearer <token>" \
   -H "Content-Type: application/json" \
   -d '{
@@ -18,8 +18,8 @@ curl -X POST "https://opencode.ai/inference/openai/v1/chat/completions" \
 
 ## Autenticazione
 
-Sostituisci `<token>` con una [chiave API personale](/console/api#personal-api-keys) o una [chiave di account di servizio](/console/api#service-accounts) creata nella [Console](https://opencode.ai/console). I modelli a pagamento
-richiedono l'header. I modelli chat del piano Free sono disponibili solo da OpenCode; gli altri client ricevono HTTP `403`,
+Sostituisci `<token>` con una [chiave API personale](/console/api#personal-api-keys) o una [chiave di account di servizio](/console/api#service-accounts) creata nella [Console](https://rossa.ai/console). I modelli a pagamento
+richiedono l'header. I modelli chat del piano Free sono disponibili solo da ROSSA; gli altri client ricevono HTTP `403`,
 anche con una chiave API. Usa modelli a pagamento o un abbonamento [Go](/console/go) da altri client.
 
 ```text
@@ -41,7 +41,7 @@ Authorization: Bearer <token>
 Ogni modello è disponibile tramite una famiglia di API. Consulta la tabella degli [endpoint dei modelli](/console/models#endpoints) oppure scarica l'elenco aggiornato:
 
 ```bash
-curl https://opencode.ai/inference/v1/models
+curl https://rossa.ai/inference/v1/models
 ```
 
 La documentazione dell'[API dell'elenco dei modelli](/console/api/models) descrive tutti i campi della risposta e l'elenco di Console,
@@ -52,7 +52,7 @@ che comprende anche i provider collegati.
 I modelli aperti come `kimi-k3`, `glm-5.3`, `minimax-m3` e i modelli gratuiti usano l'API Chat Completions.
 
 ```bash
-curl -X POST "https://opencode.ai/inference/openai/v1/chat/completions" \
+curl -X POST "https://rossa.ai/inference/openai/v1/chat/completions" \
   -H "Authorization: Bearer <token>" \
   -H "Content-Type: application/json" \
   -d '{
@@ -66,7 +66,7 @@ curl -X POST "https://opencode.ai/inference/openai/v1/chat/completions" \
 I modelli GPT usano l'API Responses.
 
 ```bash
-curl -X POST "https://opencode.ai/inference/openai/v1/responses" \
+curl -X POST "https://rossa.ai/inference/openai/v1/responses" \
   -H "Authorization: Bearer <token>" \
   -H "Content-Type: application/json" \
   -d '{
@@ -80,7 +80,7 @@ curl -X POST "https://opencode.ai/inference/openai/v1/responses" \
 I modelli Claude e Qwen usano l'API Messages. `max_tokens` è obbligatorio.
 
 ```bash
-curl -X POST "https://opencode.ai/inference/anthropic/v1/messages" \
+curl -X POST "https://rossa.ai/inference/anthropic/v1/messages" \
   -H "Authorization: Bearer <token>" \
   -H "Content-Type: application/json" \
   -d '{
@@ -96,7 +96,7 @@ I modelli Gemini prendono modello e metodo nel percorso. Sostituisci `:generateC
 trasmettere la risposta in streaming.
 
 ```bash
-curl -X POST "https://opencode.ai/inference/google/v1beta/models/gemini-4-argon:generateContent" \
+curl -X POST "https://rossa.ai/inference/google/v1beta/models/gemini-4-argon:generateContent" \
   -H "Authorization: Bearer <token>" \
   -H "Content-Type: application/json" \
   -d '{
@@ -110,7 +110,7 @@ I modelli di decisione come `jev-1.14`, `gemini-decision-1` e `gpt-6-luna-decisi
 `state` invece di generare testo. Vedi i [modelli di decisione](/console/models#jev) per i tipi di domanda e gli input media.
 
 ```bash
-curl -X POST "https://opencode.ai/inference/systemone/v1/systemone" \
+curl -X POST "https://rossa.ai/inference/systemone/v1/systemone" \
   -H "Authorization: Bearer <token>" \
   -H "Content-Type: application/json" \
   -d '{
@@ -128,7 +128,7 @@ I modelli di embedding come `text-embedding-3-small` e `qwen3-embedding-8b` usan
 i [modelli di embedding](/console/models#embedding-models) per ogni modello e opzione.
 
 ```bash
-curl -X POST "https://opencode.ai/inference/openai/v1/embeddings" \
+curl -X POST "https://rossa.ai/inference/openai/v1/embeddings" \
   -H "Authorization: Bearer <token>" \
   -H "Content-Type: application/json" \
   -d '{
@@ -152,7 +152,7 @@ chunk di utilizzo finale per Chat Completions con `stream_options.include_usage`
   "prompt_tokens": 1200,
   "completion_tokens": 300,
   "cost": 0.00412,
-  "opencode": {
+  "rossa": {
     "billing_source": "balance",
     "list_cost": 0.00412,
     "tokens": { "input": 1200, "output": 300, "reasoning": 120, "cache_read": 8000, "cache_write_5m": 0, "cache_write_1h": 0 }
@@ -163,11 +163,11 @@ chunk di utilizzo finale per Chat Completions con `stream_options.include_usage`
 | Campo                     | Significato                                                                                                                  |
 | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
 | `cost`                    | Dollari statunitensi addebitati al tuo saldo. `0` per i modelli gratuiti e per l'utilizzo di [Go](/console/go) entro i suoi limiti. Con la chiave del tuo provider, una stima di quanto addebita il tuo provider, a meno che non riporti il proprio; assente quando il modello non ha un prezzo. |
-| `opencode.billing_source` | `free`, `balance`, `go`, `go-plus` o `byok` (la chiave del tuo provider).                                                    |
-| `opencode.list_cost`      | Dollari statunitensi al prezzo del modello, compresi orari di punta e prezzi per contesti lunghi.                            |
-| `opencode.estimated`      | `true` quando `cost` è una stima al prezzo del modello invece di un importo addebitato da OpenCode. Impostato solo con la chiave del tuo provider. |
-| `opencode.allowance`      | Solo Go: quanto la richiesta ha conteggiato nei tuoi [limiti di utilizzo](/console/go#usage-limits), in dollari del limite mensile del piano. |
-| `opencode.tokens`         | I token per cui sei stato addebitato. `input` esclude letture e scritture della cache; `output` include `reasoning`.          |
+| `rossa.billing_source` | `free`, `balance`, `go`, `go-plus` o `byok` (la chiave del tuo provider).                                                    |
+| `rossa.list_cost`      | Dollari statunitensi al prezzo del modello, compresi orari di punta e prezzi per contesti lunghi.                            |
+| `rossa.estimated`      | `true` quando `cost` è una stima al prezzo del modello invece di un importo addebitato da ROSSA. Impostato solo con la chiave del tuo provider. |
+| `rossa.allowance`      | Solo Go: quanto la richiesta ha conteggiato nei tuoi [limiti di utilizzo](/console/go#usage-limits), in dollari del limite mensile del piano. |
+| `rossa.tokens`         | I token per cui sei stato addebitato. `input` esclude letture e scritture della cache; `output` include `reasoning`.          |
 
 Per la generazione di immagini, la risposta include gli stessi campi. In streaming, li include per ogni immagine completata,
 con il costo cumulativo fino a quel momento. Il costo è noto al termine della risposta, prima dell'aggiornamento del saldo o

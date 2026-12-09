@@ -1,15 +1,15 @@
 import { describe, expect } from "bun:test"
-import { ToolFailure } from "@opencode/ai/effect"
+import { ToolFailure } from "@rossa-agent/ai/effect"
 import { Effect, Option, Types } from "effect"
-import type { ToolHooks } from "@opencode/plugin/effect/tool"
-import { Agent } from "@opencode/core/agent"
-import { Environment } from "@opencode/core/environment/index"
-import { PlanPlugin } from "@opencode/core/plugin/plan"
-import { Permission } from "@opencode/core/permission"
-import { Session } from "@opencode/core/session"
-import { SessionMessage } from "@opencode/core/session/message"
-import { Tool } from "@opencode/schema/tool"
-import { Global } from "@opencode/util/global"
+import type { ToolHooks } from "@rossa-agent/plugin/effect/tool"
+import { Agent } from "@rossa-agent/core/agent"
+import { Environment } from "@rossa-agent/core/environment/index"
+import { PlanPlugin } from "@rossa-agent/core/plugin/plan"
+import { Permission } from "@rossa-agent/core/permission"
+import { Session } from "@rossa-agent/core/session"
+import { SessionMessage } from "@rossa-agent/core/session/message"
+import { Tool } from "@rossa-agent/schema/tool"
+import { Global } from "@rossa-agent/util/global"
 import path from "path"
 import { it } from "../lib/effect"
 import { host } from "./host"
@@ -17,7 +17,7 @@ import { host } from "./host"
 const sessionID = Session.ID.make("ses_plan_test")
 const plan = Agent.ID.make("plan")
 const home = "/home/plan-test"
-const planDirectory = path.join(home, ".opencode", "plan")
+const planDirectory = path.join(home, ".rossa-agent", "plan")
 
 /** Runs the plan plugin against stubbed domains, capturing the plan agent and the tool hook. */
 const run = Effect.fnUntraced(function* () {

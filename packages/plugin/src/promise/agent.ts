@@ -1,5 +1,5 @@
-import type { AgentApi } from "@opencode/client/promise/api"
-import type { Agent } from "@opencode/schema/agent"
+import type { AgentApi } from "@rossa-agent/client/promise/api"
+import type { Agent } from "@rossa-agent/schema/agent"
 import type { Types } from "effect"
 import type { Transform } from "./registration.js"
 

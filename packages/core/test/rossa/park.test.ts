@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test } from "bun:test"
-import { RossaPark } from "@opencode/core/rossa/park"
+import { RossaPark } from "@rossa-agent/core/rossa/park"
 
 const SSE = 'event: message_stop\ndata: {"type":"message_stop"}\n\n'
 

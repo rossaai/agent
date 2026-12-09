@@ -3,7 +3,7 @@ title: Go
 description: Un accès fiable à des modèles ouverts pour le développement, avec trois offres pour une personne ou toute une équipe.
 ---
 
-OpenCode Go vous donne un accès fiable aux modèles ouverts populaires pour le développement, avec trois offres mensuelles :
+ROSSA Go vous donne un accès fiable aux modèles ouverts populaires pour le développement, avec trois offres mensuelles :
 
 | Offre | Prix | Utilisation incluse |
 | --- | --- | --- |
@@ -11,14 +11,14 @@ OpenCode Go vous donne un accès fiable aux modèles ouverts populaires pour le 
 | **Go Plus** | **40 $ par mois** | Limites d’utilisation plus élevées pour les modèles ci-dessous |
 | **Go Teams** | **20 $ par membre et par mois**, minimum 2 membres | Chaque membre dispose de ses propres limites, supérieures de 5 $ par mois à celles de Go pour chaque modèle |
 
-Go fonctionne comme n’importe quel autre fournisseur dans OpenCode. Vous vous abonnez à OpenCode Go et obtenez votre clé d’API. C’est **entièrement facultatif** et vous n’en avez pas besoin pour utiliser OpenCode.
+Go fonctionne comme n’importe quel autre fournisseur dans ROSSA. Vous vous abonnez à ROSSA Go et obtenez votre clé d’API. C’est **entièrement facultatif** et vous n’en avez pas besoin pour utiliser ROSSA.
 
 Le service est conçu principalement pour les utilisateurs internationaux et offre un accès mondial stable.
 
 ## Fonctionnement
 
-1. Connectez-vous à l’[OpenCode Console](https://opencode.ai/console), abonnez-vous à Go, Go Plus ou Go Teams, ajoutez vos informations de facturation et copiez votre clé d’API.
-2. Lancez `/connect` dans le TUI, sélectionnez **OpenCode Go** et collez votre clé d’API.
+1. Connectez-vous à l’[ROSSA Console](https://rossa.ai/console), abonnez-vous à Go, Go Plus ou Go Teams, ajoutez vos informations de facturation et copiez votre clé d’API.
+2. Lancez `/connect` dans le TUI, sélectionnez **ROSSA Go** et collez votre clé d’API.
 
    ```text
    /connect
@@ -36,7 +36,7 @@ Le service est conçu principalement pour les utilisateurs internationaux et off
   à 20 $ par membre et par mois, avec un minimum de 2 membres (40 $/mois). La deuxième place est déjà comprise dans l’abonnement : le prochain membre rejoint donc l’espace sans frais supplémentaires. Au-delà de deux membres, toute personne qui rejoint l’espace en cours de période est facturée 20 $ et bénéficie d’un quota mensuel complet. Les comptes de service ne sont pas couverts par Go Teams.
 </Callout>
 
-Consultez la [liste actuelle des modèles](https://opencode.ai/console/go#models). Elle peut changer au fil de nos tests et de nos ajouts.
+Consultez la [liste actuelle des modèles](https://rossa.ai/console/go#models). Elle peut changer au fil de nos tests et de nos ajouts.
 
 ### Activer les modèles restreints
 
@@ -61,33 +61,33 @@ Les propriétaires et administrateurs peuvent payer Go, y compris les renouvelle
 
 ## Où puis-je l’utiliser ?
 
-OpenCode Go est conçu pour [OpenCode](https://opencode.ai) et les autres agents de code qui produisent des types de requêtes similaires. Le trafic est surveillé pour détecter les abus qui dégradent l’expérience des autres utilisateurs.
+ROSSA Go est conçu pour [ROSSA](https://rossa.ai) et les autres agents de code qui produisent des types de requêtes similaires. Le trafic est surveillé pour détecter les abus qui dégradent l’expérience des autres utilisateurs.
 
 Voici les recommandations pour votre client :
 
 1. Envoyer des requêtes caractéristiques d’un agent de code
 2. S’identifier avec son propre user agent, comme `my-coding-agent/1.0`, plutôt qu’avec un nom générique de SDK ou de bibliothèque HTTP.
-3. Envoyer un ID de session stable dans `x-opencode-session` pour chaque conversation, afin que nous puissions optimiser le routage et la mise en cache des prompts.
+3. Envoyer un ID de session stable dans `x-rossa-session` pour chaque conversation, afin que nous puissions optimiser le routage et la mise en cache des prompts.
 
-Les requêtes de [décision](#decision-models) et d’[embedding](#embedding-models) n’ont pas besoin de `x-opencode-session` : n’importe quel client, comme une bibliothèque RAG, un fournisseur de mémoire ou un script, peut donc les envoyer avec votre clé Go.
+Les requêtes de [décision](#decision-models) et d’[embedding](#embedding-models) n’ont pas besoin de `x-rossa-session` : n’importe quel client, comme une bibliothèque RAG, un fournisseur de mémoire ou un script, peut donc les envoyer avec votre clé Go.
 
 Consultez [Harnesses](/console/harnesses) pour configurer Go dans Claude Code, Codex, Hermes, OpenClaw, Pi et Raycast.
 
 ### Clients validés
 
-Outre OpenCode, les clients suivants ont été validés pour fonctionner correctement avec OpenCode Go, sans garantie qu’ils continuent de fonctionner à l’avenir.
+Outre ROSSA, les clients suivants ont été validés pour fonctionner correctement avec ROSSA Go, sans garantie qu’ils continuent de fonctionner à l’avenir.
 
 | Client | Prise en charge des sessions |
 | --- | --- |
-| **Hermes** | Mettez à jour vers **v0.21.6 ou ultérieur**, qui envoie l’en-tête sur les requêtes OpenCode principales et auxiliaires ([PR #101864](https://github.com/NousResearch/hermes-agent/pull/101864)). |
+| **Hermes** | Mettez à jour vers **v0.21.6 ou ultérieur**, qui envoie l’en-tête sur les requêtes ROSSA principales et auxiliaires ([PR #101864](https://github.com/NousResearch/hermes-agent/pull/101864)). |
 | **Claude Code** | Go reconnaît son en-tête de session natif. Aucun wrapper d’en-tête personnalisé n’est nécessaire. |
 | **Codex** | Go reconnaît son en-tête de session natif. Certaines versions et configurations de proxy l’omettent encore ; préservez l’en-tête de session lors du transfert des requêtes. |
-| **ZCode** | Go reconnaît son en-tête de session natif. Notre [demande pour `x-opencode-session`](https://github.com/zai-org/feedback/issues/492) reste ouverte, mais il n’est plus nécessaire d’envoyer cet en-tête précis. |
-| **Pi** | Les versions actuelles envoient les informations de session pour OpenCode. Mettez à jour les installations plus anciennes. |
+| **ZCode** | Go reconnaît son en-tête de session natif. Notre [demande pour `x-rossa-session`](https://github.com/zai-org/feedback/issues/492) reste ouverte, mais il n’est plus nécessaire d’envoyer cet en-tête précis. |
+| **Pi** | Les versions actuelles envoient les informations de session pour ROSSA. Mettez à jour les installations plus anciennes. |
 | **jcode** | Mettez à jour vers **v0.81.6 ou ultérieur**, qui inclut le [correctif d’en-tête de session](https://github.com/1jehuang/jcode/issues/1167). |
-| **OpenClaw** | Les versions actuelles envoient `x-opencode-session` sur les requêtes Go. La connexion par navigateur nécessite **2026.11.7 ou ultérieur**. |
-| **Kilo Code CLI** | Les versions contenant la [PR #13752](https://github.com/Kilo-Org/kilocode/pull/13752) restaurent les en-têtes de session OpenCode. Ce correctif couvre le CLI, pas l’extension VS Code. Consultez [le ticket #13723](https://github.com/Kilo-Org/kilocode/issues/13723). |
-| **MiMo Code** | Passez à la **v0.1.16 ou à une version ultérieure** pour que `x-opencode-session` soit envoyé dans les requêtes Go ([PR #2655](https://github.com/XiaomiMiMo/MiMo-Code/pull/2655)). |
+| **OpenClaw** | Les versions actuelles envoient `x-rossa-session` sur les requêtes Go. La connexion par navigateur nécessite **2026.11.7 ou ultérieur**. |
+| **Kilo Code CLI** | Les versions contenant la [PR #13752](https://github.com/Kilo-Org/kilocode/pull/13752) restaurent les en-têtes de session ROSSA. Ce correctif couvre le CLI, pas l’extension VS Code. Consultez [le ticket #13723](https://github.com/Kilo-Org/kilocode/issues/13723). |
+| **MiMo Code** | Passez à la **v0.1.16 ou à une version ultérieure** pour que `x-rossa-session` soit envoyé dans les requêtes Go ([PR #2655](https://github.com/XiaomiMiMo/MiMo-Code/pull/2655)). |
 
 ### Clients problématiques connus
 
@@ -109,9 +109,9 @@ Les modèles payants que vous utilisez sur Go partagent un seul quota. Sur Go Te
 
 Même si vous changez de modèle, les requêtes restent imputées au même quota. Si vous atteignez une limite, vous pouvez utiliser un modèle gratuit ou activer l’option [Extra Usage](#usage-beyond-limits) pour utiliser vos crédits Console jusqu’à ce que vous disposiez à nouveau d’un quota.
 
-La [limite mensuelle](https://opencode.ai/console/go#limits) de chaque modèle indique l’utilisation que votre offre couvre si vous n’utilisez que ce modèle sur le mois. Par exemple, 1,50 $ d’utilisation sur un modèle avec une limite de 15 $ consomme 10 % de votre quota mensuel. Tout comme 6 $ sur un modèle avec une limite de 60 $. Les réponses Go indiquent la part du quota consommée par chaque requête dans [`opencode.allowance`](/console/api/inference#cost).
+La [limite mensuelle](https://rossa.ai/console/go#limits) de chaque modèle indique l’utilisation que votre offre couvre si vous n’utilisez que ce modèle sur le mois. Par exemple, 1,50 $ d’utilisation sur un modèle avec une limite de 15 $ consomme 10 % de votre quota mensuel. Tout comme 6 $ sur un modèle avec une limite de 60 $. Les réponses Go indiquent la part du quota consommée par chaque requête dans [`rossa.allowance`](/console/api/inference#cost).
 
-Les [prix des tokens](https://opencode.ai/console/go#pricing) sont par million de tokens et identiques pour Go, Go Plus et Go Teams.
+Les [prix des tokens](https://rossa.ai/console/go#pricing) sont par million de tokens et identiques pour Go, Go Plus et Go Teams.
 
 Les modèles de [décision](#decision-models) et d’[embedding](#embedding-models) sont au prix catalogue, sans remise Go : leur limite mensuelle correspond à ce que vous payez, 10 $ sur Go et 40 $ sur Go Plus. Sur Go Teams, elle est de 15 $, soit 5 $ de plus que Go comme sur chaque modèle.
 
@@ -119,9 +119,9 @@ Les modèles de [décision](#decision-models) et d’[embedding](#embedding-mode
 
 ### Requêtes estimées
 
-La page Go de Console [estime le nombre de requêtes par tranche de 5 heures](https://opencode.ai/console/go#limits) pour chaque modèle, d’après l’utilisation habituelle de Go. L’utilisation réelle varie.
+La page Go de Console [estime le nombre de requêtes par tranche de 5 heures](https://rossa.ai/console/go#limits) pour chaque modèle, d’après l’utilisation habituelle de Go. L’utilisation réelle varie.
 
-Vous pouvez suivre votre utilisation actuelle dans la [console](https://opencode.ai/console), ou avec l’[endpoint d’utilisation](#usage).
+Vous pouvez suivre votre utilisation actuelle dans la [console](https://rossa.ai/console), ou avec l’[endpoint d’utilisation](#usage).
 
 <Callout type="tip">Si vous atteignez la limite d’utilisation, vous pouvez continuer à utiliser les modèles gratuits.</Callout>
 
@@ -147,14 +147,14 @@ Pour ces modèles, vous obtenez tout de même un peu plus que si vous payiez dir
 
 ## Endpoints
 
-Vous pouvez aussi accéder aux modèles Go via l’API à `https://opencode.ai/inference/go`. Consultez l’[ID, le chemin et le paquet AI SDK](https://opencode.ai/console/go#api) de chaque modèle. Chaque modèle est listé avec son API native, mais chaque modèle texte fonctionne aussi via les autres API, que Console traduit. Consultez les [URL de base](/console/harnesses#base-urls) pour l’ensemble complet.
+Vous pouvez aussi accéder aux modèles Go via l’API à `https://rossa.ai/inference/go`. Consultez l’[ID, le chemin et le paquet AI SDK](https://rossa.ai/console/go#api) de chaque modèle. Chaque modèle est listé avec son API native, mais chaque modèle texte fonctionne aussi via les autres API, que Console traduit. Consultez les [URL de base](/console/harnesses#base-urls) pour l’ensemble complet.
 
-Ces paquets AI SDK sont destinés aux applications qui appellent Go directement. Pour utiliser Go dans OpenCode, connectez-vous avec `/connect` et définissez le [modèle](/models) au format `opencode-go/<model-id>` :
+Ces paquets AI SDK sont destinés aux applications qui appellent Go directement. Pour utiliser Go dans ROSSA, connectez-vous avec `/connect` et définissez le [modèle](/models) au format `rossa-go/<model-id>` :
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
-  "model": "opencode-go/kimi-k3",
+  "$schema": "https://rossa.ai/config.json",
+  "model": "rossa-go/kimi-k3",
 }
 ```
 
@@ -163,18 +163,18 @@ Ces paquets AI SDK sont destinés aux applications qui appellent Go directement.
 Récupérez la liste complète des modèles disponibles et leurs métadonnées depuis l’endpoint des modèles :
 
 ```bash
-curl https://opencode.ai/inference/go/v1/models
+curl https://rossa.ai/inference/go/v1/models
 ```
 
 Consultez l’[API de liste des modèles](/console/api/models) pour chaque champ de la réponse, y compris les limites d’utilisation mensuelle de Go.
 
 ### Modèles de décision
 
-Les modèles de décision répondent à des questions typées sur un `state` au lieu de générer du texte. Envoyez la même requête System One que sur les [modèles Console](/console/models#jev) à `https://opencode.ai/inference/go/systemone/v1/systemone` avec votre clé Go :
+Les modèles de décision répondent à des questions typées sur un `state` au lieu de générer du texte. Envoyez la même requête System One que sur les [modèles Console](/console/models#jev) à `https://rossa.ai/inference/go/systemone/v1/systemone` avec votre clé Go :
 
 ```bash
-curl https://opencode.ai/inference/go/systemone/v1/systemone \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+curl https://rossa.ai/inference/go/systemone/v1/systemone \
+  -H "Authorization: Bearer $ROSSA_AGENT_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "jev-1.14",
@@ -196,16 +196,16 @@ curl https://opencode.ai/inference/go/systemone/v1/systemone \
 | GPT 6 Luna Decision (> 272K tokens) | gpt-6-luna-decision | 0,20 $ | Gratuit | 0,02 $ | 0,25 $ |
 
 - Les prix sont par million de tokens.
-- Les requêtes au format Decisions d’OpenAI fonctionnent à `https://opencode.ai/inference/go/openai/v1/decisions`.
+- Les requêtes au format Decisions d’OpenAI fonctionnent à `https://rossa.ai/inference/go/openai/v1/decisions`.
 - Consultez [Jev](/console/models#jev) pour les types de questions, et [GPT 6 Luna Decision et Gemini Decision 1](/console/models#gpt-6-luna-decision-and-gemini-decision-1) pour les images, l’audio, la vidéo et les PDF dans `state`.
 
 ### Modèles d’embedding
 
-Les modèles d’embedding transforment du texte en vecteurs. Appelez-les sur l’API Embeddings d’OpenAI à `https://opencode.ai/inference/go/openai/v1/embeddings` avec votre clé Go :
+Les modèles d’embedding transforment du texte en vecteurs. Appelez-les sur l’API Embeddings d’OpenAI à `https://rossa.ai/inference/go/openai/v1/embeddings` avec votre clé Go :
 
 ```bash
-curl https://opencode.ai/inference/go/openai/v1/embeddings \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+curl https://rossa.ai/inference/go/openai/v1/embeddings \
+  -H "Authorization: Bearer $ROSSA_AGENT_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "text-embedding-3-small",
@@ -227,7 +227,7 @@ curl https://opencode.ai/inference/go/openai/v1/embeddings \
 Consultez la part consommée de vos [limites d’utilisation](#usage-limits), par exemple pour l’afficher dans votre propre client :
 
 ```bash
-curl https://opencode.ai/inference/go/v1/usage \
+curl https://rossa.ai/inference/go/v1/usage \
   -H "Authorization: Bearer <token>"
 ```
 
@@ -254,12 +254,12 @@ La réponse contient un compteur par limite : `rolling` pour la limite de 5 heu
 Les requêtes sans clé valide renvoient un HTTP `401`. Les clés que Go ne couvre pas renvoient un HTTP `403` avec un message qui explique pourquoi, par exemple lorsque l’espace de travail n’a pas d’abonnement Go actif.
 
 ```json
-{ "type": "error", "error": { "type": "EntitlementError", "message": "OpenCode Go subscription required." } }
+{ "type": "error", "error": { "type": "EntitlementError", "message": "ROSSA Go subscription required." } }
 ```
 
 ## Confidentialité
 
-Vérifiez pour chaque modèle si [vos données servent à l’entraîner](https://opencode.ai/console/go#privacy).
+Vérifiez pour chaque modèle si [vos données servent à l’entraîner](https://rossa.ai/console/go#privacy).
 
 | Modèle | Conservation des données |
 | --- | --- |
@@ -309,7 +309,7 @@ Les modèles ouverts ont beaucoup progressé. En programmation, leurs performanc
 
 Cependant, y accéder de manière fiable et avec une faible latence peut être difficile. Les fournisseurs varient en qualité et en disponibilité.
 
-<Callout type="tip">Nous avons testé un groupe restreint de modèles et de fournisseurs qui fonctionnent bien avec OpenCode.</Callout>
+<Callout type="tip">Nous avons testé un groupe restreint de modèles et de fournisseurs qui fonctionnent bien avec ROSSA.</Callout>
 
 Pour corriger cela, nous avons fait plusieurs choses :
 
@@ -321,9 +321,9 @@ Go, Go Plus et Go Teams donnent tous accès à ces modèles ; choisissez l’of
 
 ## Objectifs
 
-Nous avons créé OpenCode Go pour :
+Nous avons créé ROSSA Go pour :
 
 1. Rendre le code assisté par l’IA **accessible** à davantage de personnes avec un abonnement à faible coût.
 2. Fournir un accès **fiable** aux meilleurs modèles ouverts pour le développement.
 3. Sélectionner des modèles **testés et évalués** pour l’usage par des agents de code.
-4. Préserver votre **liberté de choix** en vous permettant d’utiliser aussi n’importe quel autre fournisseur avec OpenCode.
+4. Préserver votre **liberté de choix** en vous permettant d’utiliser aussi n’importe quel autre fournisseur avec ROSSA.

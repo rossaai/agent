@@ -243,10 +243,10 @@
       }
     }
   },
-  "opencode-go": {
-    "id": "opencode-go",
-    "name": "OpenCode Go",
-    "env": ["OPENCODE_API_KEY"],
+  "rossa-go": {
+    "id": "rossa-go",
+    "name": "ROSSA Go",
+    "env": ["ROSSA_AGENT_API_KEY"],
     "models": {
       "minimax-m3": {
         "id": "minimax-m3",

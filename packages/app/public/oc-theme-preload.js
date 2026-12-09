@@ -1,13 +1,13 @@
 ;(function () {
-  var key = "opencode-theme-id"
+  var key = "rossa-theme-id"
   var themeId = localStorage.getItem(key) || "oc-2"
 
-  var scheme = localStorage.getItem("opencode-color-scheme") || "system"
+  var scheme = localStorage.getItem("rossa-color-scheme") || "system"
   var isDark = scheme === "dark" || (scheme === "system" && matchMedia("(prefers-color-scheme: dark)").matches)
   var mode = isDark ? "dark" : "light"
 
   // A custom theme's cached background, so the page keeps its colour until the bundle applies the theme.
-  var cachedBg = themeId === "oc-2" ? null : localStorage.getItem("opencode-theme-bg-" + mode)
+  var cachedBg = themeId === "oc-2" ? null : localStorage.getItem("rossa-theme-bg-" + mode)
   var bg = cachedBg || (isDark ? "#080808" : "#fafafa")
 
   document.documentElement.dataset.theme = themeId
@@ -20,7 +20,7 @@
 
   if (themeId === "oc-2") return
 
-  var css = localStorage.getItem("opencode-theme-css-" + mode)
+  var css = localStorage.getItem("rossa-theme-css-" + mode)
   if (css) {
     var style = document.createElement("style")
     style.id = "oc-theme-preload"

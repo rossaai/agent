@@ -1,10 +1,10 @@
-import { OpenCode, withMediaRefs, type MediaRequestOptions } from "@opencode/client/promise"
+import { ROSSA, withMediaRefs, type MediaRequestOptions } from "@rossa-agent/client/promise"
 import type { ServerConnection } from "@/runtime/server/registry"
 import { decode64 } from "@/runtime/persistence/base64"
-import { machineFileURL } from "@opencode/util/path"
+import { machineFileURL } from "@rossa-agent/util/path"
 
 export function authTokenFromCredentials(input: { password: string }) {
-  return btoa(`opencode:${input.password}`)
+  return btoa(`rossa:${input.password}`)
 }
 
 export function authFromToken(token: string | null) {
@@ -25,7 +25,7 @@ export type ServerRequestOptions = MediaRequestOptions
 
 export function createApiForServer(input: { server: ServerConnection.HttpBase; fetch?: typeof globalThis.fetch }) {
   return withMediaRefs(
-    OpenCode.make({
+    ROSSA.make({
       baseUrl: input.server.url,
       fetch: input.fetch,
       headers: input.server.password

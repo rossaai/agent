@@ -1,5 +1,5 @@
-import { Push } from "@opencode/schema/push"
-import { Session } from "@opencode/schema/session"
+import { Push } from "@rossa-agent/schema/push"
+import { Session } from "@rossa-agent/schema/session"
 import { Schema } from "effect"
 import { HttpApiEndpoint, HttpApiSchema, OpenApi } from "effect/http-api"
 import { InvalidRequestError, PushDeviceNotFoundError } from "../errors.js"

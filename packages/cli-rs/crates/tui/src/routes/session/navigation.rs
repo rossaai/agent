@@ -2,8 +2,8 @@
 
 use std::collections::HashSet;
 
-use opencode_api::generated::SessionMessageAssistantContentItem;
-use opencode_store::LoadMore;
+use rossa_api::generated::SessionMessageAssistantContentItem;
+use rossa_store::LoadMore;
 
 use super::scroll::{Inner, after_layout};
 

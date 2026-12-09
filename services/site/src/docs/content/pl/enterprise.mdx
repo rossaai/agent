@@ -1,9 +1,9 @@
 ---
 title: "Enterprise"
-description: "Kontroluj, z których modeli, dostawców i integracji osoby w Twojej organizacji mogą korzystać w OpenCode."
+description: "Kontroluj, z których modeli, dostawców i integracji osoby w Twojej organizacji mogą korzystać w ROSSA."
 ---
 
-Używaj [zasad](/policies), aby kontrolować, czego OpenCode może używać na maszynach Twojej organizacji. Umieść je
+Używaj [zasad](/policies), aby kontrolować, czego ROSSA może używać na maszynach Twojej organizacji. Umieść je
 w konfiguracji zarządzanej, aby użytkownicy i projekty nie mogli ich zmienić.
 
 ## Wdrażanie
@@ -12,17 +12,17 @@ Umieść zasady w systemowym pliku konfiguracji:
 
 | Platforma | Plik                                                  |
 | --------- | ----------------------------------------------------- |
-| macOS     | `/Library/Application Support/opencode/opencode.json` |
-| Linux     | `/etc/opencode/opencode.json`                         |
-| Windows   | `%ProgramData%\opencode\opencode.json`                |
+| macOS     | `/Library/Application Support/rossa-agent/agent.json` |
+| Linux     | `/etc/rossa-agent/agent.json`                         |
+| Windows   | `%ProgramData%\rossa\agent.json`                |
 
-W macOS możesz też wdrożyć je przez MDM jako preferencje zarządzane dla domeny `ai.opencode.managed`. Zobacz
+W macOS możesz też wdrożyć je przez MDM jako preferencje zarządzane dla domeny `ai.rossa.managed`. Zobacz
 [lokalizacje konfiguracji](/config#locations).
 
-```jsonc title="/etc/opencode/opencode.json"
+```jsonc title="/etc/rossa-agent/agent.json"
 {
-  "$schema": "https://opencode.ai/config.json",
-  "policies": [{ "action": "integration.use", "resource": "opencode", "effect": "deny" }],
+  "$schema": "https://rossa.ai/config.json",
+  "policies": [{ "action": "integration.use", "resource": "rossa", "effect": "deny" }],
 }
 ```
 
@@ -35,18 +35,18 @@ Zablokuj dostęp do darmowego planu bez logowania. Pozostałe funkcje nadal dzia
 
 ```jsonc
 {
-  "policies": [{ "action": "integration.use", "resource": "opencode", "effect": "deny" }],
+  "policies": [{ "action": "integration.use", "resource": "rossa", "effect": "deny" }],
 }
 ```
 
-Darmowy plan to integracja `opencode` bez konta. Zalogowane konta Console to `opencode#<account>`, więc ta instrukcja
+Darmowy plan to integracja `agent` bez konta. Zalogowane konta Console to `rossa#<account>`, więc ta instrukcja
 ich nie dotyczy.
 
 Obszar roboczy Console może też oferować darmowe modele. Aby je zablokować:
 
 - W swoim obszarze roboczym wyłącz **Free models** na karcie Models w Console. Zobacz
-  [Modele OpenCode](/console/providers#opencode-models).
-- Aby ukryć darmowe modele we wszystkich kontach, ustaw `OPENCODE_DISABLE_FREE_MODELS=1` w usłudze OpenCode. Zobacz
+  [Modele ROSSA](/console/providers#rossa-models).
+- Aby ukryć darmowe modele we wszystkich kontach, ustaw `ROSSA_AGENT_DISABLE_FREE_MODELS=1` w usłudze ROSSA. Zobacz
   [darmowe modele](/models#free-models).
 
 ## Wymaganie własnego obszaru roboczego Console
@@ -57,16 +57,16 @@ Zezwalaj tylko na obszar roboczy Console Twojej organizacji. Nic innego nie moż
 {
   "policies": [
     { "action": "integration.connect", "resource": "*", "effect": "deny" },
-    { "action": "integration.connect", "resource": "opencode", "effect": "allow" },
+    { "action": "integration.connect", "resource": "rossa", "effect": "allow" },
     { "action": "integration.use", "resource": "*", "effect": "deny" },
-    { "action": "integration.use", "resource": "opencode#org_01M3CAP8H43Z49CER6NT0Y3ZF1", "effect": "allow" },
+    { "action": "integration.use", "resource": "rossa#org_01M3CAP8H43Z49CER6NT0Y3ZF1", "effect": "allow" },
   ],
 }
 ```
 
-- `/connect` wyświetla tylko OpenCode Console, więc osoby mogą się zalogować.
+- `/connect` wyświetla tylko ROSSA Console, więc osoby mogą się zalogować.
 - Działa tylko Twój obszar roboczy. Darmowy plan, osobiste konta Console, inne organizacje, klucze API ze zmiennych
-  środowiskowych i dostawcy z `opencode.json` są zablokowani.
+  środowiskowych i dostawcy z `agent.json` są zablokowani.
 - Modele, serwery MCP i wyszukiwanie w internecie Twojego obszaru roboczego działają. Zmieniaj je w Console bez
   ponownego wdrażania zasady.
 
@@ -82,7 +82,7 @@ zgodną z OpenAI.
 {
   "providers": {
     "company-ai": {
-      "package": "@opencode/ai/providers/openai-compatible",
+      "package": "@rossa-agent/ai/providers/openai-compatible",
       "settings": { "baseURL": "https://ai.company.example/v1" },
     },
   },

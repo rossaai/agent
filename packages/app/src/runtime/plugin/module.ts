@@ -4,22 +4,22 @@ import {
   mainOnlyModule,
   type PluginModule,
   type Entry,
-} from "@opencode/plugin/gui/host"
+} from "@rossa-agent/plugin/gui/host"
 
 // Plugin bundles share the host's module instances, so tokens, contexts and schemas they import are the same objects
 // the host checks against. In a window, the main SDK's name resolves to the window SDK.
 const modules = {
   effect: () => import("effect"),
-  "@opencode/plugin/gui": () => import("@opencode/plugin/gui"),
-  "@opencode/plugin/gui/main": () => import("@opencode/plugin/gui"),
-  "@opencode/plugin/gui/file": () => import("@opencode/plugin/gui/file"),
-  "@opencode/plugin/gui/review": () => import("@opencode/plugin/gui/review"),
-  "@opencode/plugin/gui/browser": () => import("@opencode/plugin/gui/browser"),
-  "@opencode/plugin/rpc": () => import("@opencode/plugin/rpc"),
-  "@opencode/schema/rpc": () => import("@opencode/schema/rpc"),
-  "@opencode/client": () => import("@opencode/client"),
-  "@opencode/client/effect": () => import("@opencode/client/effect"),
-  "@opencode/client/solid": () => import("@opencode/client/solid"),
+  "@rossa-agent/plugin/gui": () => import("@rossa-agent/plugin/gui"),
+  "@rossa-agent/plugin/gui/main": () => import("@rossa-agent/plugin/gui"),
+  "@rossa-agent/plugin/gui/file": () => import("@rossa-agent/plugin/gui/file"),
+  "@rossa-agent/plugin/gui/review": () => import("@rossa-agent/plugin/gui/review"),
+  "@rossa-agent/plugin/gui/browser": () => import("@rossa-agent/plugin/gui/browser"),
+  "@rossa-agent/plugin/rpc": () => import("@rossa-agent/plugin/rpc"),
+  "@rossa-agent/schema/rpc": () => import("@rossa-agent/schema/rpc"),
+  "@rossa-agent/client": () => import("@rossa-agent/client"),
+  "@rossa-agent/client/effect": () => import("@rossa-agent/client/effect"),
+  "@rossa-agent/client/solid": () => import("@rossa-agent/client/solid"),
   "solid-js": () => import("solid-js"),
   "solid-js/web": () => import("solid-js/web"),
   "solid-js/store": () => import("solid-js/store"),

@@ -1,7 +1,7 @@
 export * as ThinkingSignature from "./thinking-signature.js"
 
-import { LanguageModel } from "@opencode/ai/effect"
-import { makeGlobalNode } from "@opencode/util/effect/app-node"
+import { LanguageModel } from "@rossa-agent/ai/effect"
+import { makeGlobalNode } from "@rossa-agent/util/effect/app-node"
 import { Context, Layer } from "effect"
 import type { SessionRunnerModel } from "./runner/model.js"
 
@@ -12,7 +12,7 @@ export interface Interface {
   readonly reject: (resolved: SessionRunnerModel.Resolved) => void
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/ThinkingSignature") {}
+export class Service extends Context.Service<Service, Interface>()("@rossa-agent/ThinkingSignature") {}
 
 // Per route, not per Session or Location: every Session on the route shares what one of them learned.
 const key = (resolved: SessionRunnerModel.Resolved) => {

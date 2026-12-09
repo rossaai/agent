@@ -1,5 +1,5 @@
 import { describe, expect, jest, test } from "bun:test"
-import { ClientError } from "@opencode/client"
+import { ClientError } from "@rossa-agent/client"
 import { isRetryableCatalogError, retryCatalog } from "./retry"
 
 const timeout = () => new DOMException("Timed out waiting for the server to respond", "TimeoutError")

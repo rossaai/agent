@@ -1,6 +1,6 @@
 export * as RossaPark from "./park.js"
 
-import { define } from "@opencode/plugin/effect/plugin"
+import { define } from "@rossa-agent/plugin/effect/plugin"
 import { Effect, Stream } from "effect"
 import { existsSync } from "node:fs"
 import { RossaEnv } from "./env.js"

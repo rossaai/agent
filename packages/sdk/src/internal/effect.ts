@@ -1,15 +1,15 @@
 export * as EffectSdk from "./effect"
 
-import { OpenCode } from "@opencode/client/effect"
-import { Session } from "@opencode/core/session"
-import type { Workspace } from "@opencode/core/workspace"
+import { ROSSA } from "@rossa-agent/client/effect"
+import { Session } from "@rossa-agent/core/session"
+import type { Workspace } from "@rossa-agent/core/workspace"
 import { Effect } from "effect"
 import type { Config, Scope } from "effect"
 import { FetchHttpClient, HttpClient } from "effect/http"
-import type { CreateOptions, Interface } from "../effect/opencode"
+import type { CreateOptions, Interface } from "../effect/rossa"
 import { EmbeddedHost } from "./host"
 
-/** `OpenCode.create` with the host hooks a runtime profile (such as workerd) needs. */
+/** `ROSSA.create` with the host hooks a runtime profile (such as workerd) needs. */
 export const create = <R = never>(
   options?: CreateOptions<R>,
   embed?: EmbeddedHost.EmbedOptions,
@@ -24,13 +24,13 @@ export const createWithHost: <R = never, H extends EmbeddedHost.RequestHandler =
   { readonly sdk: Interface; readonly host: EmbeddedHost.Interface<H> },
   Config.ConfigError | Error,
   Scope.Scope | R
-> = Effect.fn("OpenCode.create")(function* <
+> = Effect.fn("ROSSA.create")(function* <
   R = never,
   H extends EmbeddedHost.RequestHandler = EmbeddedHost.RequestHandler,
 >(options: CreateOptions<R> = {}, embed: EmbeddedHost.EmbedOptions<H> = {}) {
   const host = yield* Effect.acquireRelease(EmbeddedHost.create(options, embed), (host) => Effect.promise(host.close))
   const httpClient = yield* HttpClient.HttpClient.pipe(Effect.provide(FetchHttpClient.layer))
-  const client = yield* OpenCode.make({ baseUrl: "http://opencode.local" }).pipe(
+  const client = yield* ROSSA.make({ baseUrl: "http://rossa.local" }).pipe(
     Effect.provideService(
       HttpClient.HttpClient,
       // FetchHttpClient reads Fetch at request time; callers must not replace this host's in-process transport.

@@ -1,26 +1,26 @@
 ---
 title: "Config"
-description: "Configure OpenCode in opencode.json or opencode.jsonc, and see where config files live, how they take precedence, and how to substitute variables."
+description: "Configure ROSSA in agent.json or agent.jsonc, and see where config files live, how they take precedence, and how to substitute variables."
 ---
 
-Create `opencode.jsonc` in your project to configure OpenCode. Add the schema for editor validation, then set only the options you need.
+Create `agent.jsonc` in your project to configure ROSSA. Add the schema for editor validation, then set only the options you need.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "model": "anthropic/claude-sonnet-5-5",
 }
 ```
 
-You can also ask OpenCode to update this file for you.
+You can also ask ROSSA to update this file for you.
 
 ## Format
 
-OpenCode supports JSON and JSONC. Use JSONC when you want comments or trailing commas.
+ROSSA supports JSON and JSONC. Use JSONC when you want comments or trailing commas.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   // Use this model by default.
   "model": "anthropic/claude-sonnet-5-5",
 }
@@ -32,29 +32,29 @@ Put managed, machine-wide settings in the system configuration directory:
 
 | Platform | Directory                               |
 | -------- | --------------------------------------- |
-| macOS    | `/Library/Application Support/opencode` |
-| Linux    | `/etc/opencode`                         |
-| Windows  | `%ProgramData%\opencode`                |
+| macOS    | `/Library/Application Support/rossa-agent` |
+| Linux    | `/etc/rossa-agent`                         |
+| Windows  | `%ProgramData%\rossa`                |
 
 The system directory works like the global directory. Besides
-`opencode.json(c)`, it loads `agents/`, `commands/`, `skills/`, and `plugins/`
+`agent.json(c)`, it loads `agents/`, `commands/`, `skills/`, and `plugins/`
 for every user on the machine:
 
 ```text
-/etc/opencode/
-├── opencode.json
+/etc/rossa-agent/
+├── agent.json
 ├── agents/review.md
 ├── commands/release.md
 └── skills/deploy/SKILL.md
 ```
 
-On macOS, OpenCode also reads managed preferences that MDM tools deploy for the
-`ai.opencode.managed` domain. A user-specific profile replaces the
+On macOS, ROSSA also reads managed preferences that MDM tools deploy for the
+`ai.rossa.managed` domain. A user-specific profile replaces the
 machine-wide one:
 
 ```text
-/Library/Managed Preferences/<user>/ai.opencode.managed.plist
-/Library/Managed Preferences/ai.opencode.managed.plist
+/Library/Managed Preferences/<user>/ai.rossa.managed.plist
+/Library/Managed Preferences/ai.rossa.managed.plist
 ```
 
 Managed settings have the highest precedence, so users and projects cannot
@@ -66,42 +66,42 @@ configuration to enforce restrictions.
 Put user settings for every project in the global configuration:
 
 ```text
-~/.config/opencode/opencode.json(c)
+~/.config/rossa-agent/agent.json(c)
 ```
 
 Put project settings in either of these files:
 
 ```text
-/home/user/projects/my-app/opencode.json(c)
-/home/user/projects/my-app/.opencode/opencode.json(c)
+/home/user/projects/my-app/agent.json(c)
+/home/user/projects/my-app/.rossa-agent/agent.json(c)
 ```
 
-OpenCode searches from the current directory to the filesystem root. It first
-merges direct `opencode.json(c)` files from the farthest directory to the
-closest, then merges files inside `.opencode` directories in the same order.
-This means every discovered `.opencode` config overrides every direct config.
+ROSSA searches from the current directory to the filesystem root. It first
+merges direct `agent.json(c)` files from the farthest directory to the
+closest, then merges files inside `.rossa-agent` directories in the same order.
+This means every discovered `.rossa-agent` config overrides every direct config.
 Use one form throughout a directory tree unless you need that behavior.
 
-For example, start OpenCode from `/home/user/projects/acme/packages/web`:
+For example, start ROSSA from `/home/user/projects/acme/packages/web`:
 
 ```text
-/etc/opencode/opencode.json
-~/.config/opencode/opencode.json
+/etc/rossa-agent/agent.json
+~/.config/rossa-agent/agent.json
 
 /home/user/projects/acme/
-├── opencode.json
+├── agent.json
 └── packages/
     └── web/
-        ├── opencode.json
+        ├── agent.json
         └── src/
 ```
 
-OpenCode applies these files from lowest to highest precedence:
+ROSSA applies these files from lowest to highest precedence:
 
-1. `~/.config/opencode/opencode.json`
-2. `/home/user/projects/acme/opencode.json`
-3. `/home/user/projects/acme/packages/web/opencode.json`
-4. `/etc/opencode/opencode.json`
+1. `~/.config/rossa-agent/agent.json`
+2. `/home/user/projects/acme/agent.json`
+3. `/home/user/projects/acme/packages/web/agent.json`
+4. `/etc/rossa-agent/agent.json`
 
 The package config overrides matching settings from the repository config,
 which overrides the global config. The system config overrides all of them.
@@ -111,15 +111,15 @@ policies outrank all of them.
 
 ## Schema
 
-The complete OpenCode configuration schema is available at
-[opencode.ai/config.json](https://opencode.ai/config.json).
+The complete ROSSA configuration schema is available at
+[rossa.ai/config.json](https://rossa.ai/config.json).
 
 Add the `$schema` field to your configuration file to enable validation and
 autocomplete in editors that support JSON Schema:
 
-```json title="opencode.json"
+```json title="agent.json"
 {
-  "$schema": "https://opencode.ai/config.json"
+  "$schema": "https://rossa.ai/config.json"
 }
 ```
 
@@ -179,7 +179,7 @@ Project-level values are ignored.
 
 ### Username
 
-Set a username. OpenCode accepts this field but does not display it in
+Set a username. ROSSA accepts this field but does not display it in
 conversations.
 
 ```jsonc
@@ -318,7 +318,7 @@ Set the maximum number of lines and bytes retained from a tool result.
 
 ### Search
 
-Choose how OpenCode searches the web. Use `"random"` to select an available
+Choose how ROSSA searches the web. Use `"random"` to select an available
 provider automatically.
 
 ```jsonc
@@ -417,7 +417,7 @@ considerations, and [cache lifetime](/models#cache-lifetime) for `cache.ttl`.
 
 ### Skills
 
-Add directories or URLs that OpenCode should search for agent skills.
+Add directories or URLs that ROSSA should search for agent skills.
 
 ```jsonc
 {
@@ -425,7 +425,7 @@ Add directories or URLs that OpenCode should search for agent skills.
 }
 ```
 
-See the [skills guide](/skills) for skill structure and automatic discovery under `.opencode/skills/`.
+See the [skills guide](/skills) for skill structure and automatic discovery under `.rossa-agent/skills/`.
 
 ### Commands
 
@@ -446,7 +446,7 @@ See the [commands guide](/commands) for arguments, models, agents, and file-base
 
 ### Instructions
 
-Declare additional instruction files, globs, or HTTP(S) URLs. OpenCode loads
+Declare additional instruction files, globs, or HTTP(S) URLs. ROSSA loads
 them alongside discovered `AGENTS.md` files.
 
 ```jsonc
@@ -481,7 +481,7 @@ See the [references guide](/references) for shorthand, visibility, and path reso
 
 ### Worktrees
 
-Set the parent directory for new local worktrees. OpenCode appends the requested or generated worktree name.
+Set the parent directory for new local worktrees. ROSSA appends the requested or generated worktree name.
 
 ```jsonc
 {
@@ -521,7 +521,7 @@ accepts options.
 ```jsonc
 {
   "plugins": [
-    "opencode-example-plugin",
+    "rossa-example-plugin",
     {
       "package": "./plugins/local",
       "options": {
@@ -570,10 +570,10 @@ You can use variable substitution in your config files to reference environment 
 
 Use `{env:VARIABLE_NAME}` to substitute environment variables:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
-  "model": "{env:OPENCODE_MODEL}",
+  "$schema": "https://rossa.ai/config.json",
+  "model": "{env:ROSSA_AGENT_MODEL}",
   "providers": {
     "anthropic": {
       "settings": {
@@ -590,9 +590,9 @@ If the environment variable is not set, it will be replaced with an empty string
 
 Use `{file:path/to/file}` to substitute the contents of a file:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "providers": {
     "openai": {
       "settings": {
@@ -624,9 +624,9 @@ These are useful for:
 
 All experimental settings live under the `experimental` key:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "experimental": {
     "todo": true,
     "subagent_depth": 2,
@@ -648,7 +648,7 @@ start another subagent.
 ### Image generation
 
 `image_generate` sets the default model for the [`generate_image`](/tools#image-generate) tool, as
-`providerID/modelID`, optionally with `#variant`. When that model isn't available or can't handle a request, OpenCode
+`providerID/modelID`, optionally with `#variant`. When that model isn't available or can't handle a request, ROSSA
 picks another image model automatically.
 
 ```jsonc
@@ -663,7 +663,7 @@ picks another image model automatically.
 
 ### Location idle timeout
 
-`location_idle_timeout` controls how long a project location can go without session activity before OpenCode unloads
+`location_idle_timeout` controls how long a project location can go without session activity before ROSSA unloads
 its services. It takes a duration such as `"2 hours"` and defaults to `"60 minutes"`. Running sessions and background
 jobs keep a location loaded. Set it to `false` to never unload idle locations. Project config can override the global
 value.

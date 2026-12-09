@@ -1,5 +1,5 @@
-import { Space } from "@opencode/schema/space"
-import { optional } from "@opencode/schema/schema"
+import { Space } from "@rossa-agent/schema/space"
+import { optional } from "@rossa-agent/schema/schema"
 import { InvalidRequestError } from "../errors.js"
 import { Schema } from "effect"
 import { HttpApiEndpoint, HttpApiSchema, OpenApi } from "effect/http-api"

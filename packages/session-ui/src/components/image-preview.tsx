@@ -1,6 +1,6 @@
-import { useDialog } from "@opencode/ui/context/dialog"
-import { useI18n } from "@opencode/ui/context/i18n"
-import { ImagePreview } from "@opencode/ui/image-preview"
+import { useDialog } from "@rossa-agent/ui/context/dialog"
+import { useI18n } from "@rossa-agent/ui/context/i18n"
+import { ImagePreview } from "@rossa-agent/ui/image-preview"
 import { createMemo, createSignal } from "solid-js"
 
 // Marks an element that opens a preview: the image itself, or a tile that holds one.

@@ -14,14 +14,14 @@ import {
   UnknownProviderError,
   ToolFailure,
   HttpContext,
-} from "@opencode/ai/effect"
-import { RequestExecutor } from "@opencode/ai/internal"
-import { Permission } from "@opencode/core/permission"
-import { ID } from "@opencode/core/model"
-import { ModelResolver } from "@opencode/core/model-resolver"
-import { Provider } from "@opencode/core/provider"
-import { Tool } from "@opencode/schema/tool"
-import { toSessionError } from "@opencode/core/session/to-session-error"
+} from "@rossa-agent/ai/effect"
+import { RequestExecutor } from "@rossa-agent/ai/internal"
+import { Permission } from "@rossa-agent/core/permission"
+import { ID } from "@rossa-agent/core/model"
+import { ModelResolver } from "@rossa-agent/core/model-resolver"
+import { Provider } from "@rossa-agent/core/provider"
+import { Tool } from "@rossa-agent/schema/tool"
+import { toSessionError } from "@rossa-agent/core/session/to-session-error"
 
 const llm = (reason: AIError["reason"]) => new AIError({ reason })
 
@@ -80,19 +80,19 @@ describe("toSessionError", () => {
       type: "error",
       error: { type: "FreeUsageLimitError", message: "Rate limit exceeded. Please try again later." },
     }
-    const free = fail("https://opencode.ai/inference/openai/v1/chat/completions", freeBody, { "retry-after": "3600" })
+    const free = fail("https://rossa.ai/inference/openai/v1/chat/completions", freeBody, { "retry-after": "3600" })
     expect(free.isRetryable).toBe(false)
     expect(toSessionError(free)).toEqual({
       type: "provider.free-limit",
       message:
-        "Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.",
+        "Free usage limit reached. Connect a provider or subscribe to ROSSA Go to keep going, or switch models.",
       status: 429,
       response: { body: JSON.stringify(freeBody) },
       retryAfterMs: 3_600_000,
     })
 
     const paid = fail(
-      "https://opencode.ai/inference/openai/v1/chat/completions",
+      "https://rossa.ai/inference/openai/v1/chat/completions",
       { error: { type: "server_error", message: "Upstream request failed: Rate limit exceeded." } },
       { "retry-after": "45" },
     )
@@ -104,12 +104,12 @@ describe("toSessionError", () => {
       error: { type: "GoUsageLimitError", message: "Go usage limit exceeded" },
       metadata: { workspace: "wrk_go_limit", limitName: "5 hour" },
     }
-    const go = fail("https://opencode.ai/inference/go/openai/v1/chat/completions", goBody, { "retry-after": "120" })
+    const go = fail("https://rossa.ai/inference/go/openai/v1/chat/completions", goBody, { "retry-after": "120" })
     expect(go.isRetryable).toBe(false)
     expect(toSessionError(go)).toEqual({
       type: "provider.go-limit",
       message:
-        "OpenCode Go 5 hour usage limit reached. Switch to a free model, or turn on Extra Usage on the Go page in OpenCode Console to keep going.",
+        "ROSSA Go 5 hour usage limit reached. Switch to a free model, or turn on Extra Usage on the Go page in ROSSA Console to keep going.",
       status: 429,
       response: { body: JSON.stringify(goBody) },
       retryAfterMs: 120_000,
@@ -117,7 +117,7 @@ describe("toSessionError", () => {
 
     const credit = RequestExecutor.httpFailure({
       message: "Credit limit exceeded.",
-      url: "https://opencode.ai/inference/openai/v1/chat/completions",
+      url: "https://rossa.ai/inference/openai/v1/chat/completions",
       status: 402,
       responseBody: JSON.stringify({
         type: "error",
@@ -135,12 +135,12 @@ describe("toSessionError", () => {
     expect(toSessionError(other)).toMatchObject({ type: "provider.rate-limit", retryAfterMs: 10_000 })
   })
 
-  test("types OpenCode Go's refusals for its subscription's standing apart from bad credentials", () => {
+  test("types ROSSA Go's refusals for its subscription's standing apart from bad credentials", () => {
     const refuse = (body: unknown) =>
       toSessionError(
         RequestExecutor.httpFailure({
-          message: "An active OpenCode Go subscription is required to use OpenCode Go models.",
-          url: "https://opencode.ai/zen/go/v1/chat/completions",
+          message: "An active ROSSA Go subscription is required to use ROSSA Go models.",
+          url: "https://rossa.ai/zen/go/v1/chat/completions",
           status: 403,
           responseBody: JSON.stringify(body),
         }),
@@ -148,9 +148,9 @@ describe("toSessionError", () => {
     const metadata = {
       workspace: "wrk_go",
       reason: "ended",
-      action: { kind: "renew", url: "https://opencode.ai/console/wrk_go/go?comeback=1" },
+      action: { kind: "renew", url: "https://rossa.ai/console/wrk_go/go?comeback=1" },
     }
-    const message = "An active OpenCode Go subscription is required to use OpenCode Go models."
+    const message = "An active ROSSA Go subscription is required to use ROSSA Go models."
     const openai = { error: { type: "permission_error", message }, metadata }
     expect(refuse(openai)).toEqual({
       type: "provider.go-access",
@@ -177,7 +177,7 @@ describe("toSessionError", () => {
     const refuse = (body: unknown) =>
       RequestExecutor.httpFailure({
         message: "A budget policy for this model has been reached.",
-        url: "https://opencode.ai/inference/openai/v1/chat/completions",
+        url: "https://rossa.ai/inference/openai/v1/chat/completions",
         status: 429,
         responseBody: JSON.stringify(body),
       })
@@ -205,7 +205,7 @@ describe("toSessionError", () => {
           {
             "@type": "type.googleapis.com/google.rpc.ErrorInfo",
             reason: "BudgetLimitError",
-            domain: "opencode.ai",
+            domain: "rossa.ai",
             metadata: { coverage: "all", resetsAt: "2026-11-01T00:00:00.000Z" },
           },
         ],
@@ -348,7 +348,7 @@ describe("toSessionError", () => {
     const configuration = new ModelResolver.ModelConfigurationError({
       providerID: Provider.ID.make("azure"),
       modelID: ID.make("gpt-5.4-nano"),
-      package: "@opencode/ai/providers/azure/responses",
+      package: "@rossa-agent/ai/providers/azure/responses",
       detail: "Azure requires resourceName or baseURL",
     })
     expect(toSessionError(configuration)).toEqual({
@@ -358,13 +358,13 @@ describe("toSessionError", () => {
     const initialization = new ModelResolver.ModelInitializationError({
       providerID: Provider.ID.make("custom"),
       modelID: ID.make("model"),
-      package: "@opencode/ai/providers/custom",
+      package: "@rossa-agent/ai/providers/custom",
       phase: "load",
-      detail: "Provider package @opencode/ai/providers/custom is broken",
+      detail: "Provider package @rossa-agent/ai/providers/custom is broken",
     })
     expect(toSessionError(initialization)).toEqual({
       type: "provider.no-route",
-      message: "Cannot initialize custom/model: Provider package @opencode/ai/providers/custom is broken",
+      message: "Cannot initialize custom/model: Provider package @rossa-agent/ai/providers/custom is broken",
     })
   })
 

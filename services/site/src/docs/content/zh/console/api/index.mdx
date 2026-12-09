@@ -1,21 +1,21 @@
 ---
 title: "API 概览"
-description: "使用个人 API 密钥或服务账号密钥向 OpenCode 控制台 API 验证身份，并限定每个密钥可以做什么。"
+description: "使用个人 API 密钥或服务账号密钥向 ROSSA 控制台 API 验证身份，并限定每个密钥可以做什么。"
 ---
 
 控制台 API 让你的脚本和集成能够调用模型并导出用量。每个请求都使用 API 密钥认证。
 
 ```bash
-curl --fail-with-body "https://opencode.ai/inference/v1/models" \
+curl --fail-with-body "https://rossa.ai/inference/v1/models" \
   --header "Authorization: Bearer oc_sk_..."
 ```
 
 | API                                       | 端点                                         |
 | ----------------------------------------- | ------------------------------------------------- |
-| [模型](/console/api/models)             | `https://opencode.ai/console/api/v1/models`       |
-| [推理](/console/api/inference)       | `https://opencode.ai/inference/...`               |
-| [提供商](/console/api/providers)       | `https://opencode.ai/inference/custom/...`        |
-| [用量导出](/console/api/usage-export) | `https://opencode.ai/console/api/v2/usage/export` |
+| [模型](/console/api/models)             | `https://rossa.ai/console/api/v1/models`       |
+| [推理](/console/api/inference)       | `https://rossa.ai/inference/...`               |
+| [提供商](/console/api/providers)       | `https://rossa.ai/inference/custom/...`        |
+| [用量导出](/console/api/usage-export) | `https://rossa.ai/console/api/v2/usage/export` |
 
 ## API 密钥
 

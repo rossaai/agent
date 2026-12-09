@@ -1,14 +1,14 @@
 ---
 title: "เว็บ"
-description: "รัน OpenCode ในเบราว์เซอร์"
+description: "รัน ROSSA ในเบราว์เซอร์"
 ---
 
-OpenCode มี UI บนเว็บที่ใช้เซิร์ฟเวอร์เดียวกับ TUI เปิดใช้โดยค่าเริ่มต้นและต้องใช้รหัสผ่าน
+ROSSA มี UI บนเว็บที่ใช้เซิร์ฟเวอร์เดียวกับ TUI เปิดใช้โดยค่าเริ่มต้นและต้องใช้รหัสผ่าน
 
 ## การเข้าถึง
 
 ```bash
-$ opencode pair
+$ agent pair
 
   Open a link to connect. Links work once and expire in 5 minutes.
 
@@ -18,7 +18,7 @@ $ opencode pair
 ```
 
 การเปิดลิงก์ในเบราว์เซอร์จะลงชื่อเข้าใช้ด้วยคุกกี้เซสชันและโหลด UI เว็บ
-การสแกน QR โค้ดจากแอป OpenCode หรือวางลิงก์ในช่องที่อยู่เซิร์ฟเวอร์ของแอป จะเชื่อมต่อแอปด้วยวิธีเดียวกัน
+การสแกน QR โค้ดจากแอป ROSSA หรือวางลิงก์ในช่องที่อยู่เซิร์ฟเวอร์ของแอป จะเชื่อมต่อแอปด้วยวิธีเดียวกัน
 เซสชันมีอายุ 30 วัน การเปลี่ยนรหัสผ่านเซิร์ฟเวอร์จะลงชื่อออกทุกเซสชัน
 
 ### ผ่าน SSH
@@ -39,79 +39,79 @@ $ ssh -L 49374:127.0.0.1:49374 my-server
 
 Windows จองพอร์ตตั้งแต่ 49152 ขึ้นไป และเครือข่ายแบบ mirrored ของ WSL จอง
 อีกบล็อกที่ต่ำกว่านั้น พิมพ์ที่อยู่ปัจจุบันด้วย
-`opencode service status`
+`agent service status`
 
 ```bash
-$ opencode service status
+$ agent service status
 http://127.0.0.1:49374
 ```
 
-คุณเปลี่ยนการกำหนดค่านี้ได้ด้วยคำสั่ง `opencode service`
+คุณเปลี่ยนการกำหนดค่านี้ได้ด้วยคำสั่ง `agent service`
 
 ### การเข้าถึงระยะไกล
 
 หากต้องการเชื่อมต่อจากทุกที่ ให้จับคู่ผ่านที่อยู่ระยะไกลของ [OpenTunnel](https://github.com/anomalyco/opentunnel)
 
 ```bash
-$ opencode pair --remote
+$ agent pair --remote
 ```
 
 ครั้งแรกที่เปิดการเข้าถึงระยะไกล จะถามก่อนดำเนินการ
 
 ```text
-▲  This will expose your OpenCode server to the internet.
+▲  This will expose your ROSSA server to the internet.
 │  Traffic is end-to-end encrypted, and access requires your server password.
-│  To pair locally instead, run `opencode pair` without the --remote flag.
+│  To pair locally instead, run `agent pair` without the --remote flag.
 │
 ◆  Expose your server to the internet?
 │  ● Yes / ○ No
 ```
 
 หากไม่มีเทอร์มินัลแบบอินเทอร์แอกทีฟ คำสั่งจะล้มเหลวเว้นแต่ส่ง `--yes` เพื่อ
-ยอมรับ เมื่อยอมรับแล้ว การรันภายหลังจะข้ามพรอมต์ แม้จะปิดการเข้าถึงระยะไกลด้วย `opencode service set remote false` แล้ว
+ยอมรับ เมื่อยอมรับแล้ว การรันภายหลังจะข้ามพรอมต์ แม้จะปิดการเข้าถึงระยะไกลด้วย `agent service set remote false` แล้ว
 
 ## การกำหนดค่า
 
-ตั้งตัวเลือกใดก็ได้ด้วย `opencode service set`
+ตั้งตัวเลือกใดก็ได้ด้วย `agent service set`
 
 ```bash
 # Listen on every network interface
-$ opencode service set hostname 0.0.0.0
+$ agent service set hostname 0.0.0.0
 
 # Use a fixed port instead of the channel default
-$ opencode service set port 49374
+$ agent service set port 49374
 
 # Replace the generated password
-$ opencode service set password "a-long-secret"
+$ agent service set password "a-long-secret"
 
 # Allow a web client served from another origin
-$ opencode service set cors https://app.example.com,https://other.example.com
+$ agent service set cors https://app.example.com,https://other.example.com
 
 # Pass an environment variable to the server process
-$ opencode service set env OPENCODE_LOG_LEVEL DEBUG
+$ agent service set env ROSSA_AGENT_LOG_LEVEL DEBUG
 ```
 
 การเปลี่ยนการตั้งค่าจะหยุดเซิร์ฟเวอร์เบื้องหลัง เริ่มใหม่เพื่อใช้การกำหนดค่าใหม่
 
 ```bash
-$ opencode service start
+$ agent service start
 ```
 
 ## แบบสแตนด์อโลน
 
-`opencode serve` รันเซิร์ฟเวอร์เดียวกันแบบโฟร์กราวด์แทนผ่าน
+`agent serve` รันเซิร์ฟเวอร์เดียวกันแบบโฟร์กราวด์แทนผ่าน
 บริการเบื้องหลังที่ใช้ร่วมกัน
 
 ```bash
-$ opencode serve --hostname 0.0.0.0 --port 4096
+$ agent serve --hostname 0.0.0.0 --port 4096
 server listening on http://0.0.0.0:4096
 server password <password>
 ```
 
 ใช้เมื่อคุณต้องการ
 
-- รัน OpenCode บนโฮสต์ที่ใช้ร่วมกัน เปิดตลอดเวลา หรือระยะไกล แล้วเชื่อมต่อไคลเอนต์ด้วย
-  `opencode --server <url>`
+- รัน ROSSA บนโฮสต์ที่ใช้ร่วมกัน เปิดตลอดเวลา หรือระยะไกล แล้วเชื่อมต่อไคลเอนต์ด้วย
+  `agent --server <url>`
 - ควบคุมชื่อโฮสต์ พอร์ต และต้นทาง CORS สำหรับโปรเซสเดียว
 - รันภายใต้ตัวควบคุมอย่าง systemd, Docker หรือสภาพแวดล้อมอื่นที่คาดหวัง
   โปรเซสแบบโฟร์กราวด์
@@ -120,46 +120,46 @@ server password <password>
 เชื่อมต่อไคลเอนต์ด้วย `--server`
 
 ```bash
-$ opencode --server http://127.0.0.1:4096
+$ agent --server http://127.0.0.1:4096
 ```
 
 ### การตรวจสอบสิทธิ์
 
-ตั้ง `OPENCODE_PASSWORD` เพื่อใช้รหัสผ่านคงที่แทนรหัสที่สร้างขึ้น
-ตัวแปรเดียวกันให้รหัสผ่านกับ `opencode --server`
+ตั้ง `ROSSA_AGENT_PASSWORD` เพื่อใช้รหัสผ่านคงที่แทนรหัสที่สร้างขึ้น
+ตัวแปรเดียวกันให้รหัสผ่านกับ `agent --server`
 
 ```bash
-$ OPENCODE_PASSWORD="a-long-secret" opencode serve --port 4096
-$ OPENCODE_PASSWORD="a-long-secret" opencode --server http://127.0.0.1:4096
+$ ROSSA_AGENT_PASSWORD="a-long-secret" agent serve --port 4096
+$ ROSSA_AGENT_PASSWORD="a-long-secret" agent --server http://127.0.0.1:4096
 ```
 
-ไคลเอนต์ HTTP อื่นใช้การยืนยันตัวตนแบบ HTTP Basic โดยชื่อผู้ใช้คือ `opencode` เสมอ
+ไคลเอนต์ HTTP อื่นใช้การยืนยันตัวตนแบบ HTTP Basic โดยชื่อผู้ใช้คือ `agent` เสมอ
 เปลี่ยนได้เฉพาะรหัสผ่าน
 
 ```bash
-$ curl -u opencode:a-long-secret http://127.0.0.1:4096/api/info
+$ curl -u rossa:a-long-secret http://127.0.0.1:4096/api/info
 ```
 
-`opencode service set password` มีผลเฉพาะกับบริการเบื้องหลังแบบมีการจัดการ ส่วน `opencode serve` จะอ่าน
-`OPENCODE_PASSWORD` หากไม่ได้ตั้งตัวแปรนี้ ระบบจะสร้างรหัสผ่านใหม่ทุกครั้งที่เริ่มทำงาน
+`agent service set password` มีผลเฉพาะกับบริการเบื้องหลังแบบมีการจัดการ ส่วน `agent serve` จะอ่าน
+`ROSSA_AGENT_PASSWORD` หากไม่ได้ตั้งตัวแปรนี้ ระบบจะสร้างรหัสผ่านใหม่ทุกครั้งที่เริ่มทำงาน
 
 ### Docker
 
-แต่ละรุ่นมีอิมเมจที่เผยแพร่ไปยัง `ghcr.io/anomalyco/opencode` พร้อมแท็กเวอร์ชัน อิมเมจใช้ `opencode` เป็นคำสั่งเริ่มต้น
+แต่ละรุ่นมีอิมเมจที่เผยแพร่ไปยัง `ghcr.io/rossaai/agent` พร้อมแท็กเวอร์ชัน อิมเมจใช้ `agent` เป็นคำสั่งเริ่มต้น
 ซึ่งจะเปิด TUI ให้ระบุ `serve` เพื่อรันเซิร์ฟเวอร์แทน แล้วให้เซิร์ฟเวอร์รับการเชื่อมต่อที่ `0.0.0.0` เพราะที่อยู่เริ่มต้น
 `127.0.0.1` เข้าถึงได้จากในคอนเทนเนอร์เท่านั้น
 
 ```bash
-$ docker run -d --name opencode -p 4096:4096 \
-    -e OPENCODE_PASSWORD="a-long-secret" \
+$ docker run -d --name rossa -p 4096:4096 \
+    -e ROSSA_AGENT_PASSWORD="a-long-secret" \
     -e ANTHROPIC_API_KEY \
-    -v opencode-data:/root/.local/share/opencode \
-    -v opencode-config:/root/.config/opencode \
+    -v rossa-data:/root/.local/share/rossa-agent \
+    -v rossa-config:/root/.config/rossa-agent \
     -v "$PWD":/workspace -w /workspace \
-    ghcr.io/anomalyco/opencode:<version> serve --hostname 0.0.0.0 --port 4096
+    ghcr.io/rossaai/agent:<version> serve --hostname 0.0.0.0 --port 4096
 ```
 
-- ตั้ง `OPENCODE_PASSWORD` เพื่อให้ใช้รหัสผ่านเดิมเมื่อเริ่มทำงานใหม่
-- เมานต์ไดเรกทอรีข้อมูล `/root/.local/share/opencode` ซึ่งเก็บฐานข้อมูลเซสชันของคุณ หากไม่เมานต์ เซสชันจะหายไปพร้อมคอนเทนเนอร์
-  เมานต์ไดเรกทอรี `/root/.config/opencode` เพื่อเก็บการกำหนดค่าส่วนกลาง
-- ตรวจสอบว่าเซิร์ฟเวอร์พร้อมใช้งานด้วย `curl -u opencode:a-long-secret http://127.0.0.1:4096/api/info`
+- ตั้ง `ROSSA_AGENT_PASSWORD` เพื่อให้ใช้รหัสผ่านเดิมเมื่อเริ่มทำงานใหม่
+- เมานต์ไดเรกทอรีข้อมูล `/root/.local/share/rossa-agent` ซึ่งเก็บฐานข้อมูลเซสชันของคุณ หากไม่เมานต์ เซสชันจะหายไปพร้อมคอนเทนเนอร์
+  เมานต์ไดเรกทอรี `/root/.config/rossa-agent` เพื่อเก็บการกำหนดค่าส่วนกลาง
+- ตรวจสอบว่าเซิร์ฟเวอร์พร้อมใช้งานด้วย `curl -u rossa:a-long-secret http://127.0.0.1:4096/api/info`

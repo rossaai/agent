@@ -1,6 +1,6 @@
 import { expect, spyOn, test } from "bun:test"
-import type { SessionMessageInfo } from "@opencode/client"
-import * as Open from "@opencode/util/open"
+import type { SessionMessageInfo } from "@rossa-agent/client"
+import * as Open from "@rossa-agent/util/open"
 import { createAppFixture } from "./fixture/app"
 import { directory, json } from "./fixture/tui-client"
 

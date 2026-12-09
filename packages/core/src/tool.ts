@@ -10,7 +10,7 @@ export {
   isIdempotent,
   RegistrationError,
   TextContent,
-} from "@opencode/schema/tool"
+} from "@rossa-agent/schema/tool"
 export type {
   Calls,
   Context,
@@ -23,15 +23,15 @@ export type {
   Namespace,
   Options,
   Result,
-} from "@opencode/schema/tool"
+} from "@rossa-agent/schema/tool"
 
-import { ToolDefinition, type ToolCall } from "@opencode/ai/effect"
-import { CodeMode } from "@opencode/codemode"
-import { RegistrationError, Tool } from "@opencode/schema/tool"
-import { Identifier } from "@opencode/schema/identifier"
-import { isRecord } from "@opencode/util/record"
+import { ToolDefinition, type ToolCall } from "@rossa-agent/ai/effect"
+import { CodeMode } from "@rossa-agent/codemode"
+import { RegistrationError, Tool } from "@rossa-agent/schema/tool"
+import { Identifier } from "@rossa-agent/schema/identifier"
+import { isRecord } from "@rossa-agent/util/record"
 import { Context, Effect, Exit, Layer, Option, Ref, Result, Schema, SchemaIssue, Stream, Types } from "effect"
-import { makeLocationNode } from "@opencode/util/effect/app-node"
+import { makeLocationNode } from "@rossa-agent/util/effect/app-node"
 import type { Agent } from "./agent.js"
 import { App } from "./app.js"
 import { Bus } from "./bus.js"
@@ -103,7 +103,7 @@ export interface SnapshotOptions {
   readonly mode?: CodeModeTool.Mode
   /** The session's Location and file services, which full Code Mode's `path` and `Bun` globals act through. */
   readonly services?: Context.Context<CodeModeTool.Services>
-  /** What `opencode://` fetch sends requests through; see the `opencode_api` flag. */
+  /** What `rossa://` fetch sends requests through; see the `rossa_api` flag. */
   readonly api?: Context.Context<CodeModeTool.Api>
   /** What runs Code Mode's agent() and llm() with `mode.agents`. */
   readonly agents?: CodeModeAgents.Interface
@@ -189,7 +189,7 @@ export interface Snapshot {
   }) => Effect.Effect<Option.Option<Effect.Effect<NormalizedResult, Tool.Error>>>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/Tool") {}
+export class Service extends Context.Service<Service, Interface>()("@rossa-agent/Tool") {}
 
 const layer = Layer.effect(
   Service,

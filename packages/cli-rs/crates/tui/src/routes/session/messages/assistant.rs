@@ -1,6 +1,6 @@
 //! Assistant text and streaming Markdown.
 
-use opencode_api::generated::{AbsolutePath, LocationRef, SessionMessageAssistant, SessionMessageAssistantText};
+use rossa_api::generated::{AbsolutePath, LocationRef, SessionMessageAssistant, SessionMessageAssistantText};
 use opentui::widget::Markdown;
 
 use super::super::find::FindPartId;
@@ -24,12 +24,12 @@ pub struct TextPart {
     asked: RefCell<std::collections::HashSet<String>>,
     /// Renders the part's row again once a check finds a file it names.
     found: Rc<dyn Fn(&Tui)>,
-    key: Rc<Cell<Option<opencode_store::MessageKey>>>,
+    key: Rc<Cell<Option<rossa_store::MessageKey>>>,
 }
 
 impl TextPart {
     pub fn new(cx: &Context<'_>) -> Self {
-        let markdown = opencode_ui::markdown::view(cx.app, cx.theme, cx.syntax, cx.renderers, cx.conceal, true);
+        let markdown = rossa_ui::markdown::view(cx.app, cx.theme, cx.syntax, cx.renderers, cx.conceal, true);
         let links = session_links::attach(cx.tui, &markdown, cx.renderers);
         let body = View::new(cx.app).padding_edge(Edge::Left, 3).shrink(0.0).child(&markdown);
         let images = Images::new(cx, 3);
@@ -59,10 +59,10 @@ impl TextPart {
     }
 
     pub fn restyle(&self, cx: &Context<'_>) {
-        let colors = opencode_ui::markdown::view_colors(cx.theme, cx.syntax);
+        let colors = rossa_ui::markdown::view_colors(cx.theme, cx.syntax);
         let width = self.markdown.rect().width as u16;
-        opencode_plugin::claim::with_fence_width(width, || {
-            opencode_ui::markdown::restyle(&self.markdown, cx.theme, colors, cx.syntax);
+        rossa_plugin::claim::with_fence_width(width, || {
+            rossa_ui::markdown::restyle(&self.markdown, cx.theme, colors, cx.syntax);
         });
     }
 
@@ -76,7 +76,7 @@ impl TextPart {
         // A fence a plugin claims gets the Markdown's width before the Markdown is laid out.
         let laid = self.markdown.rect().width as u16;
         let width = if laid > 0 { laid } else { cx.content.saturating_sub(3) };
-        opencode_plugin::claim::with_fence_width(width, || self.show(cx, message, ordinal, part));
+        rossa_plugin::claim::with_fence_width(width, || self.show(cx, message, ordinal, part));
     }
 
     pub fn update_find(

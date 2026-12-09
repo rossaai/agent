@@ -1,8 +1,8 @@
 import { lazy, Suspense, type Component } from "solid-js"
-import { Loader } from "@opencode/ui/loader"
-import type { ArtifactKind } from "@opencode/util/artifact"
-import { FileViewer, type FileViewerProps } from "@opencode/plugin/gui/file"
-import { bindPlugin, type Plugin } from "@opencode/plugin/gui"
+import { Loader } from "@rossa-agent/ui/loader"
+import type { ArtifactKind } from "@rossa-agent/util/artifact"
+import { FileViewer, type FileViewerProps } from "@rossa-agent/plugin/gui/file"
+import { bindPlugin, type Plugin } from "@rossa-agent/plugin/gui"
 import type MicrosoftOffice from "./index"
 
 /** Every Office Open XML file is a zip archive. */

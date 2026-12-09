@@ -13,19 +13,19 @@ import {
 import { createStore } from "solid-js/store"
 import { Dynamic } from "solid-js/web"
 import { createResizeObserver } from "@solid-primitives/resize-observer"
-import { PreviewControls } from "@opencode/ui/preview-controls"
-import { useDialog } from "@opencode/ui/context/dialog"
-import { FileIcon } from "@opencode/ui/file-icon"
-import { Icon } from "@opencode/ui/icon"
-import { IconButton } from "@opencode/ui/icon-button"
-import { ImagePreview } from "@opencode/ui/image-preview"
-import { Loader } from "@opencode/ui/loader"
-import { showToast } from "@opencode/ui/toast"
-import { Markdown } from "@opencode/session-ui/markdown"
-import { MarkdownProvider, useMarkdown } from "@opencode/session-ui/context/markdown"
-import { artifactKind } from "@opencode/util/artifact"
-import { getDirectory, getFilename } from "@opencode/util/path"
-import { createKeyed, usePlugin, type FileContent, type MountedSession, type SessionScreen } from "@opencode/plugin/gui"
+import { PreviewControls } from "@rossa-agent/ui/preview-controls"
+import { useDialog } from "@rossa-agent/ui/context/dialog"
+import { FileIcon } from "@rossa-agent/ui/file-icon"
+import { Icon } from "@rossa-agent/ui/icon"
+import { IconButton } from "@rossa-agent/ui/icon-button"
+import { ImagePreview } from "@rossa-agent/ui/image-preview"
+import { Loader } from "@rossa-agent/ui/loader"
+import { showToast } from "@rossa-agent/ui/toast"
+import { Markdown } from "@rossa-agent/session-ui/markdown"
+import { MarkdownProvider, useMarkdown } from "@rossa-agent/session-ui/context/markdown"
+import { artifactKind } from "@rossa-agent/util/artifact"
+import { getDirectory, getFilename } from "@rossa-agent/util/path"
+import { createKeyed, usePlugin, type FileContent, type MountedSession, type SessionScreen } from "@rossa-agent/plugin/gui"
 import {
   blobUrlFromContent,
   bytesFromContent,
@@ -35,8 +35,8 @@ import {
   splitFrontmatter,
   type FrontmatterProperty,
 } from "./artifact"
-import { FileViewer } from "@opencode/plugin/gui/file"
-import { uuid } from "@opencode/util/uuid"
+import { FileViewer } from "@rossa-agent/plugin/gui/file"
+import { uuid } from "@rossa-agent/util/uuid"
 import { ArtifactToolbar } from "./artifact-toolbar"
 import { findableHtml } from "./find"
 import {

@@ -1,10 +1,10 @@
 ---
 title: "SDK-oversikt"
-description: "Kjør OpenCode inne i applikasjonen din med @opencode/sdk, som serverer API-et i minnet uten HTTP-lytter."
+description: "Kjør ROSSA inne i applikasjonen din med @rossa-agent/sdk, som serverer API-et i minnet uten HTTP-lytter."
 ---
 
-`@opencode/sdk` kjører OpenCode direkte inne i applikasjonen din. I motsetning til
-[nettverksklienten](/build/client) setter SDK-et sammen OpenCode-serveren og ruter API-kallene gjennom HTTP-ruteren i minnet.
+`@rossa-agent/sdk` kjører ROSSA direkte inne i applikasjonen din. I motsetning til
+[nettverksklienten](/build/client) setter SDK-et sammen ROSSA-serveren og ruter API-kallene gjennom HTTP-ruteren i minnet.
 SDK-et åpner ingen HTTP-lytter, og kallene mellom klienten og serveren går ikke over nettverket.
 
 Hvis du bruker Cloudflare Durable Objects, kan du følge [Cloudflare-veiledningen](/build/sdk/cloudflare).
@@ -12,32 +12,32 @@ Hvis du bruker Cloudflare Durable Objects, kan du følge [Cloudflare-veiledninge
 Installer SDK-et:
 
 ```sh
-bun add @opencode/sdk
+bun add @rossa-agent/sdk
 ```
 
 ## Lag en vert
 
-`OpenCode.create()` returnerer en vert som du har ansvar for å lukke. Bruk `await using` for å
+`ROSSA.create()` returnerer en vert som du har ansvar for å lukke. Bruk `await using` for å
 frigjøre ruteren, Location-tjenestene, fiberne og de avgrensede plugin-registreringene:
 
 ```ts
-import { OpenCode } from "@opencode/sdk"
+import { ROSSA } from "@rossa-agent/sdk"
 
-await using opencode = await OpenCode.create()
-const session = await opencode.sessions.create({
+await using rossa = await ROSSA.create()
+const session = await rossa.sessions.create({
   location: { directory: "/workspace" },
 })
 
-await opencode.sessions.prompt({
+await rossa.sessions.prompt({
   sessionID: session.id,
   text: "Review the current changes",
 })
 ```
 
-Kall `await opencode.close()` selv hvis eksplisitt ressursstyring ikke er tilgjengelig.
+Kall `await rossa.close()` selv hvis eksplisitt ressursstyring ikke er tilgjengelig.
 
 Den innebygde verten bruker samme Promise-verdier, deklarerte feil, forespørsels-
-alternativer og `AsyncIterable`-strømmer som `@opencode/client`. Verten gir tilgang
+alternativer og `AsyncIterable`-strømmer som `@rossa-agent/client`. Verten gir tilgang
 til hele den genererte klienten og tilbyr `sessions` og `events` som snarveier til henholdsvis økt- og hendelsesgruppen.
 
 ## Worktrees
@@ -48,9 +48,9 @@ og mislykkes hvis strategien er utilgjengelig.
 
 ```ts
 const projectID = session.projectID
-const worktree = await opencode.worktree.create({ projectID, name: "task" })
-await opencode.worktree.refresh({ projectID })
-await opencode.worktree.remove({ projectID, directory: worktree.directory, force: false })
+const worktree = await rossa.worktree.create({ projectID, name: "task" })
+await rossa.worktree.refresh({ projectID })
+await rossa.worktree.remove({ projectID, directory: worktree.directory, force: false })
 ```
 
 Oppdatering oppdager worktrees på tvers av kjente utsjekkrøtter med alle tilgjengelige strategier. Registrer en egendefinert strategi
@@ -59,7 +59,7 @@ gjennom en [plugins worktree-transform](/build/plugins/server#worktrees).
 ## Strøm hendelser
 
 ```ts
-for await (const event of opencode.events.subscribe()) {
+for await (const event of rossa.events.subscribe()) {
   console.log(event.type)
 }
 ```
@@ -69,13 +69,13 @@ iterasjon for å avbryte svarbodyen.
 
 ## Tilpass
 
-Tilpass OpenCode-forekomsten din ved å registrere plugins. Send plugins til
-`OpenCode.create()` for å tilpasse agenter, modeller, verktøy og annen atferd når
+Tilpass ROSSA-forekomsten din ved å registrere plugins. Send plugins til
+`ROSSA.create()` for å tilpasse agenter, modeller, verktøy og annen atferd når
 den innebygde verten starter:
 
 ```ts
-import { Plugin } from "@opencode/plugin"
-import { OpenCode } from "@opencode/sdk"
+import { Plugin } from "@rossa-agent/plugin"
+import { ROSSA } from "@rossa-agent/sdk"
 
 const plugin = Plugin.define({
   id: "customize-agent",
@@ -88,10 +88,10 @@ const plugin = Plugin.define({
   },
 })
 
-await using opencode = await OpenCode.create({ plugins: [plugin] })
+await using rossa = await ROSSA.create({ plugins: [plugin] })
 ```
 
-Kall `await opencode.plugin(plugin)` for å registrere en annen plugin etter oppstart.
+Kall `await rossa.plugin(plugin)` for å registrere en annen plugin etter oppstart.
 
 Se [den fullstendige plugin-dokumentasjonen](/build/plugins/server) for plugin-hooks,
 transforms, verktøy og hele pluginkonteksten.

@@ -1,22 +1,22 @@
 ---
 title: "Panoramica dell'API"
-description: "Autenticati con l'API di OpenCode Console usando chiavi API personali o chiavi di account di servizio, e limita ciò che ogni chiave può fare."
+description: "Autenticati con l'API di ROSSA Console usando chiavi API personali o chiavi di account di servizio, e limita ciò che ogni chiave può fare."
 ---
 
 Con l'API di Console, i tuoi script e le tue integrazioni possono inviare richieste ai modelli ed esportare i dati di utilizzo.
 Autentica ogni richiesta con una chiave API.
 
 ```bash
-curl --fail-with-body "https://opencode.ai/inference/v1/models" \
+curl --fail-with-body "https://rossa.ai/inference/v1/models" \
   --header "Authorization: Bearer oc_sk_..."
 ```
 
 | API                                       | Endpoint                                          |
 | ----------------------------------------- | ------------------------------------------------- |
-| [Models](/console/api/models)             | `https://opencode.ai/console/api/v1/models`       |
-| [Inference](/console/api/inference)       | `https://opencode.ai/inference/...`               |
-| [Providers](/console/api/providers)       | `https://opencode.ai/inference/custom/...`        |
-| [Usage export](/console/api/usage-export) | `https://opencode.ai/console/api/v2/usage/export` |
+| [Models](/console/api/models)             | `https://rossa.ai/console/api/v1/models`       |
+| [Inference](/console/api/inference)       | `https://rossa.ai/inference/...`               |
+| [Providers](/console/api/providers)       | `https://rossa.ai/inference/custom/...`        |
+| [Usage export](/console/api/usage-export) | `https://rossa.ai/console/api/v2/usage/export` |
 
 ## Chiavi API
 

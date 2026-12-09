@@ -1,6 +1,6 @@
-import type { IntegrationOAuthMethodRegistration } from "@opencode/plugin/effect/integration"
-import type { Context } from "@opencode/plugin/effect/plugin"
-import { define } from "@opencode/plugin/effect/plugin"
+import type { IntegrationOAuthMethodRegistration } from "@rossa-agent/plugin/effect/integration"
+import type { Context } from "@rossa-agent/plugin/effect/plugin"
+import { define } from "@rossa-agent/plugin/effect/plugin"
 import { Deferred, Effect, Equal, Exit, Option, Schema, Semaphore } from "effect"
 import { HttpClientRequest } from "effect/http"
 import type { ServerResponse } from "node:http"
@@ -20,7 +20,7 @@ import { ProviderRefresh } from "./refresh.js"
 
 // First-time sign-in registers a user-owned client; OpenAI returns its issued client ID on the callback.
 const registrationClientID = "dynamic_agent_client"
-const agentName = "OpenCode"
+const agentName = "ROSSA"
 const issuer = "https://auth.openai.com"
 const tokenURL = `${issuer}/api/accounts/oauth/token`
 const revokeURL = `${issuer}/api/accounts/oauth/revoke`
@@ -231,7 +231,7 @@ const signIn = (app: App.Info, active: () => Credential.OAuth | undefined, stora
   }) satisfies IntegrationOAuthMethodRegistration
 
 export const ChatGPTPlugin = define({
-  id: "opencode.provider.chatgpt",
+  id: "rossa.provider.chatgpt",
   effect: Effect.fn(function* (ctx) {
     const credentials = yield* Credential.Service
     const loading = Semaphore.makeUnsafe(1)

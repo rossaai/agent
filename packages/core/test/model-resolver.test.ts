@@ -1,19 +1,19 @@
 import { describe, expect } from "bun:test"
-import { AI, ai, LanguageModel, Message } from "@opencode/ai/effect"
-import { Api, RequestExecutor } from "@opencode/ai/internal"
-import { OpenAIChat } from "@opencode/ai/internal/protocols"
-import { compileRequest } from "@opencode/ai/testing"
+import { AI, ai, LanguageModel, Message } from "@rossa-agent/ai/effect"
+import { Api, RequestExecutor } from "@rossa-agent/ai/internal"
+import { OpenAIChat } from "@rossa-agent/ai/internal/protocols"
+import { compileRequest } from "@rossa-agent/ai/testing"
 import { ConfigProvider, Effect, Exit, Layer } from "effect"
 import type { HttpClientRequest } from "effect/http"
-import { AISDKNative } from "@opencode/core/aisdk-native"
-import { Credential } from "@opencode/core/credential"
-import { Integration } from "@opencode/core/integration"
-import { Compatibility, ID, Info, Model, VariantID } from "@opencode/core/model"
-import { Provider } from "@opencode/core/provider"
-import { Variant } from "@opencode/core/variant"
-import { ModelResolver } from "@opencode/core/model-resolver"
-import { AISDK } from "@opencode/core/aisdk"
-import { Npm } from "@opencode/util/npm"
+import { AISDKNative } from "@rossa-agent/core/aisdk-native"
+import { Credential } from "@rossa-agent/core/credential"
+import { Integration } from "@rossa-agent/core/integration"
+import { Compatibility, ID, Info, Model, VariantID } from "@rossa-agent/core/model"
+import { Provider } from "@rossa-agent/core/provider"
+import { Variant } from "@rossa-agent/core/variant"
+import { ModelResolver } from "@rossa-agent/core/model-resolver"
+import { AISDK } from "@rossa-agent/core/aisdk"
+import { Npm } from "@rossa-agent/util/npm"
 import { withEnv } from "./fixture/env"
 import { it } from "./lib/effect"
 
@@ -95,7 +95,7 @@ describe("ModelResolver", () => {
   it.effect("gives the AI model the effort and system update flags, and leaves them unset otherwise", () =>
     Effect.gen(function* () {
       const flags = (compatibility?: Compatibility) =>
-        ModelResolver.fromCatalogModel(model("@opencode/ai/providers/anthropic", { compatibility })).pipe(
+        ModelResolver.fromCatalogModel(model("@rossa-agent/ai/providers/anthropic", { compatibility })).pipe(
           Effect.map((resolved) => ({
             effort: resolved.capabilities?.reasoning?.updates,
             system: resolved.capabilities?.systemUpdates,
@@ -401,13 +401,13 @@ describe("ModelResolver", () => {
         settings: { baseURL: "https://mistral.example.com/v1" },
         headers: { "cf-access-token": "access-token" },
       }),
-      model("@opencode/ai/providers/mistral", {
+      model("@rossa-agent/ai/providers/mistral", {
         providerID: Provider.ID.make("gateway"),
         settings: { baseURL: "https://native-mistral.example.com/v1" },
         headers: { "cf-access-token": "access-token" },
       }),
       ...["baseten", "cloudflare-ai-gateway", "cloudflare-workers-ai", "deepseek", "fireworks"].map((name) =>
-        model(`@opencode/ai/providers/${name}`, {
+        model(`@rossa-agent/ai/providers/${name}`, {
           providerID: Provider.ID.make("gateway"),
           settings: { baseURL: `https://${name}.example.com/v1` },
           headers: { "cf-access-token": "access-token" },
@@ -630,7 +630,7 @@ describe("ModelResolver", () => {
 
   it.effect("sends xAI Responses effort variants with reasoning summaries", () =>
     Effect.gen(function* () {
-      const base = model("@opencode/ai/providers/xai", { providerID: Provider.ID.make("xai"), modelID: "grok-4.6" })
+      const base = model("@rossa-agent/ai/providers/xai", { providerID: Provider.ID.make("xai"), modelID: "grok-4.6" })
       const catalog = Info.make({
         ...base,
         variants: Variant.resolve(base, [{ type: "effort", values: ["low", "high"] }]),
@@ -837,7 +837,7 @@ describe("ModelResolver", () => {
   it.effect("applies plugin-projected OpenAI endpoint and headers", () =>
     Effect.gen(function* () {
       const resolved = yield* ModelResolver.fromCatalogModel(
-        model("@opencode/ai/providers/openai", {
+        model("@rossa-agent/ai/providers/openai", {
           settings: { baseURL: "https://chatgpt.com/backend-api/codex" },
           headers: { "chatgpt-account-id": "acct_123" },
           body: {},
@@ -882,7 +882,7 @@ describe("ModelResolver", () => {
   it.effect("does not route native OpenAI-compatible packages to the codex backend", () =>
     Effect.gen(function* () {
       const resolved = yield* ModelResolver.fromCatalogModel(
-        model("@opencode/ai/providers/openai-compatible", {
+        model("@rossa-agent/ai/providers/openai-compatible", {
           settings: { baseURL: "https://compatible.example/v1" },
         }),
         Credential.OAuth.make({
@@ -948,7 +948,7 @@ describe("ModelResolver", () => {
         }),
       )
       const resolved = yield* ModelResolver.fromCatalogModel(
-        model("@opencode/ai/providers/custom", {
+        model("@rossa-agent/ai/providers/custom", {
           settings: { region: "test" },
           headers: { "x-package": "header" },
           body: { custom: true },
@@ -956,7 +956,7 @@ describe("ModelResolver", () => {
         undefined,
         {
           loadPackage: (specifier) => {
-            expect(specifier).toBe("@opencode/ai/providers/custom")
+            expect(specifier).toBe("@rossa-agent/ai/providers/custom")
             return Effect.succeed({
               model: (modelID, settings) => {
                 expect(modelID).toBe("api-test-model")
@@ -992,14 +992,14 @@ describe("ModelResolver", () => {
         metadata: { server: "https://console.example", orgID: "org_123", orgName: "Acme" },
       })
       const packages = [
-        ["@opencode/ai/providers/google-vertex", "accessToken"],
-        ["@opencode/ai/providers/google-vertex/gemini", "accessToken"],
-        ["@opencode/ai/providers/google-vertex/interactions", "accessToken"],
-        ["@opencode/ai/providers/google-vertex/chat", "accessToken"],
-        ["@opencode/ai/providers/google-vertex/responses", "accessToken"],
-        ["@opencode/ai/providers/google-vertex/messages", "accessToken"],
-        ["@opencode/ai/providers/anthropic", "authToken"],
-        ["@opencode/ai/providers/anthropic-compatible", "authToken"],
+        ["@rossa-agent/ai/providers/google-vertex", "accessToken"],
+        ["@rossa-agent/ai/providers/google-vertex/gemini", "accessToken"],
+        ["@rossa-agent/ai/providers/google-vertex/interactions", "accessToken"],
+        ["@rossa-agent/ai/providers/google-vertex/chat", "accessToken"],
+        ["@rossa-agent/ai/providers/google-vertex/responses", "accessToken"],
+        ["@rossa-agent/ai/providers/google-vertex/messages", "accessToken"],
+        ["@rossa-agent/ai/providers/anthropic", "authToken"],
+        ["@rossa-agent/ai/providers/anthropic-compatible", "authToken"],
       ] as const
 
       yield* Effect.forEach(packages, ([specifier, key]) =>
@@ -1026,7 +1026,7 @@ describe("ModelResolver", () => {
       const packages = [
         [
           "@ai-sdk/openai",
-          "@opencode/ai/providers/openai",
+          "@rossa-agent/ai/providers/openai",
           {
             reasoningEffort: "xhigh",
             reasoningSummary: "auto",
@@ -1040,55 +1040,55 @@ describe("ModelResolver", () => {
         ],
         [
           "@ai-sdk/anthropic",
-          "@opencode/ai/providers/anthropic",
+          "@rossa-agent/ai/providers/anthropic",
           { thinking: { type: "adaptive", display: "summarized" }, effort: "high" },
           { thinking: { type: "adaptive", display: "summarized" }, effort: "high" },
         ],
         [
           "@ai-sdk/cerebras",
-          "@opencode/ai/providers/cerebras",
+          "@rossa-agent/ai/providers/cerebras",
           { reasoningEffort: "high" },
           { reasoningEffort: "high" },
         ],
         [
           "@ai-sdk/deepinfra",
-          "@opencode/ai/providers/deepinfra",
+          "@rossa-agent/ai/providers/deepinfra",
           { reasoningEffort: "none" },
           { reasoningEffort: "none" },
         ],
         [
           "@ai-sdk/openai-compatible",
-          "@opencode/ai/providers/openai-compatible",
+          "@rossa-agent/ai/providers/openai-compatible",
           { reasoningEffort: "high" },
           { reasoningEffort: "high" },
         ],
         [
           "@ai-sdk/google",
-          "@opencode/ai/providers/google",
+          "@rossa-agent/ai/providers/google",
           { thinkingConfig: { thinkingLevel: "high" } },
           { thinkingConfig: { thinkingLevel: "high" } },
         ],
         [
           "@ai-sdk/google-vertex",
-          "@opencode/ai/providers/google-vertex",
+          "@rossa-agent/ai/providers/google-vertex",
           { thinkingConfig: { thinkingLevel: "high" } },
           { thinkingConfig: { thinkingLevel: "high" } },
         ],
         [
           "@openrouter/ai-sdk-provider",
-          "@opencode/ai/providers/openrouter",
+          "@rossa-agent/ai/providers/openrouter",
           { reasoning: { effort: "high" } },
           { reasoning: { effort: "high" } },
         ],
         [
           "@ai-sdk/groq",
-          "@opencode/ai/providers/groq",
+          "@rossa-agent/ai/providers/groq",
           { reasoningEffort: "high", parallelToolCalls: false },
           { reasoningEffort: "high", parallelToolCalls: false },
         ],
         [
           "@ai-sdk/mistral",
-          "@opencode/ai/providers/mistral",
+          "@rossa-agent/ai/providers/mistral",
           {
             safePrompt: true,
             documentImageLimit: 4,
@@ -1106,11 +1106,11 @@ describe("ModelResolver", () => {
         ],
         [
           "@ai-sdk/togetherai",
-          "@opencode/ai/providers/togetherai",
+          "@rossa-agent/ai/providers/togetherai",
           { reasoningEffort: "high" },
           { reasoningEffort: "high" },
         ],
-        ["@ai-sdk/xai", "@opencode/ai/providers/xai", { reasoningEffort: "high" }, { reasoningEffort: "high" }],
+        ["@ai-sdk/xai", "@rossa-agent/ai/providers/xai", { reasoningEffort: "high" }, { reasoningEffort: "high" }],
       ] as const
 
       yield* Effect.forEach(packages, ([catalogPackage, nativePackage, sourceOptions, providerOptions]) =>
@@ -1149,25 +1149,25 @@ describe("ModelResolver", () => {
   it.effect("never loads the AI SDK for packages with native implementations", () =>
     Effect.gen(function* () {
       const packages = [
-        ["@ai-sdk/alibaba", "@opencode/ai/providers/alibaba/chat", "api-model"],
-        ["@ai-sdk/anthropic", "@opencode/ai/providers/anthropic", "api-model"],
-        ["@ai-sdk/amazon-bedrock", "@opencode/ai/providers/amazon-bedrock", "api-model"],
-        ["@ai-sdk/amazon-bedrock/mantle", "@opencode/ai/providers/amazon-bedrock/mantle/chat", "openai.gpt-oss-120b"],
-        ["@ai-sdk/azure", "@opencode/ai/providers/azure/responses", "api-model"],
-        ["@ai-sdk/cerebras", "@opencode/ai/providers/cerebras", "api-model"],
-        ["@ai-sdk/deepinfra", "@opencode/ai/providers/deepinfra", "api-model"],
-        ["@ai-sdk/google", "@opencode/ai/providers/google", "api-model"],
-        ["@ai-sdk/google-vertex", "@opencode/ai/providers/google-vertex", "api-model"],
-        ["@ai-sdk/google-vertex/anthropic", "@opencode/ai/providers/google-vertex/messages", "claude-sonnet-4-6"],
-        ["@ai-sdk/groq", "@opencode/ai/providers/groq", "api-model"],
-        ["@ai-sdk/mistral", "@opencode/ai/providers/mistral", "api-model"],
-        ["@ai-sdk/openai", "@opencode/ai/providers/openai", "api-model"],
-        ["@ai-sdk/openai-compatible", "@opencode/ai/providers/openai-compatible", "api-model"],
-        ["@openrouter/ai-sdk-provider", "@opencode/ai/providers/openrouter", "api-model"],
-        ["@ai-sdk/togetherai", "@opencode/ai/providers/togetherai", "api-model"],
-        ["@ai-sdk/gateway", "@opencode/ai/providers/vercel-ai-gateway", "openai/gpt-5.4"],
-        ["@ai-sdk/xai", "@opencode/ai/providers/xai", "api-model"],
-        ["ai-gateway-provider", "@opencode/ai/providers/cloudflare-ai-gateway", "xai/grok-4.6"],
+        ["@ai-sdk/alibaba", "@rossa-agent/ai/providers/alibaba/chat", "api-model"],
+        ["@ai-sdk/anthropic", "@rossa-agent/ai/providers/anthropic", "api-model"],
+        ["@ai-sdk/amazon-bedrock", "@rossa-agent/ai/providers/amazon-bedrock", "api-model"],
+        ["@ai-sdk/amazon-bedrock/mantle", "@rossa-agent/ai/providers/amazon-bedrock/mantle/chat", "openai.gpt-oss-120b"],
+        ["@ai-sdk/azure", "@rossa-agent/ai/providers/azure/responses", "api-model"],
+        ["@ai-sdk/cerebras", "@rossa-agent/ai/providers/cerebras", "api-model"],
+        ["@ai-sdk/deepinfra", "@rossa-agent/ai/providers/deepinfra", "api-model"],
+        ["@ai-sdk/google", "@rossa-agent/ai/providers/google", "api-model"],
+        ["@ai-sdk/google-vertex", "@rossa-agent/ai/providers/google-vertex", "api-model"],
+        ["@ai-sdk/google-vertex/anthropic", "@rossa-agent/ai/providers/google-vertex/messages", "claude-sonnet-4-6"],
+        ["@ai-sdk/groq", "@rossa-agent/ai/providers/groq", "api-model"],
+        ["@ai-sdk/mistral", "@rossa-agent/ai/providers/mistral", "api-model"],
+        ["@ai-sdk/openai", "@rossa-agent/ai/providers/openai", "api-model"],
+        ["@ai-sdk/openai-compatible", "@rossa-agent/ai/providers/openai-compatible", "api-model"],
+        ["@openrouter/ai-sdk-provider", "@rossa-agent/ai/providers/openrouter", "api-model"],
+        ["@ai-sdk/togetherai", "@rossa-agent/ai/providers/togetherai", "api-model"],
+        ["@ai-sdk/gateway", "@rossa-agent/ai/providers/vercel-ai-gateway", "openai/gpt-5.4"],
+        ["@ai-sdk/xai", "@rossa-agent/ai/providers/xai", "api-model"],
+        ["ai-gateway-provider", "@rossa-agent/ai/providers/cloudflare-ai-gateway", "xai/grok-4.6"],
       ] as const
 
       yield* Effect.forEach(packages, ([catalogPackage, nativePackage, modelID]) =>
@@ -1220,7 +1220,7 @@ describe("ModelResolver", () => {
         credential,
         {
           loadPackage: (specifier) => {
-            expect(specifier).toBe("@opencode/ai/providers/google-vertex/messages")
+            expect(specifier).toBe("@rossa-agent/ai/providers/google-vertex/messages")
             return Effect.succeed({
               model: (modelID, settings) => {
                 expect(modelID).toBe("claude-sonnet-4-6")
@@ -1247,8 +1247,8 @@ describe("ModelResolver", () => {
     ModelResolver.fromCatalogModel(
       model(Provider.aisdk("@openrouter/ai-sdk-provider"), {
         settings: {
-          appName: "OpenCode",
-          appUrl: "https://opencode.ai",
+          appName: "ROSSA",
+          appUrl: "https://rossa.ai",
           extraBody: { transforms: ["middle-out"], provider: { sort: "price" } },
         },
         headers: { "X-OpenRouter-Title": "Custom" },
@@ -1260,7 +1260,7 @@ describe("ModelResolver", () => {
           Effect.succeed({
             model: (modelID, settings) => {
               expect(settings.headers).toEqual({
-                "HTTP-Referer": "https://opencode.ai",
+                "HTTP-Referer": "https://rossa.ai",
                 "X-OpenRouter-Title": "Custom",
               })
               expect(settings.body).toEqual({
@@ -1359,7 +1359,7 @@ describe("ModelResolver", () => {
         }),
       )
       const workers = yield* ModelResolver.fromCatalogModel(
-        model("@opencode/ai/providers/cloudflare-workers-ai", {
+        model("@rossa-agent/ai/providers/cloudflare-workers-ai", {
           modelID: "@cf/meta/llama-3.1-8b-instruct",
           settings: { accountId: "account" },
         }),
@@ -1546,7 +1546,7 @@ describe("ModelResolver", () => {
         _tag: "SessionRunnerModel.ModelConfigurationError",
         providerID: "azure",
         modelID: "test-model",
-        package: "@opencode/ai/providers/azure/responses",
+        package: "@rossa-agent/ai/providers/azure/responses",
         detail: "Azure requires resourceName or baseURL",
       })
       expect(failure.message).toBe("Cannot initialize azure/test-model: Azure requires resourceName or baseURL")
@@ -1555,7 +1555,7 @@ describe("ModelResolver", () => {
 
   it.effect("distinguishes unexpected constructor failures from configuration errors", () =>
     Effect.gen(function* () {
-      const failure = yield* ModelResolver.fromCatalogModel(model("@opencode/ai/providers/custom"), undefined, {
+      const failure = yield* ModelResolver.fromCatalogModel(model("@rossa-agent/ai/providers/custom"), undefined, {
         loadPackage: () =>
           Effect.succeed({
             model: () => {
@@ -1574,7 +1574,7 @@ describe("ModelResolver", () => {
 
   it.effect("reports package load and AISDK initialization failures with their causes", () =>
     Effect.gen(function* () {
-      const load = yield* ModelResolver.fromCatalogModel(model("@opencode/ai/providers/custom"), undefined, {
+      const load = yield* ModelResolver.fromCatalogModel(model("@rossa-agent/ai/providers/custom"), undefined, {
         loadPackage: (specifier) =>
           Effect.fail(
             new Provider.LoadError({ package: specifier, cause: new Error(`Provider package ${specifier} is broken`) }),
@@ -1583,7 +1583,7 @@ describe("ModelResolver", () => {
       expect(load).toMatchObject({
         _tag: "SessionRunnerModel.ModelInitializationError",
         phase: "load",
-        detail: "Provider package @opencode/ai/providers/custom is broken",
+        detail: "Provider package @rossa-agent/ai/providers/custom is broken",
       })
 
       const init = yield* ModelResolver.fromCatalogModel(model(Provider.aisdk("@ai-sdk/perplexity")), undefined, {
@@ -1629,9 +1629,9 @@ describe("ModelResolver", () => {
       const settings = { apiKey: "secret", timeout: 12_000, headerTimeout: 3_000, chunkTimeout: 4_000 }
       const providerID = Provider.ID.make("timed")
       const entries = [
-        model("@opencode/ai/providers/openai/images", { providerID, modelID: "gpt-image-2", settings }),
-        model("@opencode/ai/providers/xai/videos", { providerID, modelID: "grok-imagine-video-1.5", settings }),
-        model("@opencode/ai/providers/google/decisions", { providerID, modelID: "gemini-2.5-flash", settings }),
+        model("@rossa-agent/ai/providers/openai/images", { providerID, modelID: "gpt-image-2", settings }),
+        model("@rossa-agent/ai/providers/xai/videos", { providerID, modelID: "grok-imagine-video-1.5", settings }),
+        model("@rossa-agent/ai/providers/google/decisions", { providerID, modelID: "gemini-2.5-flash", settings }),
       ].map((entry, index) =>
         Info.make({
           ...entry,
@@ -1707,7 +1707,7 @@ describe("ModelResolver", () => {
     Effect.gen(function* () {
       const timeout = (providerID: string, family: string | undefined, settings: Info["settings"] = {}) =>
         ModelResolver.fromCatalogModel(
-          model("@opencode/ai/providers/openai-compatible", {
+          model("@rossa-agent/ai/providers/openai-compatible", {
             providerID: Provider.ID.make(providerID),
             family,
             settings: { baseURL: "https://compatible.example/v1", apiKey: "secret", ...settings },
@@ -1715,32 +1715,32 @@ describe("ModelResolver", () => {
         ).pipe(Effect.map((resolved) => resolved.options?.http?.timeout))
 
       expect(yield* timeout("google-vertex", "gemini")).toMatchObject({ headers: 600_000 })
-      expect(yield* timeout("opencode", "gemini-pro")).toMatchObject({ headers: 600_000 })
+      expect(yield* timeout("rossa", "gemini-pro")).toMatchObject({ headers: 600_000 })
       expect(yield* timeout("deepseek", "deepseek-flash")).toMatchObject({ headers: 600_000 })
-      expect(yield* timeout("opencode-go", "deepseek-pro")).toMatchObject({ headers: 600_000 })
-      expect(yield* timeout("opencode", "claude-sonnet")).toMatchObject({ headers: 300_000 })
-      expect(yield* timeout("opencode", undefined)).toMatchObject({ headers: 300_000 })
+      expect(yield* timeout("rossa-go", "deepseek-pro")).toMatchObject({ headers: 600_000 })
+      expect(yield* timeout("rossa", "claude-sonnet")).toMatchObject({ headers: 300_000 })
+      expect(yield* timeout("rossa", undefined)).toMatchObject({ headers: 300_000 })
       expect(yield* timeout("google-vertex", "gemini", { headerTimeout: 120_000 })).toMatchObject({ headers: 120_000 })
       expect(yield* timeout("deepseek", "deepseek-flash", { headerTimeout: false })).toMatchObject({ headers: false })
     }),
   )
 
-  it.effect("defaults opencode and opencode-go models on https opencode.ai hosts to gzip", () =>
-    withEnv({ OPENCODE_DISABLE_GZIP: undefined }, () =>
+  it.effect("defaults rossa and rossa-go models on https rossa.ai hosts to gzip", () =>
+    withEnv({ ROSSA_AGENT_DISABLE_GZIP: undefined }, () =>
       Effect.gen(function* () {
-        const go = Provider.ID.make("opencode-go")
+        const go = Provider.ID.make("rossa-go")
         const hosted = yield* ModelResolver.fromCatalogModel(
-          model("@opencode/ai/providers/openai-compatible", {
-            providerID: Provider.ID.opencode,
+          model("@rossa-agent/ai/providers/openai-compatible", {
+            providerID: Provider.ID.rossa,
             modelID: "chat",
-            settings: { baseURL: "https://opencode.ai/inference/openai/v1", apiKey: "secret" },
+            settings: { baseURL: "https://rossa.ai/inference/openai/v1", apiKey: "secret" },
           }),
         )
         const goHosted = yield* ModelResolver.fromCatalogModel(
-          model("@opencode/ai/providers/openai-compatible", {
+          model("@rossa-agent/ai/providers/openai-compatible", {
             providerID: go,
             modelID: "go-chat",
-            settings: { baseURL: "https://dev.opencode.ai/inference/go/openai/v1", apiKey: "secret" },
+            settings: { baseURL: "https://dev.rossa.ai/inference/go/openai/v1", apiKey: "secret" },
           }),
         )
         expect(hosted.options?.http?.encoding).toBe("gzip")
@@ -1749,25 +1749,25 @@ describe("ModelResolver", () => {
     ),
   )
 
-  it.effect("skips default gzip for non-opencode hosts, variant proxies, and other providers", () =>
-    withEnv({ OPENCODE_DISABLE_GZIP: undefined }, () =>
+  it.effect("skips default gzip for non-rossa hosts, variant proxies, and other providers", () =>
+    withEnv({ ROSSA_AGENT_DISABLE_GZIP: undefined }, () =>
       Effect.gen(function* () {
         const localModel = yield* ModelResolver.fromCatalogModel(
-          model("@opencode/ai/providers/openai-compatible", {
-            providerID: Provider.ID.opencode,
+          model("@rossa-agent/ai/providers/openai-compatible", {
+            providerID: Provider.ID.rossa,
             settings: { baseURL: "http://127.0.0.1:8080/v1", apiKey: "secret" },
           }),
         )
         const insecureHost = yield* ModelResolver.fromCatalogModel(
-          model("@opencode/ai/providers/openai-compatible", {
-            providerID: Provider.ID.opencode,
-            settings: { baseURL: "http://opencode.ai/inference/openai/v1", apiKey: "secret" },
+          model("@rossa-agent/ai/providers/openai-compatible", {
+            providerID: Provider.ID.rossa,
+            settings: { baseURL: "http://rossa.ai/inference/openai/v1", apiKey: "secret" },
           }),
         )
         const variantProxy = yield* ModelResolver.resolveModel(
-          model("@opencode/ai/providers/openai-compatible", {
-            providerID: Provider.ID.opencode,
-            settings: { baseURL: "https://opencode.ai/inference/openai/v1", apiKey: "secret" },
+          model("@rossa-agent/ai/providers/openai-compatible", {
+            providerID: Provider.ID.rossa,
+            settings: { baseURL: "https://rossa.ai/inference/openai/v1", apiKey: "secret" },
             variants: [
               {
                 id: VariantID.make("local"),
@@ -1780,21 +1780,21 @@ describe("ModelResolver", () => {
           VariantID.make("local"),
         )
         const canonicalHosted = yield* ModelResolver.fromCatalogModel(
-          model("@opencode/ai/providers/openai-compatible", {
+          model("@rossa-agent/ai/providers/openai-compatible", {
             providerID: Provider.ID.make("my-zen"),
-            canonical: Provider.ID.opencode,
-            settings: { baseURL: "https://opencode.ai/inference/openai/v1", apiKey: "secret" },
+            canonical: Provider.ID.rossa,
+            settings: { baseURL: "https://rossa.ai/inference/openai/v1", apiKey: "secret" },
           }),
         )
         const canonicalProxy = yield* ModelResolver.fromCatalogModel(
-          model("@opencode/ai/providers/openai-compatible", {
+          model("@rossa-agent/ai/providers/openai-compatible", {
             providerID: Provider.ID.make("my-zen"),
-            canonical: Provider.ID.opencode,
+            canonical: Provider.ID.rossa,
             settings: { baseURL: "https://proxy.internal/v1", apiKey: "secret" },
           }),
         )
         const otherProvider = yield* ModelResolver.fromCatalogModel(
-          model("@opencode/ai/providers/openai", {
+          model("@rossa-agent/ai/providers/openai", {
             providerID: Provider.ID.openai,
             settings: { baseURL: "https://api.openai.com/v1", apiKey: "secret" },
           }),
@@ -1810,19 +1810,19 @@ describe("ModelResolver", () => {
     ),
   )
 
-  it.effect("respects explicit encoding overrides and OPENCODE_DISABLE_GZIP", () =>
-    withEnv({ OPENCODE_DISABLE_GZIP: undefined }, () =>
+  it.effect("respects explicit encoding overrides and ROSSA_AGENT_DISABLE_GZIP", () =>
+    withEnv({ ROSSA_AGENT_DISABLE_GZIP: undefined }, () =>
       Effect.gen(function* () {
         const disabled = yield* ModelResolver.fromCatalogModel(
-          model("@opencode/ai/providers/openai-compatible", {
-            providerID: Provider.ID.opencode,
-            settings: { baseURL: "https://opencode.ai/inference/openai/v1", encoding: "none", apiKey: "secret" },
+          model("@rossa-agent/ai/providers/openai-compatible", {
+            providerID: Provider.ID.rossa,
+            settings: { baseURL: "https://rossa.ai/inference/openai/v1", encoding: "none", apiKey: "secret" },
           }),
         )
         const variantDisabled = yield* ModelResolver.resolveModel(
-          model("@opencode/ai/providers/openai-compatible", {
-            providerID: Provider.ID.opencode,
-            settings: { baseURL: "https://opencode.ai/inference/openai/v1", apiKey: "secret" },
+          model("@rossa-agent/ai/providers/openai-compatible", {
+            providerID: Provider.ID.rossa,
+            settings: { baseURL: "https://rossa.ai/inference/openai/v1", apiKey: "secret" },
             variants: [
               {
                 id: VariantID.make("plain"),
@@ -1839,18 +1839,18 @@ describe("ModelResolver", () => {
       }),
     ).pipe(
       Effect.andThen(
-        withEnv({ OPENCODE_DISABLE_GZIP: "1" }, () =>
+        withEnv({ ROSSA_AGENT_DISABLE_GZIP: "1" }, () =>
           Effect.gen(function* () {
             const envDisabled = yield* ModelResolver.fromCatalogModel(
-              model("@opencode/ai/providers/openai-compatible", {
-                providerID: Provider.ID.opencode,
-                settings: { baseURL: "https://opencode.ai/inference/openai/v1", apiKey: "secret" },
+              model("@rossa-agent/ai/providers/openai-compatible", {
+                providerID: Provider.ID.rossa,
+                settings: { baseURL: "https://rossa.ai/inference/openai/v1", apiKey: "secret" },
               }),
             )
             const explicitGzip = yield* ModelResolver.fromCatalogModel(
-              model("@opencode/ai/providers/openai-compatible", {
-                providerID: Provider.ID.opencode,
-                settings: { baseURL: "https://opencode.ai/inference/openai/v1", encoding: "gzip", apiKey: "secret" },
+              model("@rossa-agent/ai/providers/openai-compatible", {
+                providerID: Provider.ID.rossa,
+                settings: { baseURL: "https://rossa.ai/inference/openai/v1", encoding: "gzip", apiKey: "secret" },
               }),
             )
             expect(envDisabled.options?.http?.encoding).toBeUndefined()
@@ -1864,7 +1864,7 @@ describe("ModelResolver", () => {
   it.effect("reports whether a catalog model declares a provider package", () =>
     Effect.sync(() => {
       expect(ModelResolver.hasPackage(model(Provider.aisdk("@ai-sdk/openai")))).toBe(true)
-      expect(ModelResolver.hasPackage(model("@opencode/ai/providers/custom"))).toBe(true)
+      expect(ModelResolver.hasPackage(model("@rossa-agent/ai/providers/custom"))).toBe(true)
       expect(ModelResolver.hasPackage(model(undefined))).toBe(false)
     }),
   )

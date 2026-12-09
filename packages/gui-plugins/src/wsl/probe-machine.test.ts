@@ -20,7 +20,7 @@ function wsl(fields: Partial<typeof WslServersState.Encoded>) {
     installed: [],
     online: [],
     distroProbes: {},
-    opencodeChecks: {},
+    rossaChecks: {},
     pendingRestart: false,
     servers: [],
     hostJob: "idle",

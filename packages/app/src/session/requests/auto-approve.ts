@@ -1,9 +1,9 @@
 import { createEffect, onCleanup, untrack } from "solid-js"
 import { createStore, produce } from "solid-js/store"
-import type { PermissionRequest } from "@opencode/client/promise"
-import type { Data } from "@opencode/client/solid"
-import { abort } from "@opencode/util/abort"
-import { uuid } from "@opencode/util/uuid"
+import type { PermissionRequest } from "@rossa-agent/client/promise"
+import type { Data } from "@rossa-agent/client/solid"
+import { abort } from "@rossa-agent/util/abort"
+import { uuid } from "@rossa-agent/util/uuid"
 import type { ServerSDK } from "@/runtime/server/client"
 import { projectSettingsKey, useSettings } from "@/settings/model"
 import {

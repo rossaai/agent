@@ -1,9 +1,9 @@
 ---
 title: "Kurumsal"
-description: "Kuruluşunuzdaki kişilerin OpenCode'da hangi modelleri, sağlayıcıları ve entegrasyonları kullanabileceğini denetleyin."
+description: "Kuruluşunuzdaki kişilerin ROSSA'da hangi modelleri, sağlayıcıları ve entegrasyonları kullanabileceğini denetleyin."
 ---
 
-OpenCode'un kuruluşunuzun makinelerinde neleri kullanabileceğini denetlemek için [politikaları](/policies) kullanın. Bunları
+ROSSA'un kuruluşunuzun makinelerinde neleri kullanabileceğini denetlemek için [politikaları](/policies) kullanın. Bunları
 yönetilen yapılandırmaya koyun; böylece kullanıcılar ve projeler onları değiştiremez.
 
 ## Dağıtım
@@ -12,17 +12,17 @@ Politikaları sistem yapılandırma dosyasına koyun:
 
 | Platform | Dosya                                                 |
 | -------- | ----------------------------------------------------- |
-| macOS    | `/Library/Application Support/opencode/opencode.json` |
-| Linux    | `/etc/opencode/opencode.json`                         |
-| Windows  | `%ProgramData%\opencode\opencode.json`                |
+| macOS    | `/Library/Application Support/rossa-agent/agent.json` |
+| Linux    | `/etc/rossa-agent/agent.json`                         |
+| Windows  | `%ProgramData%\rossa\agent.json`                |
 
-macOS'ta bunları MDM ile `ai.opencode.managed` alanı için yönetilen tercihler olarak da dağıtabilirsiniz. Bkz.
+macOS'ta bunları MDM ile `ai.rossa.managed` alanı için yönetilen tercihler olarak da dağıtabilirsiniz. Bkz.
 [yapılandırma konumları](/config#locations).
 
-```jsonc title="/etc/opencode/opencode.json"
+```jsonc title="/etc/rossa-agent/agent.json"
 {
-  "$schema": "https://opencode.ai/config.json",
-  "policies": [{ "action": "integration.use", "resource": "opencode", "effect": "deny" }],
+  "$schema": "https://rossa.ai/config.json",
+  "policies": [{ "action": "integration.use", "resource": "rossa", "effect": "deny" }],
 }
 ```
 
@@ -36,18 +36,18 @@ ve hesaplarını bağlayabilir.
 
 ```jsonc
 {
-  "policies": [{ "action": "integration.use", "resource": "opencode", "effect": "deny" }],
+  "policies": [{ "action": "integration.use", "resource": "rossa", "effect": "deny" }],
 }
 ```
 
-Ücretsiz katman, hesap gerektirmeyen `opencode` entegrasyonudur. Oturum açmış Console hesapları `opencode#<account>`
+Ücretsiz katman, hesap gerektirmeyen `agent` entegrasyonudur. Oturum açmış Console hesapları `rossa#<account>`
 biçimindedir; bu nedenle bu ifade onları etkilemez.
 
 Bir Console çalışma alanı da ücretsiz modeller sunabilir. Bunları engellemek için:
 
 - Kendi çalışma alanınızda Console'un Models sekmesinde **Free models** seçeneğini kapatın. Bkz.
-  [OpenCode modelleri](/console/providers#opencode-models).
-- Ücretsiz modelleri her hesapta gizlemek için OpenCode hizmetinde `OPENCODE_DISABLE_FREE_MODELS=1` ayarlayın. Bkz.
+  [ROSSA modelleri](/console/providers#rossa-models).
+- Ücretsiz modelleri her hesapta gizlemek için ROSSA hizmetinde `ROSSA_AGENT_DISABLE_FREE_MODELS=1` ayarlayın. Bkz.
   [ücretsiz modeller](/models#free-models).
 
 ## Console çalışma alanınızı zorunlu kılma
@@ -58,16 +58,16 @@ Yalnızca kuruluşunuzun Console çalışma alanına izin verin. Başka hiçbir 
 {
   "policies": [
     { "action": "integration.connect", "resource": "*", "effect": "deny" },
-    { "action": "integration.connect", "resource": "opencode", "effect": "allow" },
+    { "action": "integration.connect", "resource": "rossa", "effect": "allow" },
     { "action": "integration.use", "resource": "*", "effect": "deny" },
-    { "action": "integration.use", "resource": "opencode#org_01M3CAP8H43Z49CER6NT0Y3ZF1", "effect": "allow" },
+    { "action": "integration.use", "resource": "rossa#org_01M3CAP8H43Z49CER6NT0Y3ZF1", "effect": "allow" },
   ],
 }
 ```
 
-- `/connect` yalnızca OpenCode Console'u listeler; böylece kişiler oturum açabilir.
+- `/connect` yalnızca ROSSA Console'u listeler; böylece kişiler oturum açabilir.
 - Yalnızca sizin çalışma alanınız çalışır. Ücretsiz katman, kişisel Console hesapları, diğer kuruluşlar, ortam
-  değişkenlerinden gelen API anahtarları ve `opencode.json` içindeki sağlayıcılar engellenir.
+  değişkenlerinden gelen API anahtarları ve `agent.json` içindeki sağlayıcılar engellenir.
 - Çalışma alanınızın modelleri, MCP sunucuları ve web araması çalışır. Bunları politikayı yeniden dağıtmadan Console'da
   değiştirin.
 
@@ -83,7 +83,7 @@ izin verir.
 {
   "providers": {
     "company-ai": {
-      "package": "@opencode/ai/providers/openai-compatible",
+      "package": "@rossa-agent/ai/providers/openai-compatible",
       "settings": { "baseURL": "https://ai.company.example/v1" },
     },
   },

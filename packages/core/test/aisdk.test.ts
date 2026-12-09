@@ -1,11 +1,11 @@
 import { APICallError } from "@ai-sdk/provider"
 import type { LanguageModelV3, LanguageModelV3StreamPart } from "@ai-sdk/provider"
 import { createOpenAICompatible } from "@ai-sdk/openai-compatible"
-import { AISDK } from "@opencode/core/aisdk"
-import { ModelRetry } from "@opencode/core/model-retry"
-import { toSessionError } from "@opencode/core/session/to-session-error"
-import { Model } from "@opencode/core/model"
-import { Provider } from "@opencode/core/provider"
+import { AISDK } from "@rossa-agent/core/aisdk"
+import { ModelRetry } from "@rossa-agent/core/model-retry"
+import { toSessionError } from "@rossa-agent/core/session/to-session-error"
+import { Model } from "@rossa-agent/core/model"
+import { Provider } from "@rossa-agent/core/provider"
 import {
   AI,
   ai,
@@ -19,14 +19,14 @@ import {
   RateLimitError,
   TransportError,
   UnknownProviderError,
-} from "@opencode/ai/effect"
-import { RequestExecutor } from "@opencode/ai/internal"
-import { compileRequest } from "@opencode/ai/testing"
+} from "@rossa-agent/ai/effect"
+import { RequestExecutor } from "@rossa-agent/ai/internal"
+import { compileRequest } from "@rossa-agent/ai/testing"
 import { expect } from "bun:test"
 import { Effect, Layer, Stream } from "effect"
 import { HttpClientRequest, HttpClientResponse } from "effect/http"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { LayerNodePlatform } from "@opencode/util/effect/app-node-platform"
+import { AppNodeBuilder } from "@rossa-agent/core/effect/app-node-builder"
+import { LayerNodePlatform } from "@rossa-agent/util/effect/app-node-platform"
 import { testEffect } from "./lib/effect"
 
 const it = testEffect(AISDK.locationLayer)

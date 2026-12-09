@@ -1,16 +1,16 @@
 ---
 title: "Команды CLI"
-description: "Справочник по командной строке opencode."
+description: "Справочник по командной строке rossa."
 ---
 
-Чтобы увидеть все флаги команды, передайте `--help`, например `opencode run --help`. Некоторые команды используют сервер и поддерживают `--standalone` для запуска отдельного сервера или `--server <url>` для подключения к заданному серверу. Точный список флагов см. в справке по команде.
+Чтобы увидеть все флаги команды, передайте `--help`, например `agent run --help`. Некоторые команды используют сервер и поддерживают `--standalone` для запуска отдельного сервера или `--server <url>` для подключения к заданному серверу. Точный список флагов см. в справке по команде.
 
 ## run
 
 Отправляет сообщение и печатает ответ, не открывая интерактивный интерфейс.
 
 ```bash
-$ opencode run "Explain this repository"
+$ agent run "Explain this repository"
 ```
 
 ### CI
@@ -18,7 +18,7 @@ $ opencode run "Explain this repository"
 В CI передайте API-ключ провайдера как секрет и используйте standalone-режим, чтобы частный сервер его получил. Например, эта задача GitHub Actions проверяет извлечённый репозиторий:
 
 ```yaml
-name: OpenCode review
+name: ROSSA review
 on: [pull_request]
 
 jobs:
@@ -26,8 +26,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: npm install --global @opencode/cli
-      - run: opencode run --standalone --model anthropic/claude-sonnet-5-5 "Review this repository for correctness and summarize any issues."
+      - run: npm install --global @rossa-agent/cli
+      - run: agent run --standalone --model anthropic/claude-sonnet-5-5 "Review this repository for correctness and summarize any issues."
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
 ```
@@ -35,55 +35,55 @@ jobs:
 Выберите модель.
 
 ```bash
-$ opencode run --model anthropic/claude-sonnet-5-5 "Refactor parseToken"
+$ agent run --model anthropic/claude-sonnet-5-5 "Refactor parseToken"
 ```
 
 Продолжите последнюю сессию.
 
 ```bash
-$ opencode run --continue "Now handle the expired case"
+$ agent run --continue "Now handle the expired case"
 ```
 
 Выведите JSON для скриптов: одна запись на строку.
 
 ```bash
-$ opencode run --format json "List the TODO comments"
+$ agent run --format json "List the TODO comments"
 ```
 
 Прикрепите файлы к сообщению.
 
 ```bash
-$ opencode run --file src/server.ts --file src/client.ts "Review these for bugs"
+$ agent run --file src/server.ts --file src/client.ts "Review these for bugs"
 ```
 
 Запустите с конкретным агентом.
 
 ```bash
-$ opencode run --agent build "Fix the failing test"
+$ agent run --agent build "Fix the failing test"
 ```
 
 Продолжите конкретную сессию.
 
 ```bash
-$ opencode run --session ses_4f2a1c "Check edge cases"
+$ agent run --session ses_4f2a1c "Check edge cases"
 ```
 
 Автоматически одобряйте разрешения, которые явно не запрещены.
 
 ```bash
-$ opencode run --auto "Fix the failing test"
+$ agent run --auto "Fix the failing test"
 ```
 
-Создайте сессию сразу в архиве, чтобы запуски из скриптов или CI не появлялись в списках сессий и во входящих. Сессия сохраняется: её показывает `opencode session list`, и её можно открыть по ID.
+Создайте сессию сразу в архиве, чтобы запуски из скриптов или CI не появлялись в списках сессий и во входящих. Сессия сохраняется: её показывает `agent session list`, и её можно открыть по ID.
 
 ```bash
-$ opencode run --archived "Review this diff"
+$ agent run --archived "Review this diff"
 ```
 
 Показать все подкоманды и флаги.
 
 ```bash
-$ opencode run --help
+$ agent run --help
 ```
 
 ## mini
@@ -91,31 +91,31 @@ $ opencode run --help
 Запускает минимальный интерактивный интерфейс вместо полноэкранного TUI.
 
 ```bash
-$ opencode mini
+$ agent mini
 ```
 
 Продолжите последнюю сессию.
 
 ```bash
-$ opencode mini --continue
+$ agent mini --continue
 ```
 
 Запустите с моделью и начальным промптом.
 
 ```bash
-$ opencode mini --model anthropic/claude-sonnet-5-5 --prompt "Summarize this repository"
+$ agent mini --model anthropic/claude-sonnet-5-5 --prompt "Summarize this repository"
 ```
 
 Продолжите конкретную сессию.
 
 ```bash
-$ opencode mini --session ses_4f2a1c
+$ agent mini --session ses_4f2a1c
 ```
 
 Показать все подкоманды и флаги.
 
 ```bash
-$ opencode mini --help
+$ agent mini --help
 ```
 
 ## session
@@ -123,49 +123,49 @@ $ opencode mini --help
 Управляет сессиями.
 
 ```bash
-$ opencode session list
+$ agent session list
 ```
 
 Ограничьте список и выведите JSON.
 
 ```bash
-$ opencode session list --max-count 20 --format json
+$ agent session list --max-count 20 --format json
 ```
 
 Удалите сессию и её дочерние сессии.
 
 ```bash
-$ opencode session delete ses_9c1b08
+$ agent session delete ses_9c1b08
 ```
 
 Экспортируйте данные сессии в JSON.
 
 ```bash
-$ opencode session export ses_4f2a1c
+$ agent session export ses_4f2a1c
 ```
 
 Скройте конфиденциальные данные транскрипта и файлов при экспорте.
 
 ```bash
-$ opencode session export ses_4f2a1c --sanitize
+$ agent session export ses_4f2a1c --sanitize
 ```
 
 Импортируйте данные сессии из файла JSON или URL.
 
 ```bash
-$ opencode session import session.json
+$ agent session import session.json
 ```
 
 Импортируйте в конкретный каталог.
 
 ```bash
-$ opencode session import session.json --directory ~/code/project
+$ agent session import session.json --directory ~/code/project
 ```
 
 Показать все подкоманды и флаги.
 
 ```bash
-$ opencode session --help
+$ agent session --help
 ```
 
 ## auth
@@ -173,50 +173,50 @@ $ opencode session --help
 Управляет AI-провайдерами и учётными данными.
 
 ```bash
-$ opencode auth list
+$ agent auth list
 ```
 
 Выведите их как JSON.
 
 ```bash
-$ opencode auth list --format json
+$ agent auth list --format json
 ```
 
 Войдите в провайдера.
 
 ```bash
-$ opencode auth login anthropic
+$ agent auth login anthropic
 ```
 
 Войдите конкретным способом аутентификации.
 
 ```bash
-$ opencode auth login anthropic --method key
+$ agent auth login anthropic --method key
 ```
 
 Выйдите из сохранённого аккаунта.
 
 ```bash
-$ opencode auth logout anthropic work
+$ agent auth logout anthropic work
 ```
 
 Переключите активный аккаунт интеграции.
 
 ```bash
-$ opencode auth switch anthropic work
+$ agent auth switch anthropic work
 ```
 
 Экспортируйте сохранённые учётные данные и импортируйте их на другой машине. Файл содержит секреты.
 
 ```bash
-$ opencode auth export anthropic > credentials.json
-$ opencode auth import credentials.json
+$ agent auth export anthropic > credentials.json
+$ agent auth import credentials.json
 ```
 
 Показать все подкоманды и флаги.
 
 ```bash
-$ opencode auth --help
+$ agent auth --help
 ```
 
 ## models
@@ -224,13 +224,13 @@ $ opencode auth --help
 Перечисляет все доступные модели.
 
 ```bash
-$ opencode models
+$ agent models
 ```
 
 Показать все подкоманды и флаги.
 
 ```bash
-$ opencode models --help
+$ agent models --help
 ```
 
 ## mcp
@@ -238,49 +238,49 @@ $ opencode models --help
 Управляет MCP-серверами (Model Context Protocol).
 
 ```bash
-$ opencode mcp list
+$ agent mcp list
 ```
 
 Добавьте удалённый сервер.
 
 ```bash
-$ opencode mcp add context7 --url https://mcp.context7.com/mcp
+$ agent mcp add context7 --url https://mcp.context7.com/mcp
 ```
 
 Добавьте локальный сервер в глобальную конфигурацию.
 
 ```bash
-$ opencode mcp add everything --global -- npx -y @modelcontextprotocol/server-everything
+$ agent mcp add everything --global -- npx -y @modelcontextprotocol/server-everything
 ```
 
 Добавьте локальный сервер с переменной окружения.
 
 ```bash
-$ opencode mcp add everything --env LOG_LEVEL=debug -- npx -y @modelcontextprotocol/server-everything
+$ agent mcp add everything --env LOG_LEVEL=debug -- npx -y @modelcontextprotocol/server-everything
 ```
 
 Добавьте удалённый сервер с заголовком.
 
 ```bash
-$ opencode mcp add context7 --url https://mcp.context7.com/mcp --header CONTEXT7_API_KEY=secret
+$ agent mcp add context7 --url https://mcp.context7.com/mcp --header CONTEXT7_API_KEY=secret
 ```
 
 Аутентифицируйтесь на удалённом сервере с поддержкой OAuth.
 
 ```bash
-$ opencode mcp auth sentry
+$ agent mcp auth sentry
 ```
 
 Удалите сохранённые учётные данные OAuth для сервера.
 
 ```bash
-$ opencode mcp logout sentry
+$ agent mcp logout sentry
 ```
 
 Показать все подкоманды и флаги.
 
 ```bash
-$ opencode mcp --help
+$ agent mcp --help
 ```
 
 ## plugin
@@ -288,43 +288,43 @@ $ opencode mcp --help
 Управляет плагинами.
 
 ```bash
-$ opencode plugin list
+$ agent plugin list
 ```
 
 Включите встроенные серверные плагины.
 
 ```bash
-$ opencode plugin list --builtin
+$ agent plugin list --builtin
 ```
 
 Установите плагин и добавьте его в глобальную конфигурацию.
 
 ```bash
-$ opencode plugin add @example/opencode-tui
+$ agent plugin add @example/rossa-tui
 ```
 
 Проверьте обновления пакетных плагинов.
 
 ```bash
-$ opencode plugin check
+$ agent plugin check
 ```
 
 Обновите пакетные плагины.
 
 ```bash
-$ opencode plugin update
+$ agent plugin update
 ```
 
 Удалите плагин из глобальной конфигурации.
 
 ```bash
-$ opencode plugin remove @example/opencode-tui
+$ agent plugin remove @example/rossa-tui
 ```
 
 Показать все подкоманды и флаги.
 
 ```bash
-$ opencode plugin --help
+$ agent plugin --help
 ```
 
 ## stats
@@ -332,43 +332,43 @@ $ opencode plugin --help
 Показывает статистику использования, которой можно поделиться.
 
 ```bash
-$ opencode stats
+$ agent stats
 ```
 
 Покажите последние 7 дней.
 
 ```bash
-$ opencode stats --days 7
+$ agent stats --days 7
 ```
 
 Покажите использование моделей.
 
 ```bash
-$ opencode stats --models
+$ agent stats --models
 ```
 
 Покажите стоимость и детали токенов.
 
 ```bash
-$ opencode stats --cost
+$ agent stats --cost
 ```
 
 Выведите JSON вместо отчёта.
 
 ```bash
-$ opencode stats --json
+$ agent stats --json
 ```
 
 Покажите только текущий проект.
 
 ```bash
-$ opencode stats --project .
+$ agent stats --project .
 ```
 
 Показать все подкоманды и флаги.
 
 ```bash
-$ opencode stats --help
+$ agent stats --help
 ```
 
 ## serve
@@ -376,25 +376,25 @@ $ opencode stats --help
 Запускает API и веб-сервер. См. [Веб-интерфейс](/cli/web).
 
 ```bash
-$ opencode serve
+$ agent serve
 ```
 
 Привяжитесь ко всем интерфейсам на фиксированном порту.
 
 ```bash
-$ opencode serve --hostname 0.0.0.0 --port 4096
+$ agent serve --hostname 0.0.0.0 --port 4096
 ```
 
 Разрешите браузерный клиент с другого origin.
 
 ```bash
-$ opencode serve --cors https://app.example.com
+$ agent serve --cors https://app.example.com
 ```
 
 Показать все подкоманды и флаги.
 
 ```bash
-$ opencode serve --help
+$ agent serve --help
 ```
 
 ## pair
@@ -402,31 +402,31 @@ $ opencode serve --help
 Выводит одноразовые ссылки для входа на сервер из браузера или приложения и QR-код для первой ссылки. Каждая ссылка действует 5 минут и только до первого входа.
 
 ```bash
-$ opencode pair
+$ agent pair
 ```
 
 Используйте внешний URL в ссылках.
 
 ```bash
-$ opencode pair --url https://dev.example.com
+$ agent pair --url https://dev.example.com
 ```
 
 Сопрягайтесь откуда угодно через удалённый адрес OpenTunnel. Это открывает сервер в интернет, поэтому при первом включении удалённого доступа команда объясняет это и просит согласия. См. [Удалённый доступ](/cli/web#remote-access).
 
 ```bash
-$ opencode pair --remote
+$ agent pair --remote
 ```
 
 Согласитесь без запроса, например в скрипте без терминала.
 
 ```bash
-$ opencode pair --remote --yes
+$ agent pair --remote --yes
 ```
 
 Показать все подкоманды и флаги.
 
 ```bash
-$ opencode pair --help
+$ agent pair --help
 ```
 
 ## service
@@ -434,61 +434,61 @@ $ opencode pair --help
 Управляет фоновым сервером. См. [Веб-интерфейс](/cli/web).
 
 ```bash
-$ opencode service start
+$ agent service start
 ```
 
 Перезапустите его.
 
 ```bash
-$ opencode service restart
+$ agent service restart
 ```
 
 Покажите его состояние.
 
 ```bash
-$ opencode service status
+$ agent service status
 ```
 
 Остановите его.
 
 ```bash
-$ opencode service stop
+$ agent service stop
 ```
 
 Прочитайте настройку.
 
 ```bash
-$ opencode service get hostname
+$ agent service get hostname
 ```
 
 Задайте настройку.
 
 ```bash
-$ opencode service set hostname 0.0.0.0
+$ agent service set hostname 0.0.0.0
 ```
 
 Разрешите дополнительный origin CORS.
 
 ```bash
-$ opencode service set cors https://app.example.com
+$ agent service set cors https://app.example.com
 ```
 
 Передайте переменную окружения процессу сервера.
 
 ```bash
-$ opencode service set env OPENCODE_LOG_LEVEL DEBUG
+$ agent service set env ROSSA_AGENT_LOG_LEVEL DEBUG
 ```
 
 Сбросьте настройку к значению по умолчанию.
 
 ```bash
-$ opencode service unset hostname
+$ agent service unset hostname
 ```
 
 Показать все подкоманды и флаги.
 
 ```bash
-$ opencode service --help
+$ agent service --help
 ```
 
 ## reload
@@ -496,7 +496,7 @@ $ opencode service --help
 Перезагружает конфигурацию без перезапуска сервера. Активные сессии переходят на обновлённые сервисы на ближайшей границе между шагами.
 
 ```bash
-$ opencode reload
+$ rossa reload
 ```
 
 ## api
@@ -504,31 +504,31 @@ $ opencode reload
 Выполняет запрос к работающему серверу.
 
 ```bash
-$ opencode api GET /api/session
+$ agent api GET /api/session
 ```
 
 Вызовите ID операции с параметром запроса.
 
 ```bash
-$ opencode api session.list --param limit=10
+$ agent api session.list --param limit=10
 ```
 
 Отправьте тело JSON.
 
 ```bash
-$ opencode api session.create --data '{"title": "New session"}'
+$ agent api session.create --data '{"title": "New session"}'
 ```
 
 Добавьте заголовок запроса.
 
 ```bash
-$ opencode api GET /api/session -H "accept: application/json"
+$ agent api GET /api/session -H "accept: application/json"
 ```
 
 Показать все подкоманды и флаги.
 
 ```bash
-$ opencode api --help
+$ agent api --help
 ```
 
 ## acp
@@ -536,13 +536,13 @@ $ opencode api --help
 Запускает сервер Agent Client Protocol через stdin и stdout для интеграций с редакторами. Он работает, пока клиент не закроет соединение.
 
 ```bash
-$ opencode acp
+$ agent acp
 ```
 
 Показать все подкоманды и флаги.
 
 ```bash
-$ opencode acp --help
+$ agent acp --help
 ```
 
 ## debug
@@ -550,81 +550,81 @@ $ opencode acp --help
 Предоставляет инструменты отладки и диагностики.
 
 ```bash
-$ opencode debug agents
+$ agent debug agents
 ```
 
 Перечислите источники конфигурации.
 
 ```bash
-$ opencode debug config
+$ agent debug config
 ```
 
 Запишите снимок кучи работающего фонового сервера и выведите его путь.
 
 ```bash
-$ opencode debug heap-dump
+$ agent debug heap-dump
 ```
 
 Запишите снимок в выбранный каталог.
 
 ```bash
-$ opencode debug heap-dump --directory ./snapshots
+$ agent debug heap-dump --directory ./snapshots
 ```
 
 Покажите глобальные пути.
 
 ```bash
-$ opencode debug paths
+$ agent debug paths
 ```
 
 Выведите один путь.
 
 ```bash
-$ opencode debug paths db
+$ agent debug paths db
 ```
 
 Показать все подкоманды и флаги.
 
 ```bash
-$ opencode debug --help
+$ agent debug --help
 ```
 
 ## upgrade
 
-Обновляет OpenCode до последней или конкретной версии. Псевдоним: `update`.
+Обновляет ROSSA до последней или конкретной версии. Псевдоним: `update`.
 
 ```bash
-$ opencode upgrade
+$ agent upgrade
 ```
 
 Обновитесь до конкретной версии конкретным менеджером пакетов.
 
 ```bash
-$ opencode upgrade 2.0.21 --method bun
+$ agent upgrade 2.0.21 --method bun
 ```
 
 Показать все подкоманды и флаги.
 
 ```bash
-$ opencode upgrade --help
+$ agent upgrade --help
 ```
 
 ## uninstall
 
-Останавливает фоновые сервисы, удаляет глобальный кэш и удаляет OpenCode. Данные сессий, конфигурация и состояние не удаляются.
+Останавливает фоновые сервисы, удаляет глобальный кэш и удаляет ROSSA. Данные сессий, конфигурация и состояние не удаляются.
 
 ```bash
-$ opencode uninstall
+$ agent uninstall
 ```
 
 Просмотрите, что будет удалено.
 
 ```bash
-$ opencode uninstall --dry-run
+$ agent uninstall --dry-run
 ```
 
 Показать все подкоманды и флаги.
 
 ```bash
-$ opencode uninstall --help
+$ agent uninstall --help
 ```

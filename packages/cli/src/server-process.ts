@@ -1,14 +1,14 @@
 export * as ServerProcess from "./server-process"
 
 import { NodeServices } from "@effect/platform-node"
-import { Service } from "@opencode/client/effect/service"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Global } from "@opencode/util/global"
-import { OPENCODE_ARTIFACT, OPENCODE_CHANNEL, OPENCODE_VERSION } from "./version"
-import { AppProcess } from "@opencode/util/process"
+import { Service } from "@rossa-agent/client/effect/service"
+import { LayerNode } from "@rossa-agent/util/effect/layer-node"
+import { Global } from "@rossa-agent/util/global"
+import { ROSSA_AGENT_ARTIFACT, ROSSA_AGENT_CHANNEL, ROSSA_AGENT_VERSION } from "./version"
+import { AppProcess } from "@rossa-agent/util/process"
 import { randomBytes, randomUUID } from "node:crypto"
 import { Effect, Option, Redacted, Schema } from "effect"
-import { PersistentPty } from "@opencode/schema/persistent-pty"
+import { PersistentPty } from "@rossa-agent/schema/persistent-pty"
 import { HttpServer } from "effect/http"
 import { NetAddress } from "effect/net"
 import { Env } from "./env"
@@ -36,7 +36,7 @@ export const run = Effect.fnUntraced(function* (options: Options) {
       LayerNode.compile(LayerNode.group([Global.node, AppProcess.node]), {
         replacements: [
           Global.node.replace(
-            Global.layerWith(process.env.OPENCODE_CONFIG_DIR ? { config: process.env.OPENCODE_CONFIG_DIR } : {}),
+            Global.layerWith(process.env.ROSSA_AGENT_CONFIG_DIR ? { config: process.env.ROSSA_AGENT_CONFIG_DIR } : {}),
           ),
         ],
       }),
@@ -46,8 +46,8 @@ export const run = Effect.fnUntraced(function* (options: Options) {
 })
 
 const processEffect = Effect.fnUntraced(function* (options: Options) {
-  const inherited = process.env.OPENCODE_PTY_HANDOFF
-  delete process.env.OPENCODE_PTY_HANDOFF
+  const inherited = process.env.ROSSA_AGENT_PTY_HANDOFF
+  delete process.env.ROSSA_AGENT_PTY_HANDOFF
   const handoff =
     inherited === undefined
       ? undefined
@@ -81,12 +81,12 @@ const processEffect = Effect.fnUntraced(function* (options: Options) {
       // Keep a package-manager or curl install replaceable while the service runs; Desktop updates its own copy.
       if (options.mode === "service" && process.platform === "win32" && RetainedImage.installed(global.home))
         yield* RetainedImage.retain(global.cache, "service")
-      const { start } = yield* Effect.promise(() => import("@opencode/server/process"))
+      const { start } = yield* Effect.promise(() => import("@rossa-agent/server/process"))
       const environmentPassword = yield* Env.password
       // Keep the lease credential out of the environment inherited by tools.
       if (options.mode === "stdio") {
-        delete process.env.OPENCODE_PASSWORD
-        delete process.env.OPENCODE_SERVER_PASSWORD
+        delete process.env.ROSSA_AGENT_PASSWORD
+        delete process.env.ROSSA_AGENT_SERVER_PASSWORD
       }
       const password =
         options.mode === "service"
@@ -101,53 +101,53 @@ const processEffect = Effect.fnUntraced(function* (options: Options) {
       const launch = start(
         {
           app: {
-            name: process.env.OPENCODE_CLIENT ?? OPENCODE_ARTIFACT,
-            version: OPENCODE_VERSION,
-            channel: OPENCODE_CHANNEL,
+            name: process.env.ROSSA_AGENT_CLIENT ?? ROSSA_AGENT_ARTIFACT,
+            version: ROSSA_AGENT_VERSION,
+            channel: ROSSA_AGENT_CHANNEL,
           },
           hostname,
           port,
           cors: options.cors ?? config.cors,
           password,
           pty: { handoff },
-          simulation: truthy(process.env.OPENCODE_SIMULATE),
+          simulation: truthy(process.env.ROSSA_AGENT_SIMULATE),
           database: {
             path: databasePath(global.data),
           },
           models: {
-            url: process.env.OPENCODE_MODELS_URL,
-            file: process.env.OPENCODE_MODELS_PATH,
+            url: process.env.ROSSA_AGENT_MODELS_URL,
+            file: process.env.ROSSA_AGENT_MODELS_PATH,
             // ROSSA: the bundled snapshot serves unless a person names a catalog to refresh from.
-            fetch: process.env.OPENCODE_MODELS_URL !== undefined && !truthy(process.env.OPENCODE_DISABLE_MODELS_FETCH),
+            fetch: process.env.ROSSA_AGENT_MODELS_URL !== undefined && !truthy(process.env.ROSSA_AGENT_DISABLE_MODELS_FETCH),
           },
           config: {
-            directory: process.env.OPENCODE_CONFIG_DIR,
+            directory: process.env.ROSSA_AGENT_CONFIG_DIR,
             project: !truthy(
-              process.env.OPENCODE_CONFIG_PROJECT_DISABLE ?? process.env.OPENCODE_DISABLE_PROJECT_CONFIG,
+              process.env.ROSSA_AGENT_CONFIG_PROJECT_DISABLE ?? process.env.ROSSA_AGENT_DISABLE_PROJECT_CONFIG,
             ),
             // Config reads .claude only for skills; CLAUDE.md is gated under instructions.
             claude: !(
-              truthy(process.env.OPENCODE_DISABLE_CLAUDE_CODE) ||
-              truthy(process.env.OPENCODE_DISABLE_CLAUDE_CODE_SKILLS)
+              truthy(process.env.ROSSA_AGENT_DISABLE_CLAUDE_CODE) ||
+              truthy(process.env.ROSSA_AGENT_DISABLE_CLAUDE_CODE_SKILLS)
             ),
-            file: process.env.OPENCODE_CONFIG,
-            content: process.env.OPENCODE_CONFIG_CONTENT,
+            file: process.env.ROSSA_AGENT_CONFIG,
+            content: process.env.ROSSA_AGENT_CONFIG_CONTENT,
           },
           instructions: {
             claude: !(
-              truthy(process.env.OPENCODE_DISABLE_CLAUDE_CODE) ||
-              truthy(process.env.OPENCODE_DISABLE_CLAUDE_CODE_PROMPT)
+              truthy(process.env.ROSSA_AGENT_DISABLE_CLAUDE_CODE) ||
+              truthy(process.env.ROSSA_AGENT_DISABLE_CLAUDE_CODE_PROMPT)
             ),
           },
           windows: {
-            gitbash: process.env.OPENCODE_GIT_BASH_PATH,
+            gitbash: process.env.ROSSA_AGENT_GIT_BASH_PATH,
           },
           fs: {
-            filewatcher: !truthy(process.env.OPENCODE_FILEWATCHER_DISABLE ?? process.env.OPENCODE_DISABLE_FILEWATCHER),
+            filewatcher: !truthy(process.env.ROSSA_AGENT_FILEWATCHER_DISABLE ?? process.env.ROSSA_AGENT_DISABLE_FILEWATCHER),
             fff:
-              process.env.OPENCODE_DISABLE_FFF === undefined
+              process.env.ROSSA_AGENT_DISABLE_FFF === undefined
                 ? process.platform !== "win32"
-                : !truthy(process.env.OPENCODE_DISABLE_FFF),
+                : !truthy(process.env.ROSSA_AGENT_DISABLE_FFF),
           },
         },
         registrationFile === undefined
@@ -156,8 +156,8 @@ const processEffect = Effect.fnUntraced(function* (options: Options) {
               onListen: (address, shutdown) =>
                 Effect.gen(function* () {
                   if (!config.password) yield* ServiceConfig.password(password)
-                  const registrationInterval = process.env.OPENCODE_TEST_HOME
-                    ? Number(process.env.OPENCODE_SERVICE_REGISTRATION_INTERVAL_MS)
+                  const registrationInterval = process.env.ROSSA_AGENT_TEST_HOME
+                    ? Number(process.env.ROSSA_AGENT_SERVICE_REGISTRATION_INTERVAL_MS)
                     : Number.NaN
                   return yield* ServiceRegistration.register({
                     address,
@@ -179,8 +179,8 @@ const processEffect = Effect.fnUntraced(function* (options: Options) {
         Effect.catch((error) => {
           if (findIncumbent === undefined || !addressInUse(error)) return Effect.fail(error)
           return Effect.gen(function* () {
-            const bindTimeout = process.env.OPENCODE_TEST_HOME
-              ? Number(process.env.OPENCODE_SERVICE_BIND_TIMEOUT_MS)
+            const bindTimeout = process.env.ROSSA_AGENT_TEST_HOME
+              ? Number(process.env.ROSSA_AGENT_SERVICE_BIND_TIMEOUT_MS)
               : Number.NaN
             const deadline = Date.now() + (Number.isFinite(bindTimeout) && bindTimeout > 0 ? bindTimeout : 15_000)
             while (Date.now() < deadline) {
@@ -196,7 +196,7 @@ const processEffect = Effect.fnUntraced(function* (options: Options) {
             return yield* Effect.fail(
               new Error(
                 `Managed service port ${port} on ${hostname} is already in use by ${owner ?? "another process"}. ` +
-                  "Configure another port with `opencode service set port <port>` and start the service again.",
+                  "Configure another port with `agent service set port <port>` and start the service again.",
                 { cause: error },
               ),
             )

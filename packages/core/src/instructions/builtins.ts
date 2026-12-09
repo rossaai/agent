@@ -1,8 +1,8 @@
 export * as InstructionBuiltIns from "./builtins.js"
 
-import { makeLocationNode } from "@opencode/util/effect/app-node"
+import { makeLocationNode } from "@rossa-agent/util/effect/app-node"
 import { Context, DateTime, Effect, Layer, Schema } from "effect"
-import { Global } from "@opencode/util/global"
+import { Global } from "@rossa-agent/util/global"
 import { Location } from "../location.js"
 import { Instructions } from "./index.js"
 
@@ -19,7 +19,7 @@ export interface Interface {
   readonly load: (input?: { readonly cwd?: Cwd }) => Effect.Effect<Instructions.List>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/InstructionBuiltIns") {}
+export class Service extends Context.Service<Service, Interface>()("@rossa-agent/InstructionBuiltIns") {}
 
 const layer = Layer.effect(
   Service,

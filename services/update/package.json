@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "name": "@opencode/update",
+  "name": "@rossa-agent/update",
   "version": "2.4.6",
   "private": true,
   "type": "module",

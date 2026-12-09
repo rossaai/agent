@@ -2,19 +2,19 @@
 
 /**
  * The modules a plugin's `./gui-experimental` bundle may require that both processes provide, each its own instance.
- * Main maps `@opencode/plugin/gui` to the main SDK and a window maps `@opencode/plugin/gui/main` to the window SDK:
+ * Main maps `@rossa-agent/plugin/gui` to the main SDK and a window maps `@rossa-agent/plugin/gui/main` to the window SDK:
  * both export the same `Plugin`, `Store`, `Ipc`, `Contract` and `Registry`, so one definition and contract serve both
- * processes. `@opencode/plugin/rpc` is here because a plugin's `./rpc` contract imports it, and its GUI imports that
+ * processes. `@rossa-agent/plugin/rpc` is here because a plugin's `./rpc` contract imports it, and its GUI imports that
  * contract.
  */
 export const pluginSharedModules = [
   "effect",
-  "@opencode/plugin/gui",
-  "@opencode/plugin/gui/main",
-  "@opencode/plugin/rpc",
-  "@opencode/schema/rpc",
-  "@opencode/client",
-  "@opencode/client/effect",
+  "@rossa-agent/plugin/gui",
+  "@rossa-agent/plugin/gui/main",
+  "@rossa-agent/plugin/rpc",
+  "@rossa-agent/schema/rpc",
+  "@rossa-agent/client",
+  "@rossa-agent/client/effect",
 ] as const
 
 /**
@@ -25,10 +25,10 @@ export const pluginWindowModules = [
   "solid-js",
   "solid-js/web",
   "solid-js/store",
-  "@opencode/plugin/gui/file",
-  "@opencode/plugin/gui/review",
-  "@opencode/plugin/gui/browser",
-  "@opencode/client/solid",
+  "@rossa-agent/plugin/gui/file",
+  "@rossa-agent/plugin/gui/review",
+  "@rossa-agent/plugin/gui/browser",
+  "@rossa-agent/client/solid",
 ] as const
 
 /** A module name in `pluginSharedModules` or `pluginWindowModules`. */

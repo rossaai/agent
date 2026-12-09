@@ -1,6 +1,6 @@
 export * as RossaCompact from "./compact.js"
 
-import type { SessionContext, SessionRequest, SessionRequestKind } from "@opencode/plugin/effect/session"
+import type { SessionContext, SessionRequest, SessionRequestKind } from "@rossa-agent/plugin/effect/session"
 import BASE from "../session/runner/prompt/system.txt"
 import { RossaEnv } from "./env.js"
 

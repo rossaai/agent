@@ -8,7 +8,7 @@ description: "استخدم نماذج Console وGo من Codex."
 
 <Callout>
 يتيح لك [Console CLI](/console/harnesses#console-cli) إعداد Codex بأمر واحد، بما يشمل سياسات مساحة العمل
-  وخوادم MCP والمهارات والتعليمات. شغّل `npx @opencode/console setup codex`. والخطوات أدناه تعدّه
+  وخوادم MCP والمهارات والتعليمات. شغّل `npx @rossa-agent/console setup codex`. والخطوات أدناه تعدّه
   يدويًا.
 </Callout>
 
@@ -18,12 +18,12 @@ description: "استخدم نماذج Console وGo من Codex."
 
 ```toml title="~/.codex/config.toml"
 model = "gpt-6.1-sol"
-model_provider = "opencode"
+model_provider = "rossa"
 
-[model_providers.opencode]
-name = "OpenCode Console"
-base_url = "https://opencode.ai/inference/openai/v1"
-env_key = "OPENCODE_API_KEY"
+[model_providers.rossa]
+name = "ROSSA Console"
+base_url = "https://rossa.ai/inference/openai/v1"
+env_key = "ROSSA_AGENT_API_KEY"
 wire_api = "responses"
 ```
 
@@ -31,7 +31,7 @@ wire_api = "responses"
 [مفتاح API شخصي](/console/harnesses#get-an-api-key)، ثم صدّره.
 
 ```bash
-export OPENCODE_API_KEY="oc_sk_..."
+export ROSSA_AGENT_API_KEY="oc_sk_..."
 codex
 ```
 
@@ -46,12 +46,12 @@ codex
 
 ```toml title="~/.codex/config.toml"
 model = "kimi-k3"
-model_provider = "opencode-go"
+model_provider = "rossa-go"
 
-[model_providers.opencode-go]
-name = "OpenCode Go"
-base_url = "https://opencode.ai/inference/go/openai/v1"
-env_key = "OPENCODE_API_KEY"
+[model_providers.rossa-go]
+name = "ROSSA Go"
+base_url = "https://rossa.ai/inference/go/openai/v1"
+env_key = "ROSSA_AGENT_API_KEY"
 wire_api = "responses"
 ```
 
@@ -74,7 +74,7 @@ codex --model claude-sonnet-5-5
 
 ```toml title="~/.codex/go.config.toml"
 model = "kimi-k3"
-model_provider = "opencode-go"
+model_provider = "rossa-go"
 ```
 
 ```bash
@@ -86,11 +86,11 @@ codex --profile go
 أضف خادم [Console MCP](/console/harnesses#console-mcp) وسجّل الدخول من المتصفح.
 
 ```bash
-codex mcp add opencode-console --url https://opencode.ai/console/mcp
+codex mcp add rossa-console --url https://rossa.ai/console/mcp
 ```
 
 وإذا لم يبدأ تسجيل الدخول تلقائيًا، فشغّله بنفسك.
 
 ```bash
-codex mcp login opencode-console
+codex mcp login rossa-console
 ```

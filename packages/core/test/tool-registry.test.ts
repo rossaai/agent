@@ -1,22 +1,22 @@
 import { describe, expect } from "bun:test"
-import { Agent } from "@opencode/core/agent"
-import { Bus } from "@opencode/core/bus"
-import { Permission } from "@opencode/core/permission"
-import { Flag } from "@opencode/core/flag"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { Image } from "@opencode/core/image"
-import { PluginHooks } from "@opencode/core/plugin/hooks"
-import { Session } from "@opencode/core/session"
-import { SessionEvent } from "@opencode/core/session/event"
-import { SessionMessage } from "@opencode/core/session/message"
-import { State } from "@opencode/core/state"
-import { CodeModeJob } from "@opencode/core/codemode/job"
-import { CodeModeSnapshotFile } from "@opencode/core/codemode/snapshot-file"
-import { CodeModeSnapshots } from "@opencode/core/codemode/snapshots"
-import { CodeModeTool } from "@opencode/core/codemode/tool"
-import { Tool } from "@opencode/core/tool"
-import { durable, type Info } from "@opencode/schema/tool"
-import { LayerNode } from "@opencode/util/effect/layer-node"
+import { Agent } from "@rossa-agent/core/agent"
+import { Bus } from "@rossa-agent/core/bus"
+import { Permission } from "@rossa-agent/core/permission"
+import { Flag } from "@rossa-agent/core/flag"
+import { AppNodeBuilder } from "@rossa-agent/core/effect/app-node-builder"
+import { Image } from "@rossa-agent/core/image"
+import { PluginHooks } from "@rossa-agent/core/plugin/hooks"
+import { Session } from "@rossa-agent/core/session"
+import { SessionEvent } from "@rossa-agent/core/session/event"
+import { SessionMessage } from "@rossa-agent/core/session/message"
+import { State } from "@rossa-agent/core/state"
+import { CodeModeJob } from "@rossa-agent/core/codemode/job"
+import { CodeModeSnapshotFile } from "@rossa-agent/core/codemode/snapshot-file"
+import { CodeModeSnapshots } from "@rossa-agent/core/codemode/snapshots"
+import { CodeModeTool } from "@rossa-agent/core/codemode/tool"
+import { Tool } from "@rossa-agent/core/tool"
+import { durable, type Info } from "@rossa-agent/schema/tool"
+import { LayerNode } from "@rossa-agent/util/effect/layer-node"
 import { codeModeListings, executeTool, toolDefinitions, toolNodeReplacements } from "./lib/tool"
 import {
   Deferred,
@@ -1115,18 +1115,18 @@ describe("Tool", () => {
   it.effect("denies a nested-namespace tool by its flattened name in Code Mode and as a direct tool", () =>
     Effect.gen(function* () {
       const service = yield* Tool.Service
-      yield* transform(service, { move: make(), rename: make() }, { namespace: "opencode.session" })
-      const deny = Permission.Policy.fromRules([{ action: "opencode_session_move", resource: "*", effect: "deny" }])
+      yield* transform(service, { move: make(), rename: make() }, { namespace: "rossa.session" })
+      const deny = Permission.Policy.fromRules([{ action: "rossa_session_move", resource: "*", effect: "deny" }])
 
       const codeMode = yield* service.snapshot(deny)
       const paths = codeModeListings(codeMode.codeModeCatalog!).map((entry) => entry.path)
-      expect(paths).toContain("opencode.session.rename")
-      expect(paths).not.toContain("opencode.session.move")
+      expect(paths).toContain("rossa.session.rename")
+      expect(paths).not.toContain("rossa.session.move")
 
       const direct = yield* service.snapshot(
         Permission.Policy.override(deny, [{ action: "execute", resource: "*", effect: "deny" }]),
       )
-      expect(direct.definitions.map((tool) => tool.name)).toEqual(["opencode_session_rename"])
+      expect(direct.definitions.map((tool) => tool.name)).toEqual(["rossa_session_rename"])
     }),
   )
 

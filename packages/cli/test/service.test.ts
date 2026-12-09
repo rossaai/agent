@@ -1,8 +1,8 @@
 import { NodeFileSystem } from "@effect/platform-node"
 import { validateRoutes } from "@opentunnel/client/effect"
-import { Service, type Info } from "@opencode/client/effect/service"
-import { Global } from "@opencode/util/global"
-import { OPENCODE_VERSION } from "../src/version"
+import { Service, type Info } from "@rossa-agent/client/effect/service"
+import { Global } from "@rossa-agent/util/global"
+import { ROSSA_AGENT_VERSION } from "../src/version"
 import { expect, test } from "bun:test"
 import { Deferred, Effect, FileSystem, Schedule, Schema } from "effect"
 import { NetAddress } from "effect/net"
@@ -10,8 +10,8 @@ import { TestClock } from "effect/testing"
 import fs from "node:fs/promises"
 import os from "node:os"
 import path from "node:path"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { AppProcess } from "@opencode/util/process"
+import { LayerNode } from "@rossa-agent/util/effect/layer-node"
+import { AppProcess } from "@rossa-agent/util/process"
 import { PortOwner } from "../src/services/port-owner"
 import { ServiceConfig } from "../src/services/service-config"
 import { ServiceRegistration } from "../src/services/service-registration"
@@ -46,7 +46,7 @@ test("managed service ports on Windows stay below the ranges Windows and WSL res
 })
 
 test("service disabled accepts only booleans without changing configuration on invalid input", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "opencode-service-disabled-config-"))
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rossa-service-disabled-config-"))
   const layer = Global.layerWith({ config: path.join(root, "config"), state: path.join(root, "state") })
   const run = <A, E>(effect: Effect.Effect<A, E, Global.Service | FileSystem.FileSystem>) =>
     Effect.runPromise(effect.pipe(Effect.provide(layer), Effect.provide(NodeFileSystem.layer)))
@@ -85,7 +85,7 @@ test.concurrent.each([
     stderr: "ignore",
   })
   await child.exited
-  const directory = path.join(root.path, "data", "opencode", "log")
+  const directory = path.join(root.path, "data", "rossa", "log")
   const log = (
     await Promise.all((await fs.readdir(directory)).map((file) => Bun.file(path.join(directory, file)).text()))
   ).join("")
@@ -95,7 +95,7 @@ test.concurrent.each([
 
 // Enabling remote creates a real tunnel, so only the paths that stay local are covered here.
 test("service remote accepts only booleans and persists across set and unset", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "opencode-service-remote-config-"))
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rossa-service-remote-config-"))
   const layer = Global.layerWith({ config: path.join(root, "config"), state: path.join(root, "state") })
   const run = <A, E>(effect: Effect.Effect<A, E, Global.Service | FileSystem.FileSystem>) =>
     Effect.runPromise(effect.pipe(Effect.provide(layer), Effect.provide(NodeFileSystem.layer)))
@@ -114,7 +114,7 @@ test("service remote accepts only booleans and persists across set and unset", a
 })
 
 test("remote access route is random, stable once created, hidden, and forgotten when remote is turned off", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "opencode-service-remote-route-"))
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rossa-service-remote-route-"))
   const layer = Global.layerWith({ config: path.join(root, "config"), state: path.join(root, "state") })
   const run = <A, E>(effect: Effect.Effect<A, E, Global.Service | FileSystem.FileSystem>) =>
     Effect.runPromise(effect.pipe(Effect.provide(layer), Effect.provide(NodeFileSystem.layer)))
@@ -141,7 +141,7 @@ test("remote access route is random, stable once created, hidden, and forgotten 
 })
 
 test("reading a config with remote access stored as a boolean repairs it in place and keeps other settings", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "opencode-service-remote-legacy-"))
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rossa-service-remote-legacy-"))
   const layer = Global.layerWith({ config: path.join(root, "config"), state: path.join(root, "state") })
   const run = <A, E>(effect: Effect.Effect<A, E, Global.Service | FileSystem.FileSystem>) =>
     Effect.runPromise(effect.pipe(Effect.provide(layer), Effect.provide(NodeFileSystem.layer)))
@@ -171,7 +171,7 @@ test("reading a config with remote access stored as a boolean repairs it in plac
 })
 
 test("local channel stores service config with the local service filename", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "opencode-service-"))
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rossa-service-"))
   try {
     await Effect.runPromise(
       ServiceConfig.set("hostname", "127.0.0.2").pipe(
@@ -189,18 +189,18 @@ test("local channel stores service config with the local service filename", asyn
 })
 
 test("service config manages environment variables", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "opencode-service-env-"))
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rossa-service-env-"))
   const layer = Global.layerWith({ config: path.join(root, "config"), state: path.join(root, "state") })
   try {
     await Effect.runPromise(
-      ServiceConfig.set("env", "OPENCODE_SERVICE_ENV_TEST", "configured").pipe(
+      ServiceConfig.set("env", "ROSSA_AGENT_SERVICE_ENV_TEST", "configured").pipe(
         Effect.provide(layer),
         Effect.provide(NodeFileSystem.layer),
       ),
     )
     expect(
       await Effect.runPromise(
-        ServiceConfig.get("env", "OPENCODE_SERVICE_ENV_TEST").pipe(
+        ServiceConfig.get("env", "ROSSA_AGENT_SERVICE_ENV_TEST").pipe(
           Effect.provide(layer),
           Effect.provide(NodeFileSystem.layer),
         ),
@@ -212,10 +212,10 @@ test("service config manages environment variables", async () => {
           ServiceConfig.options().pipe(Effect.provide(layer), Effect.provide(NodeFileSystem.layer)),
         )
       ).env,
-    ).toEqual({ OPENCODE_SERVICE_ENV_TEST: "configured" })
+    ).toEqual({ ROSSA_AGENT_SERVICE_ENV_TEST: "configured" })
 
     await Effect.runPromise(
-      ServiceConfig.unset("env", "OPENCODE_SERVICE_ENV_TEST").pipe(
+      ServiceConfig.unset("env", "ROSSA_AGENT_SERVICE_ENV_TEST").pipe(
         Effect.provide(layer),
         Effect.provide(NodeFileSystem.layer),
       ),
@@ -233,7 +233,7 @@ test("saved service environment cannot move the registration's state directory",
     A: "1",
   })
 
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "opencode-service-env-state-"))
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rossa-service-env-state-"))
   const layer = Global.layerWith({ config: path.join(root, "config"), state: path.join(root, "state") })
   try {
     await fs.mkdir(path.join(root, "config"), { recursive: true })
@@ -264,7 +264,7 @@ test.skipIf(process.platform === "win32" || !Bun.which("lsof"))("port owner name
 })
 
 test.skipIf(process.platform === "win32")("port owner gives up on a lookup that ignores SIGTERM", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "opencode-port-owner-stuck-"))
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rossa-port-owner-stuck-"))
   const PATH = process.env.PATH
   try {
     await Bun.write(path.join(root, "lsof"), "#!/bin/sh\ntrap '' TERM\nsleep 10\n")
@@ -309,7 +309,7 @@ test("service filenames share release channels and identify preview channels", (
 })
 
 test("service config migrates from the hashed channel filename", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "opencode-service-config-migration-"))
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rossa-service-config-migration-"))
   const legacy = path.join(root, ServiceConfig.legacyFilename("preview-a")!)
   const target = path.join(root, ServiceConfig.filename("preview-a"))
   try {
@@ -326,7 +326,7 @@ test("service config migrates from the hashed channel filename", async () => {
 })
 
 test("preview registration migration never moves stable discovery", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "opencode-service-migration-"))
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rossa-service-migration-"))
   const legacy = path.join(root, "service.json")
   const target = path.join(root, ServiceConfig.filename("preview-a"))
   try {
@@ -402,7 +402,7 @@ it.effect("replacing a managed service registration stops its owner and preserve
 
 // Real process: a server whose boot failed must still be watching its registration.
 test.concurrent("deleting a failed service registration stops its owner", async () => {
-  const service = await startManagedService("opencode-service-failed-delete-", true)
+  const service = await startManagedService("rossa-service-failed-delete-", true)
   try {
     await waitForFailed(service.info)
     await fs.rm(service.registration)
@@ -414,13 +414,13 @@ test.concurrent("deleting a failed service registration stops its owner", async 
 }, 30_000)
 
 test.concurrent("concurrent service processes elect one server", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "opencode-service-election-"))
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rossa-service-election-"))
   const env = serviceEnv(root)
   const command = [process.execPath, path.join(import.meta.dir, "../src/index.ts"), "serve", "--service"]
-  const registration = path.join(root, "state", "opencode", "service-local.json")
+  const registration = path.join(root, "state", "rossa-agent", "service-local.json")
   const port = await availablePort()
-  const config = path.join(root, "config", "opencode", "service-local.json")
-  await fs.mkdir(path.join(root, "config", "opencode"), { recursive: true })
+  const config = path.join(root, "config", "rossa", "service-local.json")
+  await fs.mkdir(path.join(root, "config", "rossa"), { recursive: true })
   await fs.writeFile(config, JSON.stringify({ port }))
   const processes = Array.from({ length: 4 }, () => Bun.spawn(command, { env, stderr: "pipe", stdout: "pipe" }))
 
@@ -448,7 +448,7 @@ test.concurrent("concurrent service processes elect one server", async () => {
     expect(await Bun.file(registration + ".lock").exists()).toBe(false)
     expect(
       await fetch(new URL("/api/info", info.url), {
-        headers: { authorization: "Basic " + btoa(`opencode:${info.password}`) },
+        headers: { authorization: "Basic " + btoa(`rossa:${info.password}`) },
       }).then((response) => response.json()),
     ).toMatchObject({
       version: info.version,
@@ -456,7 +456,7 @@ test.concurrent("concurrent service processes elect one server", async () => {
       hostname: os.hostname(),
       urls: [info.url],
       // The server reports the canonical tmp directory; Windows os.tmpdir() can be an 8.3 short name.
-      paths: { tmp: await fs.realpath(path.join(os.tmpdir(), "opencode")) },
+      paths: { tmp: await fs.realpath(path.join(os.tmpdir(), "rossa")) },
       capabilities: { persistentPty: true },
     })
     const contender = Bun.spawn(command, { env, stderr: "pipe", stdout: "ignore" })
@@ -484,7 +484,7 @@ test.concurrent("concurrent service processes elect one server", async () => {
 
 test.concurrent("a policy that turns off remote access refuses it before the CLI changes anything", async () => {
   const content = JSON.stringify({ policies: [{ action: "experimental.server.pair", resource: "*", effect: "deny" }] })
-  const service = await startManagedService("opencode-service-remote-policy-", false, content)
+  const service = await startManagedService("rossa-service-remote-policy-", false, content)
   try {
     for (const args of [
       ["pair", "--remote", "--yes"],
@@ -505,7 +505,7 @@ test.concurrent("a policy that turns off remote access refuses it before the CLI
       expect(stdout + stderr).toContain("Blocked by configuration policy: remote access is turned off")
     }
     const config = JSON.parse(
-      await fs.readFile(path.join(service.root, "config", "opencode", "service-local.json"), "utf8"),
+      await fs.readFile(path.join(service.root, "config", "rossa", "service-local.json"), "utf8"),
     )
     expect(config.remote).toBeUndefined()
     expect(config.remoteAccepted).toBeUndefined()
@@ -515,12 +515,12 @@ test.concurrent("a policy that turns off remote access refuses it before the CLI
 }, 45_000)
 
 test.concurrent("configured managed service port overrides the channel default", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "opencode-service-port-"))
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rossa-service-port-"))
   const port = await availablePort()
   const env = serviceEnv(root)
-  const registration = path.join(root, "state", "opencode", "service-local.json")
-  const config = path.join(root, "config", "opencode", "service-local.json")
-  await fs.mkdir(path.join(root, "config", "opencode"), { recursive: true })
+  const registration = path.join(root, "state", "rossa-agent", "service-local.json")
+  const config = path.join(root, "config", "rossa", "service-local.json")
+  await fs.mkdir(path.join(root, "config", "rossa"), { recursive: true })
   await fs.writeFile(config, JSON.stringify({ port, password: "" }))
   const owner = Bun.spawn([process.execPath, path.join(import.meta.dir, "../src/index.ts"), "serve", "--service"], {
     env,
@@ -550,9 +550,9 @@ test.concurrent.each([
 ])(
   "managed service applies CORS configuration with flag overrides: $args",
   async ({ args, origins }) => {
-    const root = await fs.mkdtemp(path.join(os.tmpdir(), "opencode-service-cors-"))
+    const root = await fs.mkdtemp(path.join(os.tmpdir(), "rossa-service-cors-"))
     const config = path.join(root, "config", ServiceConfig.filename())
-    const registration = path.join(root, "state", "opencode", ServiceConfig.filename())
+    const registration = path.join(root, "state", "rossa-agent", ServiceConfig.filename())
     const cors = ["http://192.0.2.10:3001", "https://configured.example.com"]
     await fs.mkdir(path.dirname(config), { recursive: true })
     await fs.writeFile(config, JSON.stringify({ cors }))
@@ -584,7 +584,7 @@ test.concurrent.each([
 )
 
 test.concurrent("the original managed service contender binds when the occupied port is released", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "opencode-service-bind-retry-"))
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rossa-service-bind-retry-"))
   const recognizing = Promise.withResolvers<void>()
   const requests: string[] = []
   using listener = Bun.serve({
@@ -598,7 +598,7 @@ test.concurrent("the original managed service contender binds when the occupied 
   })
   const port = listener.port
   if (port === undefined) throw new Error("Server did not bind a port")
-  const registration = path.join(root, "state", "opencode", "service-local.json")
+  const registration = path.join(root, "state", "rossa-agent", "service-local.json")
   await fs.mkdir(path.join(root, "config"), { recursive: true })
   await fs.mkdir(path.dirname(registration), { recursive: true })
   await fs.writeFile(path.join(root, "config", "service-local.json"), JSON.stringify({ port }))
@@ -606,7 +606,7 @@ test.concurrent("the original managed service contender binds when the occupied 
     registration,
     JSON.stringify({
       id: "stale",
-      version: OPENCODE_VERSION,
+      version: ROSSA_AGENT_VERSION,
       url: "http://127.0.0.1:1",
       pid: 2_147_483_647,
       password: "stale",
@@ -641,7 +641,7 @@ test.concurrent("the original managed service contender binds when the occupied 
       await fetch(new URL("/api/info", endpoint.url), { headers: Service.headers(endpoint) }).then((response) =>
         response.json(),
       ),
-    ).toMatchObject({ pid: contender.pid, version: OPENCODE_VERSION, urls: [endpoint.url] })
+    ).toMatchObject({ pid: contender.pid, version: ROSSA_AGENT_VERSION, urls: [endpoint.url] })
     expect(contender.exitCode).toBe(null)
     await Effect.runPromise(Service.stop({ file: registration }).pipe(Effect.provide(NodeFileSystem.layer)))
     expect(await waitForExit(contender)).toBe(true)
@@ -656,7 +656,7 @@ test.concurrent("the original managed service contender binds when the occupied 
 
 
 test.concurrent("port contender recognizes an incumbent registered during the bind race", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "opencode-service-bind-race-"))
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rossa-service-bind-race-"))
   const recognizing = Promise.withResolvers<void>()
   const requests = { count: 0 }
   using listener = Bun.serve({
@@ -667,13 +667,13 @@ test.concurrent("port contender recognizes an incumbent registered during the bi
       // Probe 1 is preflight, probe 2 is the first bind-retry check, and probe 3 confirms a full retry cycle.
       if (requests.count === 3) recognizing.resolve()
       return Response.json(
-        { version: OPENCODE_VERSION, pid: process.pid, urls: [], paths: { tmp: "/tmp/opencode" } },
+        { version: ROSSA_AGENT_VERSION, pid: process.pid, urls: [], paths: { tmp: "/tmp/rossa" } },
         { status: 503 },
       )
     },
   })
-  const registration = path.join(root, "state", "opencode", "service-local.json")
-  const config = path.join(root, "config", "opencode", "service-local.json")
+  const registration = path.join(root, "state", "rossa-agent", "service-local.json")
+  const config = path.join(root, "config", "rossa", "service-local.json")
   await fs.mkdir(path.dirname(config), { recursive: true })
   await fs.writeFile(config, JSON.stringify({ port: listener.port }))
   await fs.mkdir(path.dirname(registration), { recursive: true })
@@ -681,7 +681,7 @@ test.concurrent("port contender recognizes an incumbent registered during the bi
     registration,
     JSON.stringify({
       id: "stale",
-      version: OPENCODE_VERSION,
+      version: ROSSA_AGENT_VERSION,
       url: "http://127.0.0.1:1",
       pid: 2_147_483_647,
       password: "stale",
@@ -698,7 +698,7 @@ test.concurrent("port contender recognizes an incumbent registered during the bi
     expect(await Promise.race([recognizing.promise.then(() => true), Bun.sleep(20_000).then(() => false)])).toBe(true)
     const info = {
       id: "incumbent",
-      version: OPENCODE_VERSION,
+      version: ROSSA_AGENT_VERSION,
       url: `http://127.0.0.1:${listener.port}`,
       pid: process.pid,
       password: "incumbent",
@@ -716,8 +716,8 @@ test.concurrent("port contender recognizes an incumbent registered during the bi
 }, 45_000)
 
 test.concurrent("service registration replaces a stale owner with the bound address", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "opencode-service-stale-"))
-  const registration = path.join(root, "state", "opencode", "service-local.json")
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rossa-service-stale-"))
+  const registration = path.join(root, "state", "rossa-agent", "service-local.json")
   await fs.mkdir(path.dirname(registration), { recursive: true })
   await fs.writeFile(
     registration,
@@ -735,7 +735,7 @@ test.concurrent("service registration replaces a stale owner with the bound addr
     )
     expect(await Bun.file(registration).json()).toEqual({
       id: "owner",
-      version: OPENCODE_VERSION,
+      version: ROSSA_AGENT_VERSION,
       url: "http://127.0.0.1:4321",
       pid: process.pid,
       password: "secret",
@@ -748,15 +748,15 @@ test.concurrent("service registration replaces a stale owner with the bound addr
 })
 
 test.concurrent("a failed service stays registered and owns the selected port until stopped", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "opencode-service-failed-"))
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "rossa-service-failed-"))
   const port = await availablePort()
   const database = path.join(root, "database")
   await fs.mkdir(database)
-  await fs.mkdir(path.join(root, "config", "opencode"), { recursive: true })
-  await fs.writeFile(path.join(root, "config", "opencode", "service-local.json"), JSON.stringify({ port }))
-  const env = { ...serviceEnv(root), OPENCODE_DB: database }
+  await fs.mkdir(path.join(root, "config", "rossa"), { recursive: true })
+  await fs.writeFile(path.join(root, "config", "rossa", "service-local.json"), JSON.stringify({ port }))
+  const env = { ...serviceEnv(root), ROSSA_AGENT_DB: database }
   const command = [process.execPath, path.join(import.meta.dir, "../src/index.ts"), "serve", "--service"]
-  const registration = path.join(root, "state", "opencode", "service-local.json")
+  const registration = path.join(root, "state", "rossa-agent", "service-local.json")
   const owner = Bun.spawn(command, { env, stderr: "pipe", stdout: "ignore" })
 
   try {
@@ -797,7 +797,7 @@ async function waitForInfo(file: string, accept: (info: Info) => boolean = () =>
 async function waitForFailed(info: Info) {
   for (let attempt = 0; attempt < 400; attempt++) {
     const status = await fetch(new URL("/api/info", info.url), {
-      headers: { authorization: "Basic " + btoa(`opencode:${info.password}`) },
+      headers: { authorization: "Basic " + btoa(`rossa:${info.password}`) },
     })
       .then((response) => response.status)
       .catch(() => undefined)
@@ -846,13 +846,13 @@ function serviceEnv(root: string, content = "{}") {
     ...process.env,
     BUN_RUNTIME_TRANSPILER_CACHE_PATH: transpilerCache,
     HOME: root,
-    OPENCODE_CONFIG_CONTENT: content,
-    OPENCODE_CONFIG_DIR: undefined,
-    OPENCODE_DB: path.join(root, "opencode.db"),
-    OPENCODE_DISABLE_FILEWATCHER: "true",
-    OPENCODE_DISABLE_MODELS_FETCH: "true",
-    OPENCODE_SERVICE_REGISTRATION_INTERVAL_MS: "100",
-    OPENCODE_TEST_HOME: root,
+    ROSSA_AGENT_CONFIG_CONTENT: content,
+    ROSSA_AGENT_CONFIG_DIR: undefined,
+    ROSSA_AGENT_DB: path.join(root, "agent.db"),
+    ROSSA_AGENT_DISABLE_FILEWATCHER: "true",
+    ROSSA_AGENT_DISABLE_MODELS_FETCH: "true",
+    ROSSA_AGENT_SERVICE_REGISTRATION_INTERVAL_MS: "100",
+    ROSSA_AGENT_TEST_HOME: root,
     XDG_CACHE_HOME: path.join(root, "cache"),
     XDG_CONFIG_HOME: path.join(root, "config"),
     XDG_DATA_HOME: path.join(root, "data"),
@@ -863,12 +863,12 @@ function serviceEnv(root: string, content = "{}") {
 async function startManagedService(prefix: string, failBoot = false, content = "{}") {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), prefix))
   const port = await availablePort()
-  const registration = path.join(root, "state", "opencode", "service-local.json")
-  await fs.mkdir(path.join(root, "config", "opencode"), { recursive: true })
+  const registration = path.join(root, "state", "rossa-agent", "service-local.json")
+  await fs.mkdir(path.join(root, "config", "rossa"), { recursive: true })
   if (failBoot) await fs.mkdir(path.join(root, "database"))
-  await fs.writeFile(path.join(root, "config", "opencode", "service-local.json"), JSON.stringify({ port }))
+  await fs.writeFile(path.join(root, "config", "rossa", "service-local.json"), JSON.stringify({ port }))
   const owner = Bun.spawn([process.execPath, path.join(import.meta.dir, "../src/index.ts"), "serve", "--service"], {
-    env: failBoot ? { ...serviceEnv(root), OPENCODE_DB: path.join(root, "database") } : serviceEnv(root, content),
+    env: failBoot ? { ...serviceEnv(root), ROSSA_AGENT_DB: path.join(root, "database") } : serviceEnv(root, content),
     stderr: "pipe",
     stdout: "ignore",
   })

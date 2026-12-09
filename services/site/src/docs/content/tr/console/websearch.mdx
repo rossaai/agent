@@ -1,37 +1,37 @@
 ---
 title: "Console web araması"
-description: "Console üzerinden OpenCode için barındırılan web araması."
+description: "Console üzerinden ROSSA için barındırılan web araması."
 ---
 
-Console, bağlı OpenCode kullanıcılarına barındırılan web araması sunar. Bir çalışma alanı sahibi veya yöneticisi bunu çalışma alanı için bir kez etkinleştirir; üyelere ayrı bir arama sağlayıcısı anahtarı vermek gerekmez.
+Console, bağlı ROSSA kullanıcılarına barındırılan web araması sunar. Bir çalışma alanı sahibi veya yöneticisi bunu çalışma alanı için bir kez etkinleştirir; üyelere ayrı bir arama sağlayıcısı anahtarı vermek gerekmez.
 
 Her başarılı aramanın ücreti **$0,01**'dir. Bu tutar çalışma alanı bakiyesinden düşülür ve üyenin harcama limitine dahil edilir.
 
 ## Etkinleştirme
 
-1. Çalışma alanı sahibi veya yöneticisi olarak [Console'da](https://opencode.ai/console) oturum açın.
+1. Çalışma alanı sahibi veya yöneticisi olarak [Console'da](https://rossa.ai/console) oturum açın.
 2. **Integrations** bölümünü açın ve **Hosted Web Search** üzerinde **Set up** düğmesine tıklayın.
 3. **Enable** düğmesine tıklayın.
 
-Ardından her üye OpenCode'u `/connect` ile çalışma alanına bağlar.
+Ardından her üye ROSSA'u `/connect` ile çalışma alanına bağlar.
 
 ```text
 /connect
 ```
 
-Çalışma alanı yapılandırması varsayılan sağlayıcı olarak **OpenCode Web Search** seçer. Üyelerin `websearch.provider`
+Çalışma alanı yapılandırması varsayılan sağlayıcı olarak **ROSSA Web Search** seçer. Üyelerin `websearch.provider`
 ayarlaması veya bir sağlayıcı API anahtarı eklemesi gerekmez. Kendi `websearch.provider` ayarını yapan bir üye o seçimi
 korur.
 
 ## Arama
 
-Promptunuzda OpenCode'dan güncel bilgi isteyin. Aramayı Console'daki etkileşimli bir sayfadan değil, OpenCode üzerinden yaparsınız.
+Promptunuzda ROSSA'dan güncel bilgi isteyin. Aramayı Console'daki etkileşimli bir sayfadan değil, ROSSA üzerinden yaparsınız.
 
 ```text
 Find the latest Bun release and summarize the changes with source links.
 ```
 
-Barındırılan sağlayıcı genel web'de arama yapar ve en fazla sekiz sonuç döndürür. OpenCode sonuçları promptu yanıtlamak ve
+Barındırılan sağlayıcı genel web'de arama yapar ve en fazla sekiz sonuç döndürür. ROSSA sonuçları promptu yanıtlamak ve
 kaynakları belirtmek için kullanır.
 
 İzinleri yapılandırmak veya aracı devre dışı bırakmak için [web araması rehberine](/websearch) bakın.

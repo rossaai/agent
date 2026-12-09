@@ -18,7 +18,7 @@ export function mcpRoute(data: unknown[] = servers): Route {
 // A project config with comments and a server already in place, as people write them.
 export const commented = `{
   // Project config
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "mcp": {
     "servers": {
       /* keep me */

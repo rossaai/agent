@@ -1,5 +1,5 @@
 {
-  "name": "@opencode/session-ui",
+  "name": "@rossa-agent/session-ui",
   "version": "2.4.6",
   "private": true,
   "type": "module",
@@ -72,10 +72,10 @@
   "dependencies": {
     "@kitlangton/solid-motion": "0.2.2",
     "@kobalte/core": "catalog:",
-    "@opencode/client": "workspace:*",
-    "@opencode/patchmark": "workspace:*",
-    "@opencode/ui": "workspace:*",
-    "@opencode/util": "workspace:*",
+    "@rossa-agent/client": "workspace:*",
+    "@rossa-agent/patchmark": "workspace:*",
+    "@rossa-agent/ui": "workspace:*",
+    "@rossa-agent/util": "workspace:*",
     "@pierre/diffs": "catalog:",
     "@pierre/highlights": "catalog:",
     "@solid-primitives/event-listener": "catalog:",

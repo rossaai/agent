@@ -1,4 +1,4 @@
-import type { ConfigEntry } from "@opencode/client/promise"
+import type { ConfigEntry } from "@rossa-agent/client/promise"
 import { Predicate } from "effect"
 import { createMemo } from "solid-js"
 import type { useModels } from "@/providers/models/models"

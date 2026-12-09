@@ -1,13 +1,13 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "name": "@opencode/plugin-s3-artifacts",
+  "name": "@rossa-agent/plugin-s3-artifacts",
   "version": "2.4.6",
-  "description": "Publish OpenCode artifacts to an S3-compatible bucket",
+  "description": "Publish ROSSA artifacts to an S3-compatible bucket",
   "type": "module",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/anomalyco/opencode.git",
+    "url": "git+https://rossaai/agent.git",
     "directory": "packages/plugins/s3-artifacts"
   },
   "publishConfig": {
@@ -29,10 +29,10 @@
     "marked": "18.0.11"
   },
   "peerDependencies": {
-    "@opencode/plugin": "^2.0.27 || ^0.0.0-dev"
+    "@rossa-agent/plugin": "^2.0.27 || ^0.0.0-dev"
   },
   "devDependencies": {
-    "@opencode/core": "workspace:*",
+    "@rossa-agent/core": "workspace:*",
     "@tsconfig/bun": "1.0.9",
     "@types/bun": "1.4.3",
     "@typescript/native": "npm:typescript@7.1.0-beta",

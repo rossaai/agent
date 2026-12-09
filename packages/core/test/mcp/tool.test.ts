@@ -1,12 +1,12 @@
 import { describe, expect } from "bun:test"
 import fs from "node:fs/promises"
-import { Mcp } from "@opencode/core/mcp/index"
-import { Permission } from "@opencode/core/permission"
-import { Session } from "@opencode/core/session"
-import { Tool } from "@opencode/core/tool"
-import { McpTool } from "@opencode/core/tool/mcp"
-import { McpEventTools } from "@opencode/core/tool/plugin/mcp-events"
-import { McpResourceTools } from "@opencode/core/tool/plugin/mcp-resource"
+import { Mcp } from "@rossa-agent/core/mcp/index"
+import { Permission } from "@rossa-agent/core/permission"
+import { Session } from "@rossa-agent/core/session"
+import { Tool } from "@rossa-agent/core/tool"
+import { McpTool } from "@rossa-agent/core/tool/mcp"
+import { McpEventTools } from "@rossa-agent/core/tool/plugin/mcp-events"
+import { McpResourceTools } from "@rossa-agent/core/tool/plugin/mcp-resource"
 import { Deferred, Effect, Fiber, Layer, Schema } from "effect"
 import { testEffect } from "../lib/effect"
 import { permissionLayer } from "../lib/permission"
@@ -228,29 +228,29 @@ describe("MCP tools", () => {
       )
 
       const listed = JSON.parse(
-        (yield* run('return await tools.opencode.list_mcp_resources({ server: "fixture" })')).output?.output,
+        (yield* run('return await tools.rossa.list_mcp_resources({ server: "fixture" })')).output?.output,
       )
       expect(listed.resources).toEqual([{ server: "fixture", name: "Readme", uri: README.uri }])
       const read = yield* run(
-        'const resource = await tools.opencode.read_mcp_resource({ server: "fixture", uri: "docs://readme" }); return resource.contents[0].text',
+        'const resource = await tools.rossa.read_mcp_resource({ server: "fixture", uri: "docs://readme" }); return resource.contents[0].text',
       )
       expect(read.content).toEqual([
         text("hello"),
         { type: "file", uri: "data:image/png;base64,aGVsbG8=", mime: "image/png" },
       ])
-      expect(asked.at(-1)).toMatchObject({ action: "opencode_read_mcp_resource", resources: ["fixture:docs://readme"] })
+      expect(asked.at(-1)).toMatchObject({ action: "rossa_read_mcp_resource", resources: ["fixture:docs://readme"] })
       const missing = yield* run(
-        'return await tools.opencode.read_mcp_resource({ server: "missing", uri: "docs://readme" })',
+        'return await tools.rossa.read_mcp_resource({ server: "missing", uri: "docs://readme" })',
       )
       expect(missing.output?.output).toContain("MCP server not found: missing")
 
       const events = JSON.parse(
-        (yield* run('return await tools.opencode.list_mcp_events({ server: "fixture" })')).output?.output,
+        (yield* run('return await tools.rossa.list_mcp_events({ server: "fixture" })')).output?.output,
       )
       expect(events).toEqual({ events: [{ server: "fixture", event: "job.finished", args: {}, data: {} }] })
       yield* place.mcp.disconnect("direct")
       expect(
-        (yield* run('return await tools.opencode.list_mcp_events({ server: "direct" })')).output?.output,
+        (yield* run('return await tools.rossa.list_mcp_events({ server: "direct" })')).output?.output,
       ).toContain('MCP server "direct" is not connected or sends no events')
     }),
   )

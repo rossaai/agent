@@ -1,6 +1,6 @@
 import { For, Show } from "solid-js"
-import { Icon } from "@opencode/ui/icon"
-import type { IconName } from "@opencode/ui/icons/catalog"
+import { Icon } from "@rossa-agent/ui/icon"
+import type { IconName } from "@rossa-agent/ui/icons/catalog"
 import { useLanguage } from "@/runtime/i18n/language"
 import type { ModelUsageLabel } from "@/usage/model"
 import type { ModelSelection } from "./selection"

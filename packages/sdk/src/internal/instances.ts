@@ -1,11 +1,11 @@
 export * as SdkInstances from "./instances"
 
-import { Instance } from "@opencode/core/instance"
-import { LocationServiceMap } from "@opencode/core/location-service-map"
-import { Plugin } from "@opencode/core/plugin"
-import type { InstancePlugins } from "@opencode/core/plugin/instance"
-import type { Session } from "@opencode/schema/session"
-import { makeGlobalNode } from "@opencode/util/effect/app-node"
+import { Instance } from "@rossa-agent/core/instance"
+import { LocationServiceMap } from "@rossa-agent/core/location-service-map"
+import { Plugin } from "@rossa-agent/core/plugin"
+import type { InstancePlugins } from "@rossa-agent/core/plugin/instance"
+import type { Session } from "@rossa-agent/schema/session"
+import { makeGlobalNode } from "@rossa-agent/util/effect/app-node"
 import { Context, Effect, Layer, Scope } from "effect"
 
 export interface Configuration {

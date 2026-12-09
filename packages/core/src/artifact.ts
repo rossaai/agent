@@ -6,7 +6,7 @@ import fs from "node:fs/promises"
 import path from "node:path"
 import { and, desc, eq } from "drizzle-orm"
 import { lookup } from "mime-types"
-import type { ArtifactProviderDefinition, ArtifactPublishInput, ArtifactTarget } from "@opencode/plugin/effect/artifact"
+import type { ArtifactProviderDefinition, ArtifactPublishInput, ArtifactTarget } from "@rossa-agent/plugin/effect/artifact"
 import {
   Binding,
   Capability,
@@ -21,10 +21,10 @@ import {
   ProviderID,
   UpdateInput,
   Visibility,
-} from "@opencode/schema/artifact"
-import type { SessionID } from "@opencode/schema/session-id"
-import { Global } from "@opencode/util/global"
-import { makeLocationNode } from "@opencode/util/effect/app-node"
+} from "@rossa-agent/schema/artifact"
+import type { SessionID } from "@rossa-agent/schema/session-id"
+import { Global } from "@rossa-agent/util/global"
+import { makeLocationNode } from "@rossa-agent/util/effect/app-node"
 import { Clock, Context, Effect, Layer, Schema, Semaphore } from "effect"
 import { ArtifactTable } from "./artifact/sql.js"
 import { Bus } from "./bus.js"
@@ -187,7 +187,7 @@ export interface Interface extends State.Transformable<Editor> {
   ) => Effect.Effect<LocalFile, DisabledError | NotFoundError | FileMissingError | InvalidError>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/Artifact") {}
+export class Service extends Context.Service<Service, Interface>()("@rossa-agent/Artifact") {}
 
 const encoder = new TextEncoder()
 const decoder = new TextDecoder()
@@ -259,7 +259,7 @@ const layer = Layer.effect(
       audiences: ["local"],
       defaultAudience: "local",
       prompt:
-        "Artifacts are served as HTML by this OpenCode server under a path of its own, so link assets relatively (./app.js, Vite's base: './'). Only people who can reach this server can open them.",
+        "Artifacts are served as HTML by this ROSSA server under a path of its own, so link assets relatively (./app.js, Vite's base: './'). Only people who can reach this server can open them.",
       destination: () => Effect.succeed("local"),
       create: (input) => Effect.succeed({ url: viewURL(input.id) }),
       update: (id) => Effect.succeed({ url: viewURL(id) }),

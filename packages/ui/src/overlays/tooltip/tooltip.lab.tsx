@@ -1,8 +1,8 @@
 import { createSignal } from "solid-js"
 import { Tooltip, TooltipText } from "./tooltip"
-import { Button } from "@opencode/ui/button"
-import { Keybind } from "@opencode/ui/keybind"
-import { Menu } from "@opencode/ui/menu"
+import { Button } from "@rossa-agent/ui/button"
+import { Keybind } from "@rossa-agent/ui/keybind"
+import { Menu } from "@rossa-agent/ui/menu"
 
 const docs = `### Overview
 Floating tooltip built on Kobalte's tooltip primitive.
@@ -208,7 +208,7 @@ export const Wrapping = {
       <Tooltip
         forceOpen
         contentStyle={{ "max-width": "200px" }}
-        value="Only with OpenCode Go. Stops when the allowance runs out."
+        value="Only with ROSSA Go. Stops when the allowance runs out."
       >
         <span>Two lines</span>
       </Tooltip>

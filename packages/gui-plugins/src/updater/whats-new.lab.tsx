@@ -1,7 +1,7 @@
-import { Button } from "@opencode/ui/button"
-import { useDialog } from "@opencode/ui/context/dialog"
-import { usePlugin } from "@opencode/plugin/gui"
-import { PluginContext } from "@opencode/plugin/gui/host"
+import { Button } from "@rossa-agent/ui/button"
+import { useDialog } from "@rossa-agent/ui/context/dialog"
+import { usePlugin } from "@rossa-agent/plugin/gui"
+import { PluginContext } from "@rossa-agent/plugin/gui/host"
 import { onMount } from "solid-js"
 import { DialogReleaseNotes, type Highlight } from "./whats-new"
 

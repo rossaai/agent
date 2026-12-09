@@ -1,21 +1,21 @@
-import { Badge } from "@opencode/ui/badge"
-import { Dialog, DialogBody } from "@opencode/ui/dialog"
-import { useDialog } from "@opencode/ui/context/dialog"
-import { Icon } from "@opencode/ui/icon"
-import { Keybind } from "@opencode/ui/keybind"
-import { MenuScroll } from "@opencode/ui/menu-scroll"
+import { Badge } from "@rossa-agent/ui/badge"
+import { Dialog, DialogBody } from "@rossa-agent/ui/dialog"
+import { useDialog } from "@rossa-agent/ui/context/dialog"
+import { Icon } from "@rossa-agent/ui/icon"
+import { Keybind } from "@rossa-agent/ui/keybind"
+import { MenuScroll } from "@rossa-agent/ui/menu-scroll"
 import {
   displayName,
   getProjectAvatarGenerated,
   getProjectAvatarSource,
   getProjectAvatarVariant,
   ProjectAvatar,
-} from "@opencode/ui/project-avatar"
-import { TextInput } from "@opencode/ui/text-input"
-import { Tooltip } from "@opencode/ui/tooltip"
-import { createTypeahead } from "@opencode/ui/typeahead"
+} from "@rossa-agent/ui/project-avatar"
+import { TextInput } from "@rossa-agent/ui/text-input"
+import { Tooltip } from "@rossa-agent/ui/tooltip"
+import { createTypeahead } from "@rossa-agent/ui/typeahead"
 import { createEventListener } from "@solid-primitives/event-listener"
-import { getFilename, sameDirectory } from "@opencode/util/path"
+import { getFilename, sameDirectory } from "@rossa-agent/util/path"
 import { createEffect, createMemo, createResource, createSignal, For, Match, onCleanup, Show, Switch } from "solid-js"
 import type { PromptProject, PromptProjectController, PromptServer } from "@/new-session/project/selector"
 import type { NewSessionWorkspaceController } from "@/new-session/workspace/controller"
