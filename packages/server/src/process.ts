@@ -18,6 +18,7 @@ import { Cause, Context, Effect, Exit, Latch, Layer, Option, Ref, Scope } from "
 import { HttpMiddleware, HttpRouter, HttpServerRequest, HttpServerResponse, UrlParams } from "effect/http"
 import { NetAddress } from "effect/net"
 import { createServer } from "node:http"
+import { RossaLegacy } from "./rossa/legacy"
 import { ServerAuth } from "./auth"
 import { isAllowedCorsOrigin } from "./cors"
 import { machinesEnabled } from "./handlers/machine"
@@ -193,6 +194,7 @@ function bind(hostname: string, port: number) {
     const parentScope = yield* Scope.Scope
     const serverScope = yield* Scope.fork(parentScope)
     const server = createServer()
+    RossaLegacy.acceptHeaders(server)
     return yield* Effect.gen(function* () {
       const http = yield* NodeHttpServer.make(() => server, { port, host: hostname })
       yield* Effect.addFinalizer(() => Effect.sync(() => server.closeAllConnections()))

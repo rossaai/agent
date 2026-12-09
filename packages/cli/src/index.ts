@@ -1,5 +1,6 @@
 #!/usr/bin/env bun
 
+import "./rossa/legacy-env"
 import { ensurePluginRuntime } from "@rossa-agent/plugin/runtime"
 import { NodeRuntime, NodeServices } from "@effect/platform-node"
 import { Cause, Effect } from "effect"

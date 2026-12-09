@@ -2,6 +2,7 @@ export * as ServerAuth from "./auth"
 
 import { Context, Layer, Option, Redacted } from "effect"
 import { createHash, createHmac, timingSafeEqual } from "node:crypto"
+import { RossaLegacy } from "./rossa/legacy"
 
 export type DecodedCredentials = {
   readonly username: string
@@ -42,7 +43,8 @@ export function required(config: Info) {
 // Session tokens issued by pairing links are accepted anywhere the password is.
 export function authorized(credentials: DecodedCredentials, config: Info) {
   const expected = passwordOf(config)
-  if (expected === undefined || credentials.username !== config.username) return false
+  if (expected === undefined) return false
+  if (credentials.username !== config.username && credentials.username !== RossaLegacy.username) return false
   const password = Redacted.value(credentials.password)
   return equalSecret(password, expected) || verifySession(password, config)
 }
