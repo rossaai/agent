@@ -18,7 +18,7 @@ import { NativeArch } from "../../../script/native-arch"
 import { bundledModelsSnapshot, modelsSnapshotPlugin } from "../../core/script/models-snapshot"
 
 const dir = path.resolve(import.meta.dirname, "..")
-const binary = "rossa-agent"
+const binary = "agent"
 const outdir = path.resolve(
   dir,
   process.argv.find((arg) => arg.startsWith("--outdir="))?.slice("--outdir=".length) ?? "dist",
@@ -240,7 +240,7 @@ export default { path: file, sha256: ${JSON.stringify(ripgrep.sha256)} }`
     },
     define: {
       ROSSA_AGENT_VERSION: `'${Script.version}'`,
-      ROSSA_AGENT_CLI_NAME: "'rossa-agent'",
+      ROSSA_AGENT_CLI_NAME: "'agent'",
       ROSSA_AGENT_CHANNEL: `'${Script.channel}'`,
       ROSSA_AGENT_ARTIFACT: `'cli'`,
       ...(highlights ? { ROSSA_AGENT_RELEASE_HIGHLIGHTS: JSON.stringify(highlights) } : {}),

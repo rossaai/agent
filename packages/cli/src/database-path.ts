@@ -1,13 +1,7 @@
 import path from "node:path"
-import { ROSSA_AGENT_CHANNEL } from "./version"
 
+// ROSSA: one database name on every release channel, so a pre-release build reads the same sessions.
 export function databasePath(data: string) {
-  const filename =
-    process.env.ROSSA_AGENT_DB ??
-    (["latest", "dev", "beta", "next", "prod"].includes(ROSSA_AGENT_CHANNEL) ||
-    process.env.ROSSA_AGENT_DISABLE_CHANNEL_DB === "1" ||
-    process.env.ROSSA_AGENT_DISABLE_CHANNEL_DB === "true"
-      ? "agent.db"
-      : `rossa-${ROSSA_AGENT_CHANNEL.replace(/[^a-zA-Z0-9._-]/g, "-")}.db`)
+  const filename = process.env.ROSSA_AGENT_DB ?? "agent.db"
   return filename === ":memory:" ? filename : path.resolve(data, filename)
 }
