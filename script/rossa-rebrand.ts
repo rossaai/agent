@@ -14,6 +14,7 @@ const PROTECTED = [
   "OPENCODE_PTY_SOCKET_DIR", // read by that daemon
   "@opencode-ai/", // older npm scope of published packages
   "@textjs/opencode",
+  '"opencodeDark"', // theme name defined by @textjs/react
   "vite-plugin-opencode",
   "opencodeai", // field name in the models.dev catalog format
   "opencode-link", // machine link handshake shared with upstream's worker binary
@@ -29,7 +30,7 @@ const RULES: ReadonlyArray<readonly [RegExp, string | ((...match: string[]) => s
   [/opencode(\\*)\.ai\b/g, "rossa$1.ai"],
   [/\b(opencode|OPENCODE|OpenCode)(\\*)\.(jsonc?|JSONC?|db|log)\b/g, (_: string, name: string, slash: string, ext: string) => `${FILE[name]}${slash}.${ext}`],
   // Directory names: the project's `.opencode`, the XDG and system directories, and the app directory constant.
-  [/(?<![\w$\]).)])(?<!\w\\)\.(opencode|OPENCODE|OpenCode)(?![\w])/g, (_: string, name: string) => DIRECTORY[name]!],
+  [/(?<![\w$\]).)?])(?<!\w\\)\.(opencode|OPENCODE|OpenCode)(?![\w])/g, (_: string, name: string) => DIRECTORY[name]!],
   [
     /(\.config|\.local\/share|\.local\/state|\.cache|Application Support|\/etc|ProgramData|\$?XDG_[A-Z_]+)([\\/]+)opencode\b/g,
     "$1$2rossa-agent",

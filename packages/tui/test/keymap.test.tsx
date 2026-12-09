@@ -249,11 +249,11 @@ test("re-registered commands keep inline slash objects until their fields change
   try {
     const first = registered()
     setVersion(1)
-    expect(registered()?.rossa-agent).toBe(first?.rossa-agent)
+    expect(registered()?.rossa).toBe(first?.rossa)
     expect(registered()?.slash).toBe(first?.slash)
 
     setAliases(["d", "dm"])
-    expect(registered()?.rossa-agent).not.toBe(first?.rossa-agent)
+    expect(registered()?.rossa).not.toBe(first?.rossa)
     expect(command()?.slash?.aliases).toEqual(["d", "dm"])
   } finally {
     app.renderer.destroy()
