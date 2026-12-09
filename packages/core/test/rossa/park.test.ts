@@ -1,0 +1,85 @@
+import { afterEach, describe, expect, test } from "bun:test"
+import { RossaPark } from "@opencode/core/rossa/park"
+
+const SSE = 'event: message_stop\ndata: {"type":"message_stop"}\n\n'
+
+// A stand-in for the model API: it parks a request that carries a park ID when `parks` is true.
+function api(parks: boolean) {
+  const seen = Promise.withResolvers<{ id: string; callback: string | null; body: string }>()
+  const server = Bun.serve({
+    hostname: "127.0.0.1",
+    port: 0,
+    fetch: async (request) => {
+      const id = request.headers.get("x-rossa-park-id")
+      seen.resolve({ id: id ?? "", callback: request.headers.get("x-rossa-park-callback"), body: await request.text() })
+      if (parks && id) return new Response(null, { status: 202 })
+      return Response.json({ streamed: true })
+    },
+  })
+  return { url: `http://127.0.0.1:${server.port}/v1/messages`, seen: seen.promise, stop: () => server.stop(true) }
+}
+
+const cleanup: Array<() => void> = []
+afterEach(() => cleanup.splice(0).forEach((stop) => stop()))
+
+function setup(parks: boolean) {
+  const listener = RossaPark.listen(0)
+  const model = api(parks)
+  cleanup.push(listener.stop, model.stop)
+  const request = new Request(model.url, { method: "POST", body: '{"stream":true}' })
+  return { listener, model, request }
+}
+
+const callback = (listener: RossaPark.Listener, id: string, body: string, headers: Record<string, string> = {}) =>
+  fetch(`http://127.0.0.1:${listener.port}/park/${id}`, { method: "POST", body, headers })
+
+describe("RossaPark.send", () => {
+  test("waits for a 202 answer's callback and streams its body", async () => {
+    const { listener, model, request } = setup(true)
+    const parked: string[] = []
+    const response = RossaPark.send(listener, request, {
+      callbackBase: "https://env.example/",
+      onParked: () => {
+        parked.push("start")
+        return () => parked.push("end")
+      },
+    })
+    const seen = await model.seen
+    expect(seen.id).toMatch(/^[0-9a-f]{32}$/)
+    expect(seen.callback).toBe(`https://env.example/api/agent/park/${seen.id}`)
+    expect(seen.body).toBe('{"stream":true}')
+    const answer = await callback(listener, seen.id, SSE)
+    expect(answer.status).toBe(200)
+    expect(await answer.json()).toEqual({ ok: true })
+    const result = await response
+    expect(result?.status).toBe(200)
+    expect(result?.headers.get("content-type")).toBe("text/event-stream")
+    expect(await result?.text()).toBe(SSE)
+    expect(parked).toEqual(["start", "end"])
+  })
+
+  test("passes any other answer through untouched", async () => {
+    const { listener, model, request } = setup(false)
+    const result = await RossaPark.send(listener, request, {})
+    expect(result?.status).toBe(200)
+    expect(await result?.json()).toEqual({ streamed: true })
+    // The ID is forgotten, so a late callback for it is unknown.
+    expect((await callback(listener, (await model.seen).id, SSE)).status).toBe(404)
+  })
+
+  test("resolves with the error status and body a callback reports", async () => {
+    const { listener, model, request } = setup(true)
+    const response = RossaPark.send(listener, request, {})
+    const error = '{"type":"error","error":{"type":"overloaded_error","message":"Overloaded"}}'
+    await callback(listener, (await model.seen).id, error, { "x-rossa-park-status": "529" })
+    const result = await response
+    expect(result?.status).toBe(529)
+    expect(await result?.text()).toBe(error)
+  })
+
+  test("answers 404 for an unknown park ID", async () => {
+    const { listener } = setup(true)
+    const answer = await callback(listener, "0".repeat(32), SSE)
+    expect(answer.status).toBe(404)
+  })
+})

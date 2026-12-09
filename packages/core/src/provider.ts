@@ -17,6 +17,7 @@ import { Credential } from "@opencode/schema/credential"
 import { Location } from "./location.js"
 import { freeze } from "immer"
 import { AISDKNative } from "./aisdk-native.js"
+import { RossaEnv } from "./rossa/env.js"
 
 export { AISDK_PREFIX, aisdk, isAISDK, mergeHeaders, mergeOverlay, packageName } from "./aisdk-native.js"
 
@@ -270,10 +271,12 @@ export function timeout(value: unknown) {
 export function timeouts(settings: Readonly<Record<string, unknown>>, family?: string) {
   return {
     timeout: timeout(settings.timeout),
+    // ROSSA: in park mode a parked request waits without a connection, so no timer may end that wait.
     headerTimeout:
       timeout(settings.headerTimeout) ??
+      (RossaEnv.parkPort() ? false : undefined) ??
       (longHeaderFamilies.some((prefix) => family?.startsWith(prefix)) ? LONG_HEADER_TIMEOUT_MS : DEFAULT_TIMEOUT_MS),
-    chunkTimeout: timeout(settings.chunkTimeout) ?? DEFAULT_CHUNK_TIMEOUT_MS,
+    chunkTimeout: timeout(settings.chunkTimeout) ?? (RossaEnv.parkPort() ? false : DEFAULT_CHUNK_TIMEOUT_MS),
   }
 }
 
