@@ -13,10 +13,11 @@ const SPRITE_SOCKET = "/.sprite/api.sock"
 const SPRITE_TASK = "http://sprite/v1/tasks/rossa-agent"
 const SERVER_TURN_TASK = "http://sprite/v1/tasks/rossa-turn"
 const TASK_REFRESH_MS = 60_000
-// After a park the Sprite may freeze soon; after the last execution ends ROSSA's server needs time to store and send
-// its last events before it takes its own task.
-const RELEASE_AFTER_PARK_MS = 150
-const RELEASE_AFTER_END_MS = 1_000
+// A Sprite bills each awake second, so the task goes right after a park. ROSSA's server is frozen with this process
+// and reads any event it had not read yet at the next wake. After the last execution ends the server takes its own
+// task as soon as it reads that end, and this one only has to outlast that.
+const RELEASE_AFTER_PARK_MS = 20
+const RELEASE_AFTER_END_MS = 250
 // A Sprite pauses again about 100 ms after the response that woke it, so the task must exist before the callback is
 // answered; the cap keeps a broken socket from hanging the callback.
 const WAKE_CAP_MS = 1_000
@@ -200,7 +201,6 @@ export function work(input: { readonly socket: string; readonly log: (message: s
       return
     }
     if (!state.held || state.release) return
-    // The delay lets ROSSA's server read the last events before the Sprite may freeze.
     state.release = setTimeout(() => {
       state.release = undefined
       state.held = false
