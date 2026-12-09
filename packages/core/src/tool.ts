@@ -54,6 +54,7 @@ import { SessionEvent } from "./session/event.js"
 import { SessionMessage } from "./session/message.js"
 import { SessionSchema } from "./session/schema.js"
 import { State } from "./state.js"
+import { RossaCompact } from "./rossa/compact.js"
 import {
   decode,
   defaultCodeMode,
@@ -657,7 +658,7 @@ const layer = Layer.effect(
           for (const [name, tool] of data.tools) {
             if (hidden?.has(name)) continue
             if (PermissionPolicy.isActionDenied(policy, tool.options?.permission ?? name)) continue
-            if (codeModeEnabled && defaultCodeMode(tool) && !keepDirect?.has(name)) {
+            if (codeModeEnabled && (RossaCompact.codeMode(name) ?? (defaultCodeMode(tool) && !keepDirect?.has(name)))) {
               codemodeEntries.push([name, tool])
               continue
             }

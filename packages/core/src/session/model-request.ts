@@ -49,6 +49,7 @@ import { SessionSchema } from "./schema.js"
 import { SessionSystemPrompt } from "./system-prompt.js"
 import { toLLMMessages } from "./runner/to-llm-message.js"
 import type { SessionMessage } from "./message.js"
+import { RossaCompact } from "../rossa/compact.js"
 
 const IMAGE_BYTES_TRIGGER = 25 * 1024 * 1024 // 25 MiB
 const IMAGE_BYTES_TARGET = 15 * 1024 * 1024 // 15 MiB
@@ -465,7 +466,7 @@ export const layer = Layer.effect(
       const converted = yield* hooks.has("session", kind === "primary" ? "context" : kind, model.ref.providerID)
       // Hooks see the default output limit and may change or remove it. Titles and generate keep the provider default,
       // because their reasoning is hard to budget.
-      const shaped = yield* shape(
+      const shaped = RossaCompact.apply(kind, yield* shape(
         {
           sessionID: session.id,
           model: model.ref,
@@ -479,7 +480,7 @@ export const layer = Layer.effect(
                 : {},
         },
         Object.fromEntries(Array.from(given, ([d, t]) => [t.name, d])),
-      )
+      ))
       // Match by identity first, then by key. Entries matching neither were invented by a
       // hook and are dropped. `t.name` stays the real name so execution can map renames back.
       const byName = new Map(tools.definitions.map((t) => [t.name, t]))
