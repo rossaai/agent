@@ -47,11 +47,13 @@ OPENCODE_CHANNEL=rossa OPENCODE_VERSION=<version>-rossa.<n> OPENCODE_TARGET=linu
 | `packages/cli/script/build.ts` | binary name, CLI name, compiled user agent |
 | `packages/cli/src/server-process.ts` | models catalog fetch only with `OPENCODE_MODELS_URL` |
 | `packages/core/src/app.ts` | user agent |
+| `packages/core/src/generate.ts` | `x-rossa-session` on stateless generation |
 | `packages/core/src/mcp/client.ts` | MCP client name fallback |
 | `packages/core/src/mcp/oauth.ts` | MCP OAuth client metadata |
 | `packages/core/src/oauth/page.ts` | OAuth callback page text and wordmark |
 | `packages/core/src/plugin/internal.ts` | registers the park plugin |
 | `packages/core/src/plugin/provider/attribution.ts` | attribution headers |
+| `packages/core/src/plugin/provider/claude-agent/language-model/request-kind.ts` | reads `x-rossa-session-id` |
 | `packages/core/src/plugin/skill.ts` | built-in skill descriptions |
 | `packages/core/src/provider.ts` | no header or chunk timeout in park mode |
 | `packages/core/src/session/model-request.ts` | `x-rossa-*` headers, compact rewrite hook |
