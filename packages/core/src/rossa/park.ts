@@ -6,8 +6,8 @@ import { existsSync } from "node:fs"
 import { RossaEnv } from "./env.js"
 
 // Park mode lets a ROSSA Sprite freeze while the model works. Each Anthropic request goes out with a park ID; an API
-// that answers 202 later POSTs the whole response to this process's loopback listener, which thaws the Sprite. Until
-// then nothing here holds a connection open. A Sprite task tells the Sprite when this process has local work.
+// that answers 202 later POSTs the whole response to this process's loopback listener, which thaws the Sprite. The
+// 202 itself stays open and silent until then; a frozen Sprite's open outbound call costs nothing. A Sprite task tells the Sprite when this process has local work.
 
 const SPRITE_SOCKET = "/.sprite/api.sock"
 const SPRITE_TASK = "http://sprite/v1/tasks/rossa-agent"
@@ -137,9 +137,20 @@ export async function send(
     parked.forget()
     return response
   }
-  await response.body?.cancel()
   const done = options.onParked?.()
-  return parked.response.finally(() => done?.())
+  // The API keeps the 202 open until it has posted the answer, because its own work ends when this call ends. The body
+  // stays empty apart from comment lines, unless the post failed: then the answer is in it.
+  const kept = response.text().then(
+    (text) =>
+      text.replace(/^:.*$/gm, "").trim()
+        ? new Response(text, { status: 200, headers: { "content-type": "text/event-stream" } })
+        : parked.response,
+    () => parked.response,
+  )
+  return Promise.race([parked.response, kept]).finally(() => {
+    parked.forget()
+    done?.()
+  })
 }
 
 /** Holds the `rossa-agent` Sprite task while some running session is not waiting on a parked response. */
@@ -248,6 +259,9 @@ export const Plugin = define({
       (event) =>
         Effect.gen(function* () {
           if (event.request.method !== "POST" || !new URL(event.request.url).pathname.endsWith("/messages")) return
+          // ROSSA's server keeps this file while a client is attached. A parked answer arrives in one piece, and an
+          // attached client keeps the Sprite awake anyway, so a watched call streams the normal way.
+          if (existsSync(`/tmp/rossa-agent-${port}.attended`)) return
           const response = yield* Effect.promise((signal) =>
             send(park.listener, event.request, {
               callbackBase: RossaEnv.parkCallbackBase(),
