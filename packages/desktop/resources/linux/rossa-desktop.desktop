@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=ROSSA
+Exec=/opt/ROSSA/ai.rossa %U
+Terminal=false
+Type=Application
+Icon=ai.rossa
+StartupWMClass=ai.rossa.desktop
+NoDisplay=true
+Comment=Open source AI coding agent
+Categories=Development;

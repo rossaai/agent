@@ -1,22 +1,22 @@
 ---
 title: "API'ye genel bakış"
-description: "Kişisel API anahtarları veya hizmet hesabı anahtarlarıyla OpenCode Console API'sinde kimlik doğrulayın ve her anahtarın neler yapabileceğini belirleyin."
+description: "Kişisel API anahtarları veya hizmet hesabı anahtarlarıyla ROSSA Console API'sinde kimlik doğrulayın ve her anahtarın neler yapabileceğini belirleyin."
 ---
 
 Console API, betiklerinizin ve entegrasyonlarınızın modelleri çağırmasına ve kullanımı dışa aktarmasına olanak tanır. Her
 istek bir API anahtarıyla kimlik doğrular.
 
 ```bash
-curl --fail-with-body "https://opencode.ai/inference/v1/models" \
+curl --fail-with-body "https://rossa.ai/inference/v1/models" \
   --header "Authorization: Bearer oc_sk_..."
 ```
 
 | API                                       | Endpoint'ler                                      |
 | ----------------------------------------- | ------------------------------------------------- |
-| [Modeller](/console/api/models)           | `https://opencode.ai/console/api/v1/models`       |
-| [Inference](/console/api/inference)       | `https://opencode.ai/inference/...`               |
-| [Sağlayıcılar](/console/api/providers)    | `https://opencode.ai/inference/custom/...`        |
-| [Kullanım dışa aktarma](/console/api/usage-export) | `https://opencode.ai/console/api/v2/usage/export` |
+| [Modeller](/console/api/models)           | `https://rossa.ai/console/api/v1/models`       |
+| [Inference](/console/api/inference)       | `https://rossa.ai/inference/...`               |
+| [Sağlayıcılar](/console/api/providers)    | `https://rossa.ai/inference/custom/...`        |
+| [Kullanım dışa aktarma](/console/api/usage-export) | `https://rossa.ai/console/api/v2/usage/export` |
 
 ## API anahtarları
 

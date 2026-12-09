@@ -5,12 +5,12 @@ ENV BUN_RUNTIME_TRANSPILER_CACHE_PATH=${BUN_RUNTIME_TRANSPILER_CACHE_PATH}
 RUN apk add --no-cache libgcc libstdc++
 
 FROM base AS build-amd64
-COPY dist/cli-linux-x64-baseline-musl/bin/opencode /usr/local/bin/opencode
+COPY dist/cli-linux-x64-baseline-musl/bin/rossa /usr/local/bin/rossa
 
 FROM base AS build-arm64
-COPY dist/cli-linux-arm64-musl/bin/opencode /usr/local/bin/opencode
+COPY dist/cli-linux-arm64-musl/bin/rossa /usr/local/bin/rossa
 
 ARG TARGETARCH
 FROM build-${TARGETARCH}
-RUN ln -s opencode /usr/local/bin/opencode2 && opencode --version && opencode2 --version
-ENTRYPOINT ["opencode"]
+RUN ln -s rossa /usr/local/bin/rossa2 && agent --version && rossa2 --version
+ENTRYPOINT ["rossa"]

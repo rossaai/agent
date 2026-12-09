@@ -3,13 +3,13 @@ import {
   activeQuestionRequest,
   CurrentSessionProviders,
   editThenTestDocument,
-} from "@opencode/session-ui/lab"
-import { SessionTimeline } from "@opencode/session-ui/timeline"
-import { motionTuning } from "@opencode/ui/motion-tuning"
+} from "@rossa-agent/session-ui/lab"
+import { SessionTimeline } from "@rossa-agent/session-ui/timeline"
+import { motionTuning } from "@rossa-agent/ui/motion-tuning"
 import { QueryClient, QueryClientProvider } from "@tanstack/solid-query"
 import { createEffect, on, onCleanup, onMount } from "solid-js"
 import { createStore } from "solid-js/store"
-import type { FormInfo } from "@opencode/client/promise"
+import type { FormInfo } from "@rossa-agent/client/promise"
 import { Composer } from "@/composer/composer"
 import { createPromptController } from "@/session/lab-model"
 import type { WebSearchRequestModel } from "@/session/requests/websearch"
@@ -216,7 +216,7 @@ function ComposerDocksPreview(props: DockArgs) {
 }
 
 export default {
-  title: "OpenCode/Session/Composer docks",
+  title: "ROSSA/Session/Composer docks",
   id: "session-composer-docks",
   component: ComposerDocksPreview,
   parameters: {

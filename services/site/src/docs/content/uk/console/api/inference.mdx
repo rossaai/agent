@@ -3,11 +3,11 @@ title: "API інференсу"
 description: "Викликайте моделі, сумісні з OpenAI, Anthropic і Gemini, через інференс Console з одним заголовком автентифікації."
 ---
 
-Інференс Console надає API, сумісні з OpenAI, Anthropic і Gemini, за адресою `https://opencode.ai/inference`. Надсилайте
+Інференс Console надає API, сумісні з OpenAI, Anthropic і Gemini, за адресою `https://rossa.ai/inference`. Надсилайте
 запит `POST` із тілом у форматі JSON на ендпоінт потрібного для моделі сімейства API.
 
 ```bash
-curl -X POST "https://opencode.ai/inference/openai/v1/chat/completions" \
+curl -X POST "https://rossa.ai/inference/openai/v1/chat/completions" \
   -H "Authorization: Bearer <token>" \
   -H "Content-Type: application/json" \
   -d '{
@@ -19,8 +19,8 @@ curl -X POST "https://opencode.ai/inference/openai/v1/chat/completions" \
 ## Автентифікація
 
 Замініть `<token>` на [особистий API-ключ](/console/api#personal-api-keys) або
-[ключ сервісного облікового запису](/console/api#service-accounts), створений у [Console](https://opencode.ai/console).
-Платні моделі вимагають цього заголовка. Чат-моделі тарифу Free доступні лише з OpenCode; інші клієнти отримують
+[ключ сервісного облікового запису](/console/api#service-accounts), створений у [Console](https://rossa.ai/console).
+Платні моделі вимагають цього заголовка. Чат-моделі тарифу Free доступні лише з ROSSA; інші клієнти отримують
 HTTP `403`, навіть із API-ключем. З інших клієнтів використовуйте платні моделі або [підписку Go](/console/go).
 
 ```text
@@ -43,7 +43,7 @@ Authorization: Bearer <token>
 отримайте актуальний список:
 
 ```bash
-curl https://opencode.ai/inference/v1/models
+curl https://rossa.ai/inference/v1/models
 ```
 
 У документації [API списку моделей](/console/api/models) описано всі поля відповіді, а також список Console, до якого
@@ -54,7 +54,7 @@ curl https://opencode.ai/inference/v1/models
 Відкриті моделі, як-от `kimi-k3`, `glm-5.3`, `minimax-m3`, і безкоштовні моделі використовують Chat Completions API.
 
 ```bash
-curl -X POST "https://opencode.ai/inference/openai/v1/chat/completions" \
+curl -X POST "https://rossa.ai/inference/openai/v1/chat/completions" \
   -H "Authorization: Bearer <token>" \
   -H "Content-Type: application/json" \
   -d '{
@@ -68,7 +68,7 @@ curl -X POST "https://opencode.ai/inference/openai/v1/chat/completions" \
 Моделі GPT використовують Responses API.
 
 ```bash
-curl -X POST "https://opencode.ai/inference/openai/v1/responses" \
+curl -X POST "https://rossa.ai/inference/openai/v1/responses" \
   -H "Authorization: Bearer <token>" \
   -H "Content-Type: application/json" \
   -d '{
@@ -82,7 +82,7 @@ curl -X POST "https://opencode.ai/inference/openai/v1/responses" \
 Моделі Claude і Qwen використовують Messages API. `max_tokens` обов'язковий.
 
 ```bash
-curl -X POST "https://opencode.ai/inference/anthropic/v1/messages" \
+curl -X POST "https://rossa.ai/inference/anthropic/v1/messages" \
   -H "Authorization: Bearer <token>" \
   -H "Content-Type: application/json" \
   -d '{
@@ -98,7 +98,7 @@ curl -X POST "https://opencode.ai/inference/anthropic/v1/messages" \
 передавати відповідь потоком.
 
 ```bash
-curl -X POST "https://opencode.ai/inference/google/v1beta/models/gemini-4-argon:generateContent" \
+curl -X POST "https://rossa.ai/inference/google/v1beta/models/gemini-4-argon:generateContent" \
   -H "Authorization: Bearer <token>" \
   -H "Content-Type: application/json" \
   -d '{
@@ -113,7 +113,7 @@ curl -X POST "https://opencode.ai/inference/google/v1beta/models/gemini-4-argon:
 медіавходи.
 
 ```bash
-curl -X POST "https://opencode.ai/inference/systemone/v1/systemone" \
+curl -X POST "https://rossa.ai/inference/systemone/v1/systemone" \
   -H "Authorization: Bearer <token>" \
   -H "Content-Type: application/json" \
   -d '{
@@ -131,7 +131,7 @@ curl -X POST "https://opencode.ai/inference/systemone/v1/systemone" \
 [моделей ембедингів](/console/models#embedding-models) наведено всі моделі та їхні параметри.
 
 ```bash
-curl -X POST "https://opencode.ai/inference/openai/v1/embeddings" \
+curl -X POST "https://rossa.ai/inference/openai/v1/embeddings" \
   -H "Authorization: Bearer <token>" \
   -H "Content-Type: application/json" \
   -d '{
@@ -155,7 +155,7 @@ OpenAI і Anthropic та в `usageMetadata` для Gemini. Потоки пові
   "prompt_tokens": 1200,
   "completion_tokens": 300,
   "cost": 0.00412,
-  "opencode": {
+  "rossa": {
     "billing_source": "balance",
     "list_cost": 0.00412,
     "tokens": { "input": 1200, "output": 300, "reasoning": 120, "cache_read": 8000, "cache_write_5m": 0, "cache_write_1h": 0 }
@@ -166,11 +166,11 @@ OpenAI і Anthropic та в `usageMetadata` для Gemini. Потоки пові
 | Поле                      | Значення                                                                                                                     |
 | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
 | `cost`                    | Долари США, списані з вашого балансу. `0` для безкоштовних моделей і для використання [Go](/console/go) у межах його лімітів. Із власним ключем провайдера — оцінка того, скільки стягує ваш провайдер, якщо він не повідомляє власну суму. Відсутнє, коли модель не має ціни. |
-| `opencode.billing_source` | `free`, `balance`, `go`, `go-plus` або `byok` (власний ключ провайдера).                                                      |
-| `opencode.list_cost`      | Долари США за ціною моделі, включно з піковими годинами й ціноутворенням для довгого контексту.                               |
-| `opencode.estimated`      | `true`, коли `cost` — оцінка за ціною моделі, а не сума, яку стягнув OpenCode. Установлюється лише з власним ключем провайдера. |
-| `opencode.allowance`      | Лише Go: скільки запит зарахував до ваших [лімітів використання](/console/go#usage-limits) у доларах місячного ліміту тарифу. |
-| `opencode.tokens`         | Токени, за які нараховано плату. `input` не враховує токенів, прочитаних із кешу або записаних до нього; `output` включає `reasoning`. |
+| `rossa.billing_source` | `free`, `balance`, `go`, `go-plus` або `byok` (власний ключ провайдера).                                                      |
+| `rossa.list_cost`      | Долари США за ціною моделі, включно з піковими годинами й ціноутворенням для довгого контексту.                               |
+| `rossa.estimated`      | `true`, коли `cost` — оцінка за ціною моделі, а не сума, яку стягнув ROSSA. Установлюється лише з власним ключем провайдера. |
+| `rossa.allowance`      | Лише Go: скільки запит зарахував до ваших [лімітів використання](/console/go#usage-limits) у доларах місячного ліміту тарифу. |
+| `rossa.tokens`         | Токени, за які нараховано плату. `input` не враховує токенів, прочитаних із кешу або записаних до нього; `output` включає `reasoning`. |
 
 Генерація зображень повідомляє ті самі поля у відповіді, а в потоці — на кожному завершеному зображенні з поточною
 вартістю. Вартість стає відома, коли відповідь завершується, ще до оновлення вашого балансу чи використання Go. Якщо

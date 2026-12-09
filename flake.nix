@@ -1,5 +1,5 @@
 {
-  description = "OpenCode development flake";
+  description = "ROSSA development flake";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
@@ -38,11 +38,11 @@
             };
           in
           rec {
-            opencode = final.callPackage ./nix/opencode.nix {
+            rossa = final.callPackage ./nix/rossa.nix {
               inherit node_modules;
             };
-            opencode-desktop = final.callPackage ./nix/desktop.nix {
-              inherit opencode;
+            rossa-desktop = final.callPackage ./nix/desktop.nix {
+              inherit rossa;
             };
           };
       };
@@ -55,12 +55,12 @@
           };
         in
         rec {
-          default = opencode;
-          opencode = pkgs.callPackage ./nix/opencode.nix {
+          default = rossa;
+          rossa = pkgs.callPackage ./nix/rossa.nix {
             inherit node_modules;
           };
-          opencode-desktop = pkgs.callPackage ./nix/desktop.nix {
-            inherit opencode;
+          rossa-desktop = pkgs.callPackage ./nix/desktop.nix {
+            inherit rossa;
           };
           # Updater derivation with fakeHash - build fails and reveals correct hash
           node_modules_updater = node_modules.override {

@@ -1,6 +1,6 @@
-import type { VcsApi } from "@opencode/client/effect/api"
-import type { FileDiff } from "@opencode/schema/file-diff"
-import type { Vcs } from "@opencode/schema/vcs"
+import type { VcsApi } from "@rossa-agent/client/effect/api"
+import type { FileDiff } from "@rossa-agent/schema/file-diff"
+import type { Vcs } from "@rossa-agent/schema/vcs"
 import type { Effect } from "effect"
 import type { Transform } from "./registration.js"
 

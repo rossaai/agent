@@ -1,13 +1,13 @@
 import { describe, expect } from "bun:test"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { Config } from "@opencode/core/config"
-import { Environment } from "@opencode/core/environment/index"
-import { Workspace } from "@opencode/core/workspace"
-import { Document, Info } from "@opencode/schema/config"
+import { AppNodeBuilder } from "@rossa-agent/core/effect/app-node-builder"
+import { Config } from "@rossa-agent/core/config"
+import { Environment } from "@rossa-agent/core/environment/index"
+import { Workspace } from "@rossa-agent/core/workspace"
+import { Document, Info } from "@rossa-agent/schema/config"
 import { Effect, Layer, Stream } from "effect"
-import { SkillPlugin } from "@opencode/core/plugin/skill"
-import { Skill } from "@opencode/core/skill"
-import { Flag } from "@opencode/core/flag"
+import { SkillPlugin } from "@rossa-agent/core/plugin/skill"
+import { Skill } from "@rossa-agent/core/skill"
+import { Flag } from "@rossa-agent/core/flag"
 import { testEffect } from "../lib/effect"
 import { host } from "./host"
 
@@ -49,10 +49,10 @@ describe("SkillPlugin.Plugin", () => {
 
       expect(skills).toContainEqual(
         expect.objectContaining({
-          id: "opencode",
-          name: "OpenCode",
-          path: "skill://opencode/SKILL.md",
-          description: expect.stringContaining("any question about OpenCode itself"),
+          id: "rossa",
+          name: "ROSSA",
+          path: "skill://rossa/SKILL.md",
+          description: expect.stringContaining("any question about ROSSA itself"),
         }),
       )
       expect(skills).toContainEqual(
@@ -60,10 +60,10 @@ describe("SkillPlugin.Plugin", () => {
           id: "report",
           name: "Report",
           path: "skill://report/SKILL.md",
-          description: expect.stringContaining("opencode issue"),
+          description: expect.stringContaining("rossa issue"),
         }),
       )
-      expect(report?.content).toContain("- opencode version: 1.2.3")
+      expect(report?.content).toContain("- rossa version: 1.2.3")
       expect(report?.content).toContain("- install/channel: beta")
     }),
   )
@@ -91,7 +91,7 @@ describe("SkillPlugin.Plugin", () => {
     ),
   )
 
-  it.effect("leaves opencode:// fetch out of the opencode skill in a confined workspace environment", () =>
+  it.effect("leaves rossa:// fetch out of the rossa skill in a confined workspace environment", () =>
     Effect.gen(function* () {
       const skill = yield* Skill.Service
       yield* SkillPlugin.Plugin.effect(
@@ -103,13 +103,13 @@ describe("SkillPlugin.Plugin", () => {
         Effect.provide(Flag.testLayer([], { app: { channel: "local" } })),
         Effect.provide(sandboxEnvironment),
       )
-      const opencode = (yield* skill.list()).find((item) => item.id === "opencode")
-      expect(opencode?.content).toBe(SkillPlugin.OpencodeContent)
-      expect(opencode?.content).not.toContain("opencode://")
+      const rossa = (yield* skill.list()).find((item) => item.id === "rossa")
+      expect(rossa?.content).toBe(SkillPlugin.RossaContent)
+      expect(rossa?.content).not.toContain("rossa://")
     }),
   )
 
-  it.effect("advertises opencode:// fetch in the opencode skill on the server's own environment", () =>
+  it.effect("advertises rossa:// fetch in the rossa skill on the server's own environment", () =>
     Effect.gen(function* () {
       const skill = yield* Skill.Service
       yield* SkillPlugin.Plugin.effect(
@@ -121,8 +121,8 @@ describe("SkillPlugin.Plugin", () => {
         Effect.provide(Flag.testLayer([], { app: { channel: "local" } })),
         Effect.provide(localEnvironment),
       )
-      const opencode = (yield* skill.list()).find((item) => item.id === "opencode")
-      expect(opencode?.content).toContain("opencode://")
+      const rossa = (yield* skill.list()).find((item) => item.id === "rossa")
+      expect(rossa?.content).toContain("rossa://")
     }),
   )
 })

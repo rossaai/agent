@@ -63,7 +63,7 @@
     Code face .................... OpenMono
     Built on ....... Iosevka, Belleve Invis
     Font license .............. SIL OFL 1.1
-    opencode.try() ................ Text.js
+    rossa.try() ................ Text.js
     Data ............... GitHub, models.dev
 
 
@@ -74,7 +74,7 @@
      the open source projects we build on
 
 
-            opencode.ai/contribute
+            rossa.ai/contribute
 
          last updated 18 November 2026
 

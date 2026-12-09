@@ -1,10 +1,10 @@
 import { describe, expect } from "bun:test"
 import { Deferred, Effect, Exit, Fiber } from "effect"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Bus } from "@opencode/core/bus"
-import { Form } from "@opencode/core/form"
-import { SessionSchema } from "@opencode/core/session/schema"
+import { AppNodeBuilder } from "@rossa-agent/core/effect/app-node-builder"
+import { LayerNode } from "@rossa-agent/util/effect/layer-node"
+import { Bus } from "@rossa-agent/core/bus"
+import { Form } from "@rossa-agent/core/form"
+import { SessionSchema } from "@rossa-agent/core/session/schema"
 import { testEffect } from "./lib/effect"
 
 const forms = AppNodeBuilder.build(LayerNode.group([Bus.node, Form.node]))

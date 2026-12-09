@@ -3,11 +3,11 @@ title: "Inference API"
 description: "OpenAI, Anthropic ve Gemini uyumlu modelleri tek bir kimlik doğrulama başlığıyla Console'un inference hizmeti üzerinden çağırın."
 ---
 
-Console'un inference hizmeti, OpenAI, Anthropic ve Gemini uyumlu API'leri `https://opencode.ai/inference` adresinde sunar.
+Console'un inference hizmeti, OpenAI, Anthropic ve Gemini uyumlu API'leri `https://rossa.ai/inference` adresinde sunar.
 Modelin API ailesine uygun endpoint'e bir JSON `POST` isteği gönderin.
 
 ```bash
-curl -X POST "https://opencode.ai/inference/openai/v1/chat/completions" \
+curl -X POST "https://rossa.ai/inference/openai/v1/chat/completions" \
   -H "Authorization: Bearer <token>" \
   -H "Content-Type: application/json" \
   -d '{
@@ -18,7 +18,7 @@ curl -X POST "https://opencode.ai/inference/openai/v1/chat/completions" \
 
 ## Kimlik doğrulama
 
-`<token>` yerine bir [kişisel API anahtarı](/console/api#personal-api-keys) veya [hizmet hesabı anahtarı](/console/api#service-accounts) girin. Her iki anahtarı da [Console'da](https://opencode.ai/console) oluşturabilirsiniz. Bu başlık ücretli modeller için zorunludur. Ücretsiz sohbet modelleri yalnızca OpenCode içinden kullanılabilir; diğer istemciler API anahtarıyla bile HTTP `403` alır.
+`<token>` yerine bir [kişisel API anahtarı](/console/api#personal-api-keys) veya [hizmet hesabı anahtarı](/console/api#service-accounts) girin. Her iki anahtarı da [Console'da](https://rossa.ai/console) oluşturabilirsiniz. Bu başlık ücretli modeller için zorunludur. Ücretsiz sohbet modelleri yalnızca ROSSA içinden kullanılabilir; diğer istemciler API anahtarıyla bile HTTP `403` alır.
 Diğer istemcilerden ücretli modeller veya bir [Go](/console/go) aboneliği kullanın.
 
 ```text
@@ -40,7 +40,7 @@ Authorization: Bearer <token>
 Her model bir API ailesi üzerinden sunulur. [Model endpoint'leri](/console/models#endpoints) tablosuna bakın veya güncel listeyi API'den alın:
 
 ```bash
-curl https://opencode.ai/inference/v1/models
+curl https://rossa.ai/inference/v1/models
 ```
 
 [Model listesi API'si](/console/api/models) yanıttaki her alanı ve bağladığınız sağlayıcıları içeren Console listesini
@@ -51,7 +51,7 @@ açıklar.
 `kimi-k3`, `glm-5.3`, `minimax-m3` gibi açık modeller ve ücretsiz modeller Chat Completions API'sini kullanır.
 
 ```bash
-curl -X POST "https://opencode.ai/inference/openai/v1/chat/completions" \
+curl -X POST "https://rossa.ai/inference/openai/v1/chat/completions" \
   -H "Authorization: Bearer <token>" \
   -H "Content-Type: application/json" \
   -d '{
@@ -65,7 +65,7 @@ curl -X POST "https://opencode.ai/inference/openai/v1/chat/completions" \
 GPT modelleri Responses API'sini kullanır.
 
 ```bash
-curl -X POST "https://opencode.ai/inference/openai/v1/responses" \
+curl -X POST "https://rossa.ai/inference/openai/v1/responses" \
   -H "Authorization: Bearer <token>" \
   -H "Content-Type: application/json" \
   -d '{
@@ -79,7 +79,7 @@ curl -X POST "https://opencode.ai/inference/openai/v1/responses" \
 Claude ve Qwen modelleri Messages API'sini kullanır. `max_tokens` zorunludur.
 
 ```bash
-curl -X POST "https://opencode.ai/inference/anthropic/v1/messages" \
+curl -X POST "https://rossa.ai/inference/anthropic/v1/messages" \
   -H "Authorization: Bearer <token>" \
   -H "Content-Type: application/json" \
   -d '{
@@ -94,7 +94,7 @@ curl -X POST "https://opencode.ai/inference/anthropic/v1/messages" \
 Gemini modellerinde model adı ve yöntem, istek yolunun parçasıdır. Yanıtı akış olarak almak için `:generateContent` yerine `:streamGenerateContent` kullanın.
 
 ```bash
-curl -X POST "https://opencode.ai/inference/google/v1beta/models/gemini-4-argon:generateContent" \
+curl -X POST "https://rossa.ai/inference/google/v1beta/models/gemini-4-argon:generateContent" \
   -H "Authorization: Bearer <token>" \
   -H "Content-Type: application/json" \
   -d '{
@@ -108,7 +108,7 @@ curl -X POST "https://opencode.ai/inference/google/v1beta/models/gemini-4-argon:
 tipli soruları yanıtlar. Soru türleri ve medya girdileri için [karar modellerine](/console/models#jev) bakın.
 
 ```bash
-curl -X POST "https://opencode.ai/inference/systemone/v1/systemone" \
+curl -X POST "https://rossa.ai/inference/systemone/v1/systemone" \
   -H "Authorization: Bearer <token>" \
   -H "Content-Type: application/json" \
   -d '{
@@ -126,7 +126,7 @@ Aynı modeller OpenAI'nin Decisions biçimini `/inference/openai/v1/decisions` a
 seçenekler için [gömme modellerine](/console/models#embedding-models) bakın.
 
 ```bash
-curl -X POST "https://opencode.ai/inference/openai/v1/embeddings" \
+curl -X POST "https://rossa.ai/inference/openai/v1/embeddings" \
   -H "Authorization: Bearer <token>" \
   -H "Content-Type: application/json" \
   -d '{
@@ -149,7 +149,7 @@ Gemini için son parça.
   "prompt_tokens": 1200,
   "completion_tokens": 300,
   "cost": 0.00412,
-  "opencode": {
+  "rossa": {
     "billing_source": "balance",
     "list_cost": 0.00412,
     "tokens": { "input": 1200, "output": 300, "reasoning": 120, "cache_read": 8000, "cache_write_5m": 0, "cache_write_1h": 0 }
@@ -160,11 +160,11 @@ Gemini için son parça.
 | Alan                      | Anlamı                                                                                                                       |
 | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
 | `cost`                    | Bakiyenizden tahsil edilen ABD doları. Ücretsiz modellerde ve [Go](/console/go) kullanımında limitleri içinde `0`. Kendi sağlayıcı anahtarınızla, sağlayıcınızın kendi tutarını bildirmediği sürece onun ücretlendireceği tahmini tutar; modelin fiyatı yoksa bulunmaz. |
-| `opencode.billing_source` | `free`, `balance`, `go`, `go-plus` veya `byok` (kendi sağlayıcı anahtarınız).                                              |
-| `opencode.list_cost`      | Modelin fiyatından ABD doları, yoğun saatler ve uzun bağlam fiyatlandırması dahil.                                           |
-| `opencode.estimated`      | `cost` OpenCode'un tahsil ettiği bir tutar değil modelin fiyatından bir tahmin olduğunda `true`. Yalnızca kendi sağlayıcı anahtarınızla ayarlanır. |
-| `opencode.allowance`      | Yalnızca Go: isteğin [kullanım limitlerinize](/console/go#usage-limits) ne kadar sayıldığı, planın aylık limitinin doları cinsinden. |
-| `opencode.tokens`         | Faturalandırıldığınız token'lar. `input` önbellek okumalarını ve yazmalarını içermez; `output` `reasoning` içerir.            |
+| `rossa.billing_source` | `free`, `balance`, `go`, `go-plus` veya `byok` (kendi sağlayıcı anahtarınız).                                              |
+| `rossa.list_cost`      | Modelin fiyatından ABD doları, yoğun saatler ve uzun bağlam fiyatlandırması dahil.                                           |
+| `rossa.estimated`      | `cost` ROSSA'un tahsil ettiği bir tutar değil modelin fiyatından bir tahmin olduğunda `true`. Yalnızca kendi sağlayıcı anahtarınızla ayarlanır. |
+| `rossa.allowance`      | Yalnızca Go: isteğin [kullanım limitlerinize](/console/go#usage-limits) ne kadar sayıldığı, planın aylık limitinin doları cinsinden. |
+| `rossa.tokens`         | Faturalandırıldığınız token'lar. `input` önbellek okumalarını ve yazmalarını içermez; `output` `reasoning` içerir.            |
 
 Görsel oluşturma aynı alanları yanıtta ve bir akışın tamamlanan her görselinde o ana kadarki maliyetle bildirir. Maliyet,
 bakiyeniz veya Go kullanımınız güncellenmeden önce yanıt bittiğinde bilinir. Bir istek sırasında bakiyeniz veya Go

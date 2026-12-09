@@ -1,9 +1,9 @@
 ---
 title: "Enterprise"
-description: "Kontroller hvilke modeller, leverandører og integrasjoner folk i organisasjonen kan bruke i OpenCode."
+description: "Kontroller hvilke modeller, leverandører og integrasjoner folk i organisasjonen kan bruke i ROSSA."
 ---
 
-Bruk [policyer](/policies) for å kontrollere hva OpenCode kan bruke på organisasjonens maskiner. Legg dem i administrert
+Bruk [policyer](/policies) for å kontrollere hva ROSSA kan bruke på organisasjonens maskiner. Legg dem i administrert
 konfigurasjon, slik at brukere og prosjekter ikke kan endre dem.
 
 ## Rull ut
@@ -12,17 +12,17 @@ Legg policyene i systemkonfigurasjonsfilen:
 
 | Plattform | Fil                                                  |
 | -------- | ----------------------------------------------------- |
-| macOS    | `/Library/Application Support/opencode/opencode.json` |
-| Linux    | `/etc/opencode/opencode.json`                         |
-| Windows  | `%ProgramData%\opencode\opencode.json`                |
+| macOS    | `/Library/Application Support/rossa-agent/agent.json` |
+| Linux    | `/etc/rossa-agent/agent.json`                         |
+| Windows  | `%ProgramData%\rossa\agent.json`                |
 
-På macOS kan du også rulle dem ut med MDM som administrerte innstillinger for domenet `ai.opencode.managed`. Se
+På macOS kan du også rulle dem ut med MDM som administrerte innstillinger for domenet `ai.rossa.managed`. Se
 [konfigurasjonsplasseringer](/config#locations).
 
-```jsonc title="/etc/opencode/opencode.json"
+```jsonc title="/etc/rossa-agent/agent.json"
 {
-  "$schema": "https://opencode.ai/config.json",
-  "policies": [{ "action": "integration.use", "resource": "opencode", "effect": "deny" }],
+  "$schema": "https://rossa.ai/config.json",
+  "policies": [{ "action": "integration.use", "resource": "rossa", "effect": "deny" }],
 }
 ```
 
@@ -35,18 +35,18 @@ Blokker gratisnivået for bruk uten innlogging. Alt annet fungerer fortsatt, og 
 
 ```jsonc
 {
-  "policies": [{ "action": "integration.use", "resource": "opencode", "effect": "deny" }],
+  "policies": [{ "action": "integration.use", "resource": "rossa", "effect": "deny" }],
 }
 ```
 
-Gratisnivået er `opencode`-integrasjonen uten konto. Console-kontoer med innlogging identifiseres som `opencode#<account>`,
+Gratisnivået er `agent`-integrasjonen uten konto. Console-kontoer med innlogging identifiseres som `rossa#<account>`,
 så regelen påvirker dem ikke.
 
 Et Console-arbeidsområde kan også tilby gratis modeller. Slik blokkerer du dem:
 
 - I ditt eget arbeidsområde slår du av **Free models** på Models-fanen i Console. Se
-  [OpenCode-modeller](/console/providers#opencode-models).
-- For å skjule gratis modeller i alle kontoer, angi `OPENCODE_DISABLE_FREE_MODELS=1` på OpenCode-tjenesten. Se
+  [ROSSA-modeller](/console/providers#rossa-models).
+- For å skjule gratis modeller i alle kontoer, angi `ROSSA_AGENT_DISABLE_FREE_MODELS=1` på ROSSA-tjenesten. Se
   [gratis modeller](/models#free-models).
 
 ## Krev Console-arbeidsområdet ditt
@@ -57,16 +57,16 @@ Tillat bare organisasjonens Console-arbeidsområde. Ingenting annet kan kobles t
 {
   "policies": [
     { "action": "integration.connect", "resource": "*", "effect": "deny" },
-    { "action": "integration.connect", "resource": "opencode", "effect": "allow" },
+    { "action": "integration.connect", "resource": "rossa", "effect": "allow" },
     { "action": "integration.use", "resource": "*", "effect": "deny" },
-    { "action": "integration.use", "resource": "opencode#org_01M3CAP8H43Z49CER6NT0Y3ZF1", "effect": "allow" },
+    { "action": "integration.use", "resource": "rossa#org_01M3CAP8H43Z49CER6NT0Y3ZF1", "effect": "allow" },
   ],
 }
 ```
 
-- `/connect` lister bare OpenCode Console, slik at folk kan logge inn.
+- `/connect` lister bare ROSSA Console, slik at folk kan logge inn.
 - Bare arbeidsområdet ditt virker. Gratisnivået, personlige Console-kontoer, andre organisasjoner, API-nøkler fra miljøvariabler
-  og leverandører fra `opencode.json` blokkeres.
+  og leverandører fra `agent.json` blokkeres.
 - Arbeidsområdets modeller, MCP-servere og nettsøk virker. Endre dem i Console uten å rulle ut policyen på nytt.
 
 Erstatt `org_01M3CAP8H43Z49CER6NT0Y3ZF1` med organisasjons-ID-en til arbeidsområdet ditt. For å blokkere gratis modeller i arbeidsområdet
@@ -80,7 +80,7 @@ Nekt alle leverandører, og tillat deretter de du godkjenner. Dette eksempelet t
 {
   "providers": {
     "company-ai": {
-      "package": "@opencode/ai/providers/openai-compatible",
+      "package": "@rossa-agent/ai/providers/openai-compatible",
       "settings": { "baseURL": "https://ai.company.example/v1" },
     },
   },

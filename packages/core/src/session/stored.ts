@@ -1,10 +1,10 @@
 export * as SessionStored from "./stored.js"
 
 import { Schema } from "effect"
-import { FileAttachment, MediaRef } from "@opencode/schema/prompt"
-import { optional } from "@opencode/schema/schema"
-import { SessionInbox } from "@opencode/schema/session-inbox"
-import { Tool } from "@opencode/schema/tool"
+import { FileAttachment, MediaRef } from "@rossa-agent/schema/prompt"
+import { optional } from "@rossa-agent/schema/schema"
+import { SessionInbox } from "@rossa-agent/schema/session-inbox"
+import { Tool } from "@rossa-agent/schema/tool"
 import { SessionMessage } from "./message.js"
 
 /**

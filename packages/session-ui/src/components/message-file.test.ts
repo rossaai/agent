@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import type { PromptFileAttachment } from "@opencode/client/promise"
+import type { PromptFileAttachment } from "@rossa-agent/client/promise"
 import { attached, deduplicateAttached, typeLabel } from "./message-file"
 
 function file(source: PromptFileAttachment["source"], mention = false): PromptFileAttachment {

@@ -1,9 +1,9 @@
 ---
 title: "Enterprise"
-description: "Керуйте тим, які моделі, провайдери й інтеграції люди у вашій організації можуть використовувати в OpenCode."
+description: "Керуйте тим, які моделі, провайдери й інтеграції люди у вашій організації можуть використовувати в ROSSA."
 ---
 
-Використовуйте [політики](/policies), щоб керувати тим, що OpenCode може використовувати на машинах вашої
+Використовуйте [політики](/policies), щоб керувати тим, що ROSSA може використовувати на машинах вашої
 організації. Розміщуйте їх у керованій конфігурації, щоб користувачі й проєкти не могли їх змінити.
 
 ## Розгортання
@@ -12,17 +12,17 @@ description: "Керуйте тим, які моделі, провайдери �
 
 | Платформа | Файл                                                  |
 | -------- | ----------------------------------------------------- |
-| macOS    | `/Library/Application Support/opencode/opencode.json` |
-| Linux    | `/etc/opencode/opencode.json`                         |
-| Windows  | `%ProgramData%\opencode\opencode.json`                |
+| macOS    | `/Library/Application Support/rossa-agent/agent.json` |
+| Linux    | `/etc/rossa-agent/agent.json`                         |
+| Windows  | `%ProgramData%\rossa\agent.json`                |
 
-На macOS їх також можна розгорнути через MDM як керовані налаштування для домену `ai.opencode.managed`. Дивіться
+На macOS їх також можна розгорнути через MDM як керовані налаштування для домену `ai.rossa.managed`. Дивіться
 [розташування конфігурації](/config#locations).
 
-```jsonc title="/etc/opencode/opencode.json"
+```jsonc title="/etc/rossa-agent/agent.json"
 {
-  "$schema": "https://opencode.ai/config.json",
-  "policies": [{ "action": "integration.use", "resource": "opencode", "effect": "deny" }],
+  "$schema": "https://rossa.ai/config.json",
+  "policies": [{ "action": "integration.use", "resource": "rossa", "effect": "deny" }],
 }
 ```
 
@@ -36,19 +36,19 @@ description: "Керуйте тим, які моделі, провайдери �
 
 ```jsonc
 {
-  "policies": [{ "action": "integration.use", "resource": "opencode", "effect": "deny" }],
+  "policies": [{ "action": "integration.use", "resource": "rossa", "effect": "deny" }],
 }
 ```
 
-Безкоштовний тариф — це інтеграція `opencode` без облікового запису. Облікові записи Console зі входом мають вигляд
-`opencode#<account>`, тому це правило їх не стосується.
+Безкоштовний тариф — це інтеграція `agent` без облікового запису. Облікові записи Console зі входом мають вигляд
+`rossa#<account>`, тому це правило їх не стосується.
 
 Робочий простір Console також може пропонувати безкоштовні моделі. Щоб заблокувати їх:
 
 - У своєму робочому просторі вимкніть **Free models** на вкладці Models у Console. Дивіться
-  [Моделі OpenCode](/console/providers#opencode-models).
-- Щоб приховати безкоштовні моделі в кожному обліковому записі, задайте `OPENCODE_DISABLE_FREE_MODELS=1` у службі
-  OpenCode. Дивіться [безкоштовні моделі](/models#free-models).
+  [Моделі ROSSA](/console/providers#rossa-models).
+- Щоб приховати безкоштовні моделі в кожному обліковому записі, задайте `ROSSA_AGENT_DISABLE_FREE_MODELS=1` у службі
+  ROSSA. Дивіться [безкоштовні моделі](/models#free-models).
 
 ## Доступ лише до робочого простору вашої організації в Console
 
@@ -58,16 +58,16 @@ description: "Керуйте тим, які моделі, провайдери �
 {
   "policies": [
     { "action": "integration.connect", "resource": "*", "effect": "deny" },
-    { "action": "integration.connect", "resource": "opencode", "effect": "allow" },
+    { "action": "integration.connect", "resource": "rossa", "effect": "allow" },
     { "action": "integration.use", "resource": "*", "effect": "deny" },
-    { "action": "integration.use", "resource": "opencode#org_01M3CAP8H43Z49CER6NT0Y3ZF1", "effect": "allow" },
+    { "action": "integration.use", "resource": "rossa#org_01M3CAP8H43Z49CER6NT0Y3ZF1", "effect": "allow" },
   ],
 }
 ```
 
-- `/connect` показує лише OpenCode Console, щоб люди могли увійти.
+- `/connect` показує лише ROSSA Console, щоб люди могли увійти.
 - Працює лише ваш робочий простір. Безкоштовний тариф, особисті облікові записи Console, інші організації, API-ключі
-  зі змінних середовища й провайдери з `opencode.json` заблоковані.
+  зі змінних середовища й провайдери з `agent.json` заблоковані.
 - Моделі, MCP-сервери й вебпошук вашого робочого простору працюють. Змінюйте їх у Console без повторного розгортання
   політики.
 
@@ -83,7 +83,7 @@ OpenAI.
 {
   "providers": {
     "company-ai": {
-      "package": "@opencode/ai/providers/openai-compatible",
+      "package": "@rossa-agent/ai/providers/openai-compatible",
       "settings": { "baseURL": "https://ai.company.example/v1" },
     },
   },

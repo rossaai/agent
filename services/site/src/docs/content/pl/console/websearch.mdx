@@ -1,38 +1,38 @@
 ---
 title: "Wyszukiwanie w internecie w Console"
-description: "Hostowane wyszukiwanie w internecie dla OpenCode przez Console."
+description: "Hostowane wyszukiwanie w internecie dla ROSSA przez Console."
 ---
 
-Console udostępnia hostowane wyszukiwanie w internecie podłączonym użytkownikom OpenCode. Właściciel lub administrator
+Console udostępnia hostowane wyszukiwanie w internecie podłączonym użytkownikom ROSSA. Właściciel lub administrator
 obszaru roboczego włącza je raz dla całego obszaru, bez przekazywania członkom osobnego klucza dostawcy wyszukiwania.
 
 Każde udane wyszukiwanie kosztuje **$0.01**. Opłatę pobieramy z salda obszaru roboczego i wliczamy ją do limitu wydatków członka.
 
 ## Włączanie
 
-1. Zaloguj się do [Console](https://opencode.ai/console) jako właściciel lub administrator obszaru roboczego.
+1. Zaloguj się do [Console](https://rossa.ai/console) jako właściciel lub administrator obszaru roboczego.
 2. Otwórz **Integrations** i kliknij **Set up** przy **Hosted Web Search**.
 3. Kliknij **Enable**.
 
-Następnie każdy członek podłącza OpenCode do obszaru roboczego poleceniem `/connect`.
+Następnie każdy członek podłącza ROSSA do obszaru roboczego poleceniem `/connect`.
 
 ```text
 /connect
 ```
 
-Konfiguracja obszaru roboczego wybiera **OpenCode Web Search** jako domyślnego dostawcę. Członkowie nie muszą ustawiać
+Konfiguracja obszaru roboczego wybiera **ROSSA Web Search** jako domyślnego dostawcę. Członkowie nie muszą ustawiać
 `websearch.provider` ani dodawać klucza API dostawcy. Członek, który ustawi własne `websearch.provider`, zachowuje ten wybór.
 
 ## Wyszukiwanie
 
-Poproś OpenCode o aktualne informacje w prompcie. Wyszukiwania są uruchamiane z OpenCode, a nie z interaktywnej strony
+Poproś ROSSA o aktualne informacje w prompcie. Wyszukiwania są uruchamiane z ROSSA, a nie z interaktywnej strony
 w Console.
 
 ```text
 Find the latest Bun release and summarize the changes with source links.
 ```
 
-Hostowany dostawca przeszukuje publiczny internet i zwraca do ośmiu wyników. OpenCode używa ich, aby odpowiedzieć
+Hostowany dostawca przeszukuje publiczny internet i zwraca do ośmiu wyników. ROSSA używa ich, aby odpowiedzieć
 na prompt i podać źródła.
 
 Zobacz [przewodnik po wyszukiwaniu w internecie](/websearch), aby skonfigurować uprawnienia lub wyłączyć narzędzie.

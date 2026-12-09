@@ -1,12 +1,12 @@
 ---
 title: "Effect SDK"
-description: "@opencode/sdk/effect で Effect プログラム内に OpenCode をホストします。Effect ネイティブの組み込み SDK です。"
+description: "@rossa-agent/sdk/effect で Effect プログラム内に ROSSA をホストします。Effect ネイティブの組み込み SDK です。"
 ---
 
-`@opencode/sdk/effect` は Effect ネイティブの組み込み SDK です。操作は型付きの Effect と Stream を返し、所有する Scope を閉じると、ルーター、Location サービス、ファイバー、プラグイン登録が解放されます。
+`@rossa-agent/sdk/effect` は Effect ネイティブの組み込み SDK です。操作は型付きの Effect と Stream を返し、所有する Scope を閉じると、ルーター、Location サービス、ファイバー、プラグイン登録が解放されます。
 
 ```sh
-bun add @opencode/sdk effect@4.0.1
+bun add @rossa-agent/sdk effect@4.0.1
 ```
 
 ## ホストを作成する
@@ -14,16 +14,16 @@ bun add @opencode/sdk effect@4.0.1
 `Effect.scoped` の中でホストを作成し、生成された API グループまたは `sessions` エイリアスを使用します。
 
 ```ts
-import { AbsolutePath, Location, OpenCode } from "@opencode/sdk/effect"
+import { AbsolutePath, Location, ROSSA } from "@rossa-agent/sdk/effect"
 import { Effect } from "effect"
 
 const program = Effect.scoped(
   Effect.gen(function* () {
-    const opencode = yield* OpenCode.create()
-    const session = yield* opencode.sessions.create({
+    const rossa = yield* ROSSA.create()
+    const session = yield* rossa.sessions.create({
       location: Location.Ref.make({ directory: AbsolutePath.make("/workspace") }),
     })
-    yield* opencode.sessions.prompt({
+    yield* rossa.sessions.prompt({
       sessionID: session.id,
       text: "Review the current changes",
     })
@@ -34,11 +34,11 @@ const program = Effect.scoped(
 const session = await Effect.runPromise(program)
 ```
 
-組み込みホストは、`@opencode/client/effect` と同じスキーマ値、宣言されたエラー、リクエストオプション、Stream を使用します。
+組み込みホストは、`@rossa-agent/client/effect` と同じスキーマ値、宣言されたエラー、リクエストオプション、Stream を使用します。
 
 ```ts
-const info = yield* opencode.server.info()
-const sessions = yield* opencode.sessions.list()
+const info = yield* rossa.server.info()
+const sessions = yield* rossa.sessions.list()
 ```
 
 ## イベントのストリーミング
@@ -48,18 +48,18 @@ const sessions = yield* opencode.sessions.list()
 ```ts
 import { Effect, Stream } from "effect"
 
-yield* opencode.events.subscribe().pipe(
-  Stream.runForEach((event) => Effect.logInfo("OpenCode event", { type: event.type })),
+yield* rossa.events.subscribe().pipe(
+  Stream.runForEach((event) => Effect.logInfo("ROSSA event", { type: event.type })),
   Effect.forkScoped,
 )
 ```
 
 ## カスタマイズ
 
-Effect プラグインを登録して OpenCode のインスタンスをカスタマイズします。組み込みホストを使って、エージェント、モデル、ツール、その他の動作をカスタマイズします。
+Effect プラグインを登録して ROSSA のインスタンスをカスタマイズします。組み込みホストを使って、エージェント、モデル、ツール、その他の動作をカスタマイズします。
 
 ```ts
-import { Plugin } from "@opencode/plugin/effect"
+import { Plugin } from "@rossa-agent/plugin/effect"
 import { Effect } from "effect"
 
 const plugin = Plugin.define({
@@ -75,23 +75,23 @@ const plugin = Plugin.define({
     }),
 })
 
-yield* opencode.plugin(plugin)
+yield* rossa.plugin(plugin)
 ```
 
 プラグインのフック、transform、ツール、完全なプラグインコンテキストについては [Effect プラグインの完全なドキュメント](/build/plugins/effect)を参照してください。
 
 ## Layer
 
-組み込みホストをアプリケーションのサービスにする場合は `OpenCode.layer()` を使用します。
+組み込みホストをアプリケーションのサービスにする場合は `ROSSA.layer()` を使用します。
 
 ```ts
-import { OpenCode } from "@opencode/sdk/effect"
+import { ROSSA } from "@rossa-agent/sdk/effect"
 import { Effect } from "effect"
 
 const program = Effect.gen(function* () {
-  const opencode = yield* OpenCode.Service
-  return yield* opencode.server.info()
+  const rossa = yield* ROSSA.Service
+  return yield* rossa.server.info()
 })
 
-const health = await Effect.runPromise(program.pipe(Effect.provide(OpenCode.layer())))
+const health = await Effect.runPromise(program.pipe(Effect.provide(ROSSA.layer())))
 ```

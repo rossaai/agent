@@ -2,12 +2,12 @@
 
 use std::collections::{HashMap, HashSet};
 
-use opencode_api::generated::{ModelInfo, ModelInfoStatus, ProviderInfo};
-use opencode_api::js::locale_compare;
-use opencode_local::model_pref::Model;
-use opencode_ui::fuzzy;
-use opencode_ui::keymap::Slash;
-use opencode_ui::select::{ActionRun, SelectAction};
+use rossa_api::generated::{ModelInfo, ModelInfoStatus, ProviderInfo};
+use rossa_api::js::locale_compare;
+use rossa_local::model_pref::Model;
+use rossa_ui::fuzzy;
+use rossa_ui::keymap::Slash;
+use rossa_ui::select::{ActionRun, SelectAction};
 
 use crate::local::{Local, ModelIndex};
 use crate::prelude::*;
@@ -76,14 +76,14 @@ struct Catalog {
     marker: Color,
 }
 
-/// `sortModelOptions`: OpenCode Go, then OpenCode, then by provider name, free models first; stable otherwise.
+/// `sortModelOptions`: ROSSA Go, then ROSSA, then by provider name, free models first; stable otherwise.
 fn sort_rows<R: std::borrow::Borrow<Row>>(rows: &mut [R], grouped: bool) {
     rows.sort_by(|a, b| {
         let (a, b) = (a.borrow(), b.borrow());
         let provider = if grouped {
-            (b.provider_id() == "opencode-go")
-                .cmp(&(a.provider_id() == "opencode-go"))
-                .then((b.provider_id() == "opencode").cmp(&(a.provider_id() == "opencode")))
+            (b.provider_id() == "rossa-go")
+                .cmp(&(a.provider_id() == "rossa-go"))
+                .then((b.provider_id() == "rossa").cmp(&(a.provider_id() == "rossa")))
         } else {
             std::cmp::Ordering::Equal
         };
@@ -96,8 +96,8 @@ fn sort_rows<R: std::borrow::Borrow<Row>>(rows: &mut [R], grouped: bool) {
 /// The provider order of the `model-picker` experiment, copied from the desktop app's `popularProviders`
 /// (`packages/app/src/providers/catalog/order.ts`); other providers follow by name.
 const POPULAR_PROVIDERS: &[&str] = &[
-    "opencode-go",
-    "opencode",
+    "rossa-go",
+    "rossa",
     "google-ai-plan",
     "openai",
     "anthropic",
@@ -154,7 +154,7 @@ fn open(local: &Rc<Local>, integration: Option<String>, filter: String) {
     );
 }
 
-fn build(cx: &Rc<opencode_ui::dialog::DialogCx>, local: &Rc<Local>, integration: Option<String>, filter: &str) -> View {
+fn build(cx: &Rc<rossa_ui::dialog::DialogCx>, local: &Rc<Local>, integration: Option<String>, filter: &str) -> View {
     // Favoriting does not reorder the list until the dialog is reopened, which a build in a new theme is not.
     let favorites = Rc::new(local.favorite());
     let saved = favorites.clone();
@@ -313,9 +313,9 @@ impl Catalog {
             recents.iter().filter(|item| !favorites_set.contains(&key(item))).cloned().collect();
         let recent_options = section(&recent_items, "Recent");
 
-        // OpenCode's own free models get their own group at the end of the list instead of joining "OpenCode".
+        // ROSSA's own free models get their own group at the end of the list instead of joining "ROSSA".
         let free_group =
-            |model: &ModelInfo| integration.is_none() && model.provider_id.0 == "opencode" && is_free(model);
+            |model: &ModelInfo| integration.is_none() && model.provider_id.0 == "rossa" && is_free(model);
         let mut rows: Vec<Row> = index
             .map(ModelIndex::models)
             .unwrap_or_default()
@@ -605,8 +605,8 @@ fn facts(model: &ModelInfo) -> String {
     // Release dates are days, so the month is read in UTC.
     let released = model.time.released as i64;
     let month = (released > 0).then(|| {
-        let date = opencode_util::time::Date::from_days(released.div_euclid(86_400_000));
-        format!("{} {}", opencode_util::time::MONTHS[date.month as usize - 1], date.year)
+        let date = rossa_util::time::Date::from_days(released.div_euclid(86_400_000));
+        format!("{} {}", rossa_util::time::MONTHS[date.month as usize - 1], date.year)
     });
     let tag = match model.status {
         ModelInfoStatus::Beta => Some("beta".to_owned()),

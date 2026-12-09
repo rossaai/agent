@@ -1,13 +1,13 @@
 ---
 title: "Tworzenie pluginów"
-description: "Zbuduj plugin OpenCode: jeden pakiet z częścią serwerową, częścią TUI, częścią GUI lub dowolną kombinacją."
+description: "Zbuduj plugin ROSSA: jeden pakiet z częścią serwerową, częścią TUI, częścią GUI lub dowolną kombinacją."
 ---
 
-Pluginy zmieniają zachowanie OpenCode i dodają nowe funkcje. Plugin to jeden pakiet z częścią serwerową, częścią TUI,
+Pluginy zmieniają zachowanie ROSSA i dodają nowe funkcje. Plugin to jeden pakiet z częścią serwerową, częścią TUI,
 częścią GUI lub dowolną kombinacją.
 
-```ts title=".opencode/plugins/example/index.ts"
-import { Plugin } from "@opencode/plugin"
+```ts title=".rossa-agent/plugins/example/index.ts"
+import { Plugin } from "@rossa-agent/plugin"
 
 export default Plugin.define({
   id: "example",
@@ -17,16 +17,16 @@ export default Plugin.define({
 })
 ```
 
-Migrujesz istniejący plugin OpenCode 1? Postępuj zgodnie z
+Migrujesz istniejący plugin ROSSA 1? Postępuj zgodnie z
 [przewodnikiem migracji pluginów V1](/build/plugins/migrate-v1).
 
 ## Części
 
-Każda część to eksport pakietu. SDK każdej części pochodzi z jednej zależności `@opencode/plugin`.
+Każda część to eksport pakietu. SDK każdej części pochodzi z jednej zależności `@rossa-agent/plugin`.
 
 ```json title="package.json"
 {
-  "name": "opencode-acme-plugin",
+  "name": "rossa-acme-plugin",
   "version": "1.0.0",
   "type": "module",
   "exports": {
@@ -37,17 +37,17 @@ Każda część to eksport pakietu. SDK każdej części pochodzi z jednej zale�
   },
   "files": ["src", "dist"],
   "dependencies": {
-    "@opencode/plugin": "latest"
+    "@rossa-agent/plugin": "latest"
   }
 }
 ```
 
-- **Serwer** (`.` lub `./server`) działa w serwerze OpenCode z `@opencode/plugin`. Dodaje narzędzia, hooki, integracje,
+- **Serwer** (`.` lub `./server`) działa w serwerze ROSSA z `@rossa-agent/plugin`. Dodaje narzędzia, hooki, integracje,
   polecenia i agentów. Zobacz [Serwer](/build/plugins/server) lub [Pluginy Effect](/build/plugins/effect), aby poznać
   API Effect.
-- **TUI** (`./tui`) działa w interfejsie terminalowym z `@opencode/plugin/tui`. Zobacz [TUI](/build/plugins/cli).
-- **GUI** (`./gui-experimental`) uruchamia swoje `setup` w każdym oknie OpenCode Desktop, a `main` w procesie głównym
-  aplikacji desktopowej, z `@opencode/plugin/gui`. Zobacz [GUI](/build/plugins/gui).
+- **TUI** (`./tui`) działa w interfejsie terminalowym z `@rossa-agent/plugin/tui`. Zobacz [TUI](/build/plugins/cli).
+- **GUI** (`./gui-experimental`) uruchamia swoje `setup` w każdym oknie ROSSA Desktop, a `main` w procesie głównym
+  aplikacji desktopowej, z `@rossa-agent/plugin/gui`. Zobacz [GUI](/build/plugins/gui).
 - **RPC** (`./rpc`) to typowany kontrakt, który implementuje część serwerowa, a wywołują inne części i klienty. Zobacz
   [RPC](/build/plugins/rpc).
 
@@ -57,22 +57,22 @@ i przyjmuje id pluginu.
 
 ## Wczytywanie
 
-Pluginy w `.opencode/plugins/` wczytują się automatycznie, jak w powyższym przykładzie lokalnym. Aby wczytać opublikowane
-pakiety lub katalogi pluginów z innych lokalizacji, dodaj je do `plugins` w `opencode.json(c)`:
+Pluginy w `.rossa-agent/plugins/` wczytują się automatycznie, jak w powyższym przykładzie lokalnym. Aby wczytać opublikowane
+pakiety lub katalogi pluginów z innych lokalizacji, dodaj je do `plugins` w `agent.json(c)`:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "plugins": [
-    "opencode-acme-plugin",
-    "opencode-acme-plugin@1.2.0",
-    "@acme/opencode-plugin",
+    "rossa-acme-plugin",
+    "rossa-acme-plugin@1.2.0",
+    "@acme/rossa-plugin",
     "./plugins/local",
     "../shared/plugin",
     "/absolute/path/plugin",
     "file:///home/me/plugins/local",
     {
-      "package": "@acme/opencode-plugin",
+      "package": "@acme/rossa-plugin",
       "options": {
         "agent": "reviewer",
         "strict": true,
@@ -82,10 +82,10 @@ pakiety lub katalogi pluginów z innych lokalizacji, dodaj je do `plugins` w `op
 }
 ```
 
-- Jeden wpis wczytuje każdą część. TUI wczytuje części TUI pluginów wczytywanych przez swój serwer, a OpenCode Desktop
-  wczytuje części GUI pluginów z Twojego globalnego `opencode.json(c)`.
+- Jeden wpis wczytuje każdą część. TUI wczytuje części TUI pluginów wczytywanych przez swój serwer, a ROSSA Desktop
+  wczytuje części GUI pluginów z Twojego globalnego `agent.json(c)`.
 - Pakiet tylko z częścią TUI umieszcza się w [`cli.json`](/cli/plugins).
-- Jeśli `package.json` w lokalnym katalogu pluginu zawiera `name` i `exports`, OpenCode wczytuje części pluginu tak samo jak w opublikowanym pakiecie.
+- Jeśli `package.json` w lokalnym katalogu pluginu zawiera `name` i `exports`, ROSSA wczytuje części pluginu tak samo jak w opublikowanym pakiecie.
   Bez nich używa nazw plików w katalogu głównym: `server` (w przeciwnym razie `index`), `tui` i `rpc` z rozszerzeniem
   `.ts`, `.tsx` lub `.js` oraz `gui-experimental.cjs` (lub `.js`).
 - Więcej opcji wczytywania i konfiguracji znajdziesz w [Konfiguracji pluginów](/plugins).
@@ -103,18 +103,18 @@ npm publish
   implementacji.
 - Zbuduj bundle GUI przed publikacją i dołącz go przez `files`. Zobacz
   [Budowanie bundle'a](/build/plugins/gui#build-the-bundle).
-- Używaj wersji zgodnych z docelowym wydaniem OpenCode i testuj zainstalowany pakiet, a nie tylko kopię podłączoną przez
+- Używaj wersji zgodnych z docelowym wydaniem ROSSA i testuj zainstalowany pakiet, a nie tylko kopię podłączoną przez
   workspace. Publikuj zgodną aktualizację pluginu, gdy przyjmujesz nowszy kontrakt API.
 
 <CardGroup cols={2}>
   <Card title="Server" href="/build/plugins/server">
-    Dodawaj narzędzia, hooki, integracje, polecenia i agentów w serwerze OpenCode.
+    Dodawaj narzędzia, hooki, integracje, polecenia i agentów w serwerze ROSSA.
   </Card>
   <Card title="TUI" href="/build/plugins/cli">
     Dodawaj polecenia, trasy, sloty i renderery Markdown do interfejsu terminalowego.
   </Card>
   <Card title="GUI" href="/build/plugins/gui">
-    Dodawaj panele, polecenia, strony ustawień i natywne integracje do OpenCode Desktop.
+    Dodawaj panele, polecenia, strony ustawień i natywne integracje do ROSSA Desktop.
   </Card>
   <Card title="RPC" href="/build/plugins/rpc">
     Udostępniaj typowane metody i zdarzenia z części serwerowej innym częściom i klientom.

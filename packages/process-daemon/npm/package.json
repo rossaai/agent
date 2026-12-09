@@ -1,12 +1,12 @@
 {
   "name": "@opencode/pty",
   "version": "0.6.0",
-  "description": "Persistent PTY service for OpenCode",
+  "description": "Persistent PTY service for ROSSA",
   "type": "module",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/anomalyco/opencode.git",
+    "url": "git+https://rossaai/agent.git",
     "directory": "packages/process-daemon/npm"
   },
   "exports": {

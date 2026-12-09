@@ -1,13 +1,13 @@
-import { useDialog } from "@opencode/ui/context/dialog"
-import { Button } from "@opencode/ui/button"
-import { Dialog, DialogBody, DialogFooter, DialogHeader, DialogTitle } from "@opencode/ui/dialog"
-import { Divider } from "@opencode/ui/divider"
-import { Loader } from "@opencode/ui/loader"
-import { RadioGroup, RadioItem } from "@opencode/ui/radio"
-import { TextInput } from "@opencode/ui/text-input"
+import { useDialog } from "@rossa-agent/ui/context/dialog"
+import { Button } from "@rossa-agent/ui/button"
+import { Dialog, DialogBody, DialogFooter, DialogHeader, DialogTitle } from "@rossa-agent/ui/dialog"
+import { Divider } from "@rossa-agent/ui/divider"
+import { Loader } from "@rossa-agent/ui/loader"
+import { RadioGroup, RadioItem } from "@rossa-agent/ui/radio"
+import { TextInput } from "@rossa-agent/ui/text-input"
 import { batch, createMemo, createSignal, For, onCleanup, Show, untrack } from "solid-js"
-import { showToast } from "@opencode/ui/toast"
-import { createKeyed, usePlugin, type Context, type IpcClient } from "@opencode/plugin/gui"
+import { showToast } from "@rossa-agent/ui/toast"
+import { createKeyed, usePlugin, type Context, type IpcClient } from "@rossa-agent/plugin/gui"
 import type { Wsl, WslServersState } from "./contract"
 import {
   createWslDialogState,
@@ -348,7 +348,7 @@ function useWslAddServerController(props: DialogWslServerProps) {
 
     if (action.kind === "install-distro") return client.installDistro({ name: action.distro }, { signal })
 
-    if (action.kind === "install-opencode") return client.installOpencode({ name: action.distro }, { signal })
+    if (action.kind === "install-rossa") return client.installRossa({ name: action.distro }, { signal })
 
     // The server shows up in main's state; the dialog needs only to know it was saved.
     await client.addServer({ distro: action.distro }, { signal })
@@ -483,7 +483,7 @@ function unavailable(error: string): WslServersState {
     installed: [],
     online: [],
     distroProbes: {},
-    opencodeChecks: {},
+    rossaChecks: {},
     pendingRestart: false,
     servers: [],
     hostJob: "idle",

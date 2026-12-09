@@ -1,11 +1,11 @@
 export * as ShellTool from "./shell.js"
 
-import { ToolFailure } from "@opencode/ai/effect"
-import type { Context } from "@opencode/plugin/effect/plugin"
-import type { ShellCreateBefore } from "@opencode/plugin/effect/shell"
-import { ID } from "@opencode/schema/shell"
-import type { Shell as ShellSchema } from "@opencode/schema/shell"
-import { Tool } from "@opencode/schema/tool"
+import { ToolFailure } from "@rossa-agent/ai/effect"
+import type { Context } from "@rossa-agent/plugin/effect/plugin"
+import type { ShellCreateBefore } from "@rossa-agent/plugin/effect/shell"
+import { ID } from "@rossa-agent/schema/shell"
+import type { Shell as ShellSchema } from "@rossa-agent/schema/shell"
+import { Tool } from "@rossa-agent/schema/tool"
 import path from "path"
 import { Clock, Deferred, Effect, Exit, Fiber, Option, Schema, Stream, Struct } from "effect"
 import { Agent } from "../../agent.js"
@@ -58,7 +58,7 @@ const description = (shell?: string, codeMode = false) =>
           "Commands still running after their timeout move to the background.",
           "Background commands return immediately, and you will be notified when they complete.",
         ]),
-    "The current session ID is available in the OPENCODE_SESSION_ID environment variable.",
+    "The current session ID is available in the ROSSA_AGENT_SESSION_ID environment variable.",
   ].join(" ")
 
 export const Input = Schema.Struct({
@@ -336,7 +336,7 @@ export const reattach = Effect.fnUntraced(function* (input: {
 })
 
 export const Plugin = {
-  id: "opencode.tool.shell",
+  id: "rossa.tool.shell",
   effect: Effect.fn("ShellTool.Plugin")(function* (ctx: Context) {
     const sessions = yield* Session.Service
     const agents = yield* Agent.Service
@@ -552,9 +552,9 @@ export const Plugin = {
               (invocation) =>
                 Effect.gen(function* () {
                   invocation.env.AGENT = "1"
-                  invocation.env.OPENCODE = "1"
-                  invocation.env.AI_AGENT ||= "opencode"
-                  invocation.env.OPENCODE_SESSION_ID = context.sessionID
+                  invocation.env.ROSSA = "1"
+                  invocation.env.AI_AGENT ||= "rossa"
+                  invocation.env.ROSSA_AGENT_SESSION_ID = context.sessionID
                   // Appended, so an rg already on the user's PATH still wins, as it does for the search tools.
                   if (rg) {
                     const key = Object.keys(invocation.env).find((name) => name.toUpperCase() === "PATH") ?? "PATH"
@@ -600,7 +600,7 @@ export const Plugin = {
       ).pipe(
         Effect.annotateSpans({
           "gen_ai.tool.call.id": context.id,
-          ...(background ? { "opencode.shell.background": true } : {}),
+          ...(background ? { "rossa.shell.background": true } : {}),
         }),
         Effect.mapError(toolFailure(`Unable to execute command: ${input.command}`)),
         Effect.onExit((exit) => (data === undefined || Exit.isSuccess(exit) ? Effect.void : cancel(data))),
@@ -620,7 +620,7 @@ export const Plugin = {
         // Shell spans, including the job that waits for a backgrounded command, name the call that started them.
         Effect.annotateSpans({
           "gen_ai.tool.call.id": context.id,
-          ...(data.background ? { "opencode.shell.background": true } : {}),
+          ...(data.background ? { "rossa.shell.background": true } : {}),
         }),
         Effect.mapError(toolFailure(`Unable to execute command: ${data.command}`)),
       )

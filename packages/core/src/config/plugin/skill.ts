@@ -1,9 +1,9 @@
 export * as ConfigSkillPlugin from "./skill.js"
 
-import { define } from "@opencode/plugin/effect/plugin"
-import type { Entry } from "@opencode/schema/config"
-import { FSUtil } from "@opencode/util/fs-util"
-import { Global } from "@opencode/util/global"
+import { define } from "@rossa-agent/plugin/effect/plugin"
+import type { Entry } from "@rossa-agent/schema/config"
+import { FSUtil } from "@rossa-agent/util/fs-util"
+import { Global } from "@rossa-agent/util/global"
 import path from "path"
 import { isDeepStrictEqual } from "node:util"
 import { Effect, FiberMap, PubSub, Semaphore, Stream } from "effect"
@@ -69,7 +69,7 @@ const sourceWatches = Effect.fnUntraced(function* () {
 })
 
 export const Plugin = define({
-  id: "opencode.config.skill",
+  id: "rossa.config.skill",
   effect: Effect.fn(function* (ctx) {
     const config = yield* Config.Service
     const discovery = yield* SkillDiscovery.Service
@@ -231,7 +231,7 @@ export const Plugin = define({
 
 /** Loads `.claude` and `.agents` skills through the same pipeline, filtered to the compatibility roots. */
 export const CompatibilityPlugin = define({
-  id: "opencode.config.compatibility",
+  id: "rossa.config.compatibility",
   effect: Effect.fn(function* (ctx) {
     const config = yield* Config.Service
     const fs = yield* FSUtil.Service

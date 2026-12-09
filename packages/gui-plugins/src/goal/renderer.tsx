@@ -1,8 +1,8 @@
 import { createSignal, Match, onCleanup, Show, Switch, untrack } from "solid-js"
-import { ComposerPill, createKeyed, Style, type ComposerPillProps, type Plugin } from "@opencode/plugin/gui"
-import { Goal } from "@opencode/schema/goal"
-import { Button } from "@opencode/ui/button"
-import { showToast } from "@opencode/ui/toast"
+import { ComposerPill, createKeyed, Style, type ComposerPillProps, type Plugin } from "@rossa-agent/plugin/gui"
+import { Goal } from "@rossa-agent/schema/goal"
+import { Button } from "@rossa-agent/ui/button"
+import { showToast } from "@rossa-agent/ui/toast"
 import styles from "./goal.css?inline"
 import type GoalDefinition from "./index"
 import {

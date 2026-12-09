@@ -1,9 +1,9 @@
 ---
 title: "ผู้ให้บริการ"
-description: "เชื่อมต่อ OpenCode กับผู้ให้บริการโมเดลเช่น OpenCode Go, ChatGPT, Amazon Bedrock, Google Vertex, GitHub Copilot และ Ollama หรือเพิ่มผู้ให้บริการกำหนดเอง"
+description: "เชื่อมต่อ ROSSA กับผู้ให้บริการโมเดลเช่น ROSSA Go, ChatGPT, Amazon Bedrock, Google Vertex, GitHub Copilot และ Ollama หรือเพิ่มผู้ให้บริการกำหนดเอง"
 ---
 
-OpenCode มีแคตตาล็อกผู้ให้บริการและโมเดลจาก [models.dev](https://models.dev) สำหรับผู้ให้บริการส่วนใหญ่ ให้เชื่อมต่อ
+ROSSA มีแคตตาล็อกผู้ให้บริการและโมเดลจาก [models.dev](https://models.dev) สำหรับผู้ให้บริการส่วนใหญ่ ให้เชื่อมต่อ
 บัญชีก่อน แล้วเลือกโมเดล
 
 ## การตั้งค่า
@@ -17,12 +17,12 @@ OpenCode มีแคตตาล็อกผู้ให้บริการ�
 
 ## Go
 
-[OpenCode Go](/console/go) เป็นการสมัครสมาชิกเสริมสำหรับโมเดลเขียนโค้ดที่ทดสอบโดยทีม OpenCode สมัครใน
-[console](https://opencode.ai/console) คัดลอกคีย์ API แล้วเชื่อมต่อเป็น **OpenCode Go**
+[ROSSA Go](/console/go) เป็นการสมัครสมาชิกเสริมสำหรับโมเดลเขียนโค้ดที่ทดสอบโดยทีม ROSSA สมัครใน
+[console](https://rossa.ai/console) คัดลอกคีย์ API แล้วเชื่อมต่อเป็น **ROSSA Go**
 
 ```text
 /connect
-# Select OpenCode Go, then paste your API key.
+# Select ROSSA Go, then paste your API key.
 /models
 ```
 
@@ -40,7 +40,7 @@ OpenCode มีแคตตาล็อกผู้ให้บริการ�
 
 ### ขีดจำกัดบริบท
 
-เมื่อเชื่อมต่อด้วยวิธีเหล่านี้ OpenCode จะจำกัดขนาดบริบทไว้ต่ำกว่าขีดจำกัดจริงของแต่ละโมเดล
+เมื่อเชื่อมต่อด้วยวิธีเหล่านี้ ROSSA จะจำกัดขนาดบริบทไว้ต่ำกว่าขีดจำกัดจริงของแต่ละโมเดล
 โดยใช้ขีดจำกัดเดียวกับค่าเริ่มต้นของ Codex เพื่อให้ใช้วงเงินแพ็กเกจใกล้เคียงกับเมื่อใช้ผลิตภัณฑ์อื่นของ OpenAI
 
 | โมเดล                 | ขีดจำกัดอินพุต |
@@ -51,9 +51,9 @@ OpenCode มีแคตตาล็อกผู้ให้บริการ�
 หากไม่ต้องการใช้ขีดจำกัดนี้ ให้ปิดปลั๊กอินจำกัดบริบทในไฟล์กำหนดค่า คำนำหน้า `-` จะปิดปลั๊กอินในตัวที่ระบุ
 โดยไม่ปิดปลั๊กอินอื่น
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "plugins": ["-opencode.provider.openai-context-caps"],
+  "plugins": ["-rossa.provider.openai-context-caps"],
 }
 ```
 
@@ -82,14 +82,14 @@ claude auth login
 เพิ่มผู้ให้บริการเมื่อ API ยังไม่อยู่ในแคตตาล็อก ตัวอย่างที่เข้ากันได้กับ OpenAI นี้กำหนดข้อมูลรับรอง
 แพ็กเกจรันไทม์ เอนด์พอยต์ และโมเดลแรกไว้ด้วยกัน
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "providers": {
     "acme": {
       "name": "Acme",
       "env": ["ACME_API_KEY"],
-      "package": "@opencode/ai/providers/openai-compatible",
+      "package": "@rossa-agent/ai/providers/openai-compatible",
       "settings": {
         "baseURL": "https://llm.acme.example/v1",
       },
@@ -112,19 +112,19 @@ claude auth login
 | `package` | แพ็กเกจผู้ให้บริการรันไทม์ |
 | `canonical` | ID ของผู้ให้บริการในตัวที่จะใช้เป็นต้นแบบสำหรับค่าเริ่มต้นในแคตตาล็อกของผู้ให้บริการนี้ |
 | `compatibility` | ลักษณะเฉพาะของ API ที่ทุกโมเดลของผู้ให้บริการนี้ใช้ร่วมกัน ดู[ความเข้ากันได้](/models#compatibility) |
-| `settings` | การตั้งค่า OpenCode ที่ระบุชนิดข้อมูลและตัวเลือก JSON ที่ส่งให้แพ็กเกจรันไทม์ |
+| `settings` | การตั้งค่า ROSSA ที่ระบุชนิดข้อมูลและตัวเลือก JSON ที่ส่งให้แพ็กเกจรันไทม์ |
 | `headers` | เฮดเดอร์ HTTP แบบสตริงที่เพิ่มในคำขอ |
 | `body` | ฟิลด์ JSON ที่รวมในบอดีคำขอ |
-| `models` | โมเดลที่จะเพิ่มหรือแทนที่ คีย์ด้วย ID โมเดลของ OpenCode |
+| `models` | โมเดลที่จะเพิ่มหรือแทนที่ คีย์ด้วย ID โมเดลของ ROSSA |
 
 ## เอนด์พอยต์
 
 เปลี่ยน `settings.baseURL` เพื่อส่งคำขอของผู้ให้บริการในแคตตาล็อกผ่านพร็อกซีหรือเอนด์พอยต์ที่เข้ากันได้
 แพ็กเกจ โมเดล และการเชื่อมต่อเดิมยังใช้งานได้ตามเดิม
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "providers": {
     "anthropic": {
       "settings": {
@@ -141,9 +141,9 @@ claude auth login
 
 ใช้ `headers` สำหรับเฮดเดอร์ HTTP เพิ่มเติม และ `body` สำหรับฟิลด์ JSON ที่ควรถูกรวมในบอดีคำขอทุกครั้ง
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "providers": {
     "openai": {
       "headers": {
@@ -151,7 +151,7 @@ claude auth login
       },
       "body": {
         "metadata": {
-          "application": "opencode",
+          "application": "rossa",
         },
       },
     },
@@ -161,9 +161,9 @@ claude auth login
 
 หากต้องการให้ค่าใหม่มีผลกับคำขอเพียงบางส่วนของผู้ให้บริการ ให้ตั้งทั้งสองฟิลด์นี้ในโมเดลหรือตัวเลือกย่อยของโมเดลได้
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "providers": {
     "openai": {
       "models": {
@@ -190,9 +190,9 @@ claude auth login
 และไม่มีค่าเริ่มต้น การตั้งค่าเหล่านี้มีผลกับผู้ให้บริการทั้งราย ไม่สามารถแยกตามโมเดลหรือตัวเลือกย่อยได้
 เมื่อใช้ WebSocket ค่า `chunkTimeout` จะจำกัดเวลารอระหว่างเฟรมแทน โดยมีค่าเริ่มต้นสามสิบนาที
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "providers": {
     "anthropic": {
       "settings": {
@@ -204,7 +204,7 @@ claude auth login
 }
 ```
 
-หากเกินเวลาที่กำหนด ระบบจะแจ้งข้อผิดพลาดในการรับส่งข้อมูล OpenCode จะลองส่งคำขอที่หมดเวลารอซ้ำสูงสุดสามครั้ง
+หากเกินเวลาที่กำหนด ระบบจะแจ้งข้อผิดพลาดในการรับส่งข้อมูล ROSSA จะลองส่งคำขอที่หมดเวลารอซ้ำสูงสุดสามครั้ง
 
 ## การเข้ารหัสคำขอ
 
@@ -213,9 +213,9 @@ claude auth login
 และเกตเวย์ส่วนใหญ่ปฏิเสธบอดีที่บีบอัด OpenAI ใช้ `"zstd"` โดยค่าเริ่มต้นเมื่อลงชื่อเข้าใช้ด้วย ChatGPT และไม่ได้กำหนด
 `baseURL` เอง ส่วนการเชื่อมต่อด้วยคีย์ API จะส่ง JSON ธรรมดา ข้อความ WebSocket ไม่ได้รับผล
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "providers": {
     "openai": {
       "settings": { "encoding": "none" },
@@ -228,12 +228,12 @@ claude auth login
 
 ฟิลด์ `package` เลือกรันไทม์ที่สื่อสารกับผู้ให้บริการ ใช้รันไทม์ที่เข้ากันได้สำหรับ API ที่ใช้รูปแบบคำขอ OpenAI
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "providers": {
     "acme": {
-      "package": "@opencode/ai/providers/openai-compatible",
+      "package": "@rossa-agent/ai/providers/openai-compatible",
       "settings": {
         "baseURL": "https://llm.acme.example/v1",
       },
@@ -247,38 +247,38 @@ claude auth login
 
 ตัวเลือกแพ็กเกจเนทีฟรวมถึง
 
-- `@opencode/ai/providers/openai`
-- `@opencode/ai/providers/openai/chat`
-- `@opencode/ai/providers/openai/responses`
-- `@opencode/ai/providers/openai-compatible`
-- `@opencode/ai/providers/openai-compatible/responses`
-- `@opencode/ai/providers/anthropic`
-- `@opencode/ai/providers/anthropic-compatible`
-- `@opencode/ai/providers/google`
-- `@opencode/ai/providers/google-vertex`
-- `@opencode/ai/providers/google-vertex/gemini`
-- `@opencode/ai/providers/google-vertex/chat`
-- `@opencode/ai/providers/google-vertex/responses`
-- `@opencode/ai/providers/google-vertex/messages`
-- `@opencode/ai/providers/azure`
-- `@opencode/ai/providers/azure/chat`
-- `@opencode/ai/providers/azure/responses`
-- `@opencode/ai/providers/amazon-bedrock`
-- `@opencode/ai/providers/amazon-bedrock/mantle`
-- `@opencode/ai/providers/amazon-bedrock/mantle/chat`
-- `@opencode/ai/providers/amazon-bedrock/mantle/messages`
-- `@opencode/ai/providers/amazon-bedrock/mantle/responses`
-- `@opencode/ai/providers/openrouter`
-- `@opencode/ai/providers/xai`
+- `@rossa-agent/ai/providers/openai`
+- `@rossa-agent/ai/providers/openai/chat`
+- `@rossa-agent/ai/providers/openai/responses`
+- `@rossa-agent/ai/providers/openai-compatible`
+- `@rossa-agent/ai/providers/openai-compatible/responses`
+- `@rossa-agent/ai/providers/anthropic`
+- `@rossa-agent/ai/providers/anthropic-compatible`
+- `@rossa-agent/ai/providers/google`
+- `@rossa-agent/ai/providers/google-vertex`
+- `@rossa-agent/ai/providers/google-vertex/gemini`
+- `@rossa-agent/ai/providers/google-vertex/chat`
+- `@rossa-agent/ai/providers/google-vertex/responses`
+- `@rossa-agent/ai/providers/google-vertex/messages`
+- `@rossa-agent/ai/providers/azure`
+- `@rossa-agent/ai/providers/azure/chat`
+- `@rossa-agent/ai/providers/azure/responses`
+- `@rossa-agent/ai/providers/amazon-bedrock`
+- `@rossa-agent/ai/providers/amazon-bedrock/mantle`
+- `@rossa-agent/ai/providers/amazon-bedrock/mantle/chat`
+- `@rossa-agent/ai/providers/amazon-bedrock/mantle/messages`
+- `@rossa-agent/ai/providers/amazon-bedrock/mantle/responses`
+- `@rossa-agent/ai/providers/openrouter`
+- `@rossa-agent/ai/providers/xai`
 
-คุณยังใช้แพ็กเกจ npm เช่น `@acme/opencode-provider` หรือ URL `file://` แบบสัมบูรณ์สำหรับแพ็กเกจในเครื่องได้
+คุณยังใช้แพ็กเกจ npm เช่น `@acme/rossa-provider` หรือ URL `file://` แบบสัมบูรณ์สำหรับแพ็กเกจในเครื่องได้
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "providers": {
     "acme": {
-      "package": "@acme/opencode-provider",
+      "package": "@acme/rossa-provider",
       "models": { "acme-coder": {} },
     },
   },
@@ -287,12 +287,12 @@ claude auth login
 
 ## โมเดล
 
-เพิ่มหรือแทนที่โมเดลในแมป `models` ของผู้ให้บริการ คีย์ของแมปคือ ID โมเดลที่ OpenCode ใช้ `modelID` เปลี่ยน
+เพิ่มหรือแทนที่โมเดลในแมป `models` ของผู้ให้บริการ คีย์ของแมปคือ ID โมเดลที่ ROSSA ใช้ `modelID` เปลี่ยน
 ID ที่ส่งไปยังผู้ให้บริการ
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "model": "openai/coding",
   "providers": {
     "openai": {
@@ -314,8 +314,8 @@ ID ที่ส่งไปยังผู้ให้บริการ
 | `family` | ตระกูลโมเดลที่ใช้จัดกลุ่มโมเดลที่เกี่ยวข้อง |
 | `type` | สิ่งที่โมเดลสร้าง: `chat`, `decision`, `image`, `video`, `realtime`, `embedding` หรือ `transcription` ค่าเริ่มต้นคือ `chat` เซสชันปกติเลือกได้เฉพาะโมเดลแชต ส่วนเซสชันเสียงเลือกโมเดลเรียลไทม์ที่ตอบด้วยเสียงได้ เว้นแต่จะตั้ง `disabled: true` |
 | `releaseDate` | วันที่ออกรุ่นเป็น `YYYY-MM-DD` หรือ `YYYY-MM` |
-| `package` | รันไทม์แทนที่สำหรับโมเดลนี้ โมเดลถอดเสียงระบุโปรโตคอลถอดเสียง เช่น `@opencode/ai/protocols/openai-transcription` ส่วนโมเดลเรียลไทม์ไม่ต้องระบุ เพราะเซสชันเสียงเริ่มผ่าน API ของมัน |
-| `settings` | ตัวควบคุม OpenCode ระดับโมเดลและการตั้งค่า JSON เฉพาะแพ็กเกจ |
+| `package` | รันไทม์แทนที่สำหรับโมเดลนี้ โมเดลถอดเสียงระบุโปรโตคอลถอดเสียง เช่น `@rossa-agent/ai/protocols/openai-transcription` ส่วนโมเดลเรียลไทม์ไม่ต้องระบุ เพราะเซสชันเสียงเริ่มผ่าน API ของมัน |
+| `settings` | ตัวควบคุม ROSSA ระดับโมเดลและการตั้งค่า JSON เฉพาะแพ็กเกจ |
 | `headers` | เฮดเดอร์คำขอแบบสตริงเพิ่มเติม |
 | `body` | ฟิลด์บอดีคำขอ JSON เพิ่มเติม |
 | `capabilities` | การรองรับเครื่องมือ ชนิดสื่ออินพุตและเอาต์พุตที่รับ การรองรับ temperature และการควบคุมการให้เหตุผล |
@@ -333,9 +333,9 @@ ID ที่ส่งไปยังผู้ให้บริการ
 ครั้งเดียว แล้วเชื่อมต่อคีย์ API หรือใช้เซสชัน Microsoft Entra ID จาก Azure CLI ตามที่อธิบายใน
 [บัญชีผู้ให้บริการ](/cli/providers)
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "providers": {
     "azure": {
       "settings": {
@@ -374,14 +374,14 @@ az login --tenant TENANT_ID
 az account set --subscription NAME_OR_ID
 ```
 
-แทนการกำหนดค่า `AZURE_RESOURCE_NAME` ให้ชื่อทรัพยากรแก่เซิร์ฟเวอร์ OpenCode ตัวแปร
+แทนการกำหนดค่า `AZURE_RESOURCE_NAME` ให้ชื่อทรัพยากรแก่เซิร์ฟเวอร์ ROSSA ตัวแปร
 `AZURE_COGNITIVE_SERVICES_RESOURCE_NAME` แบบเดิมก็ใช้ได้
 
 ### ดีพลอยเมนต์
 
-Azure ให้บริการโมเดลผ่านดีพลอยเมนต์เท่านั้น OpenCode จึงแสดงดีพลอยเมนต์ในทรัพยากรของคุณแทนแคตตาล็อก Azure ทั้งหมด
+Azure ให้บริการโมเดลผ่านดีพลอยเมนต์เท่านั้น ROSSA จึงแสดงดีพลอยเมนต์ในทรัพยากรของคุณแทนแคตตาล็อก Azure ทั้งหมด
 ระบบจะโหลดรายการในเบื้องหลังเมื่อเริ่มทำงาน เชื่อมต่อ หรือสลับบัญชี หากต้องการให้ดีพลอยเมนต์ที่เพิ่มภายหลังปรากฏในรายการ
-ให้รีสตาร์ต OpenCode หรือเชื่อมต่อใหม่
+ให้รีสตาร์ต ROSSA หรือเชื่อมต่อใหม่
 
 - ระหว่างรอโหลดรายการของการเชื่อมต่อนั้น หรือหากโหลดไม่สำเร็จ คุณยังใช้แคตตาล็อกทั้งหมดได้
 - การโหลดใหม่ที่ล้มเหลวสำหรับการเชื่อมต่อเดิมจะคงรายการสมบูรณ์ล่าสุด
@@ -392,21 +392,21 @@ Azure ให้บริการโมเดลผ่านดีพลอย�
 `azure/gpt-production` ดีพลอยเมนต์ที่ตั้งชื่อตามโมเดล เช่น `gpt-6-luna` จะคง ID แคตตาล็อก ID เหล่านี้
 คงที่เมื่อมีการเพิ่มหรือลบดีพลอยเมนต์อื่น
 
-OpenCode จับคู่ดีพลอยเมนต์กับแคตตาล็อกตามโมเดลที่ deploy หรือตามชื่อเมื่อ Azure สะกดชื่อโมเดล
+ROSSA จับคู่ดีพลอยเมนต์กับแคตตาล็อกตามโมเดลที่ deploy หรือตามชื่อเมื่อ Azure สะกดชื่อโมเดล
 ต่างออกไป เช่น `gpt-4` สำหรับ GPT-4 Turbo ดีพลอยเมนต์ที่ตั้งชื่อตามโมเดลอื่น เช่น `gpt-6.1-sol` ที่ deploy
 `gpt-6-luna` จะแสดงชื่อ ขีดจำกัด และค่าใช้จ่ายของโมเดลนั้น
 
-เมื่อใช้ Azure CLI OpenCode จะดึงรายการดีพลอยเมนต์ผ่าน API การจัดการของ Azure ซึ่งต้องมีสิทธิ์อ่านทรัพยากร
+เมื่อใช้ Azure CLI ROSSA จะดึงรายการดีพลอยเมนต์ผ่าน API การจัดการของ Azure ซึ่งต้องมีสิทธิ์อ่านทรัพยากร
 หากดึงไม่ได้ หรือหากเชื่อมต่อด้วยคีย์ API ระบบจะใช้รายการดีพลอยเมนต์แบบเดิมของทรัพยากร ระบบอ่านข้อมูลครบทุกหน้าก่อนแสดงรายการ
 หากกำหนด `settings.baseURL` เอง ระบบจะใช้แคตตาล็อกเดิม
 
 กำหนดดีพลอยเมนต์อย่างชัดเจนเมื่อโมเดลไม่อยู่ในแคตตาล็อก เช่นโมเดลที่ปรับแต่งแล้ว หรือเพื่อแมป ID โมเดล
-กับดีพลอยเมนต์เอง OpenCode บันทึกคำเตือนระบุชื่อดีพลอยเมนต์เหล่านั้น โมเดลที่กำหนดค่าอย่างชัดเจนจะ
+กับดีพลอยเมนต์เอง ROSSA บันทึกคำเตือนระบุชื่อดีพลอยเมนต์เหล่านั้น โมเดลที่กำหนดค่าอย่างชัดเจนจะ
 คงไว้เสมอ
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "providers": {
     "azure": {
       "models": {
@@ -433,7 +433,7 @@ az login --tenant TENANT_ID
 ## Bedrock
 
 Amazon Bedrock ใช้ห่วงโซ่ข้อมูลรับรองเริ่มต้นของ AWS วิธีตั้งค่าไว้ใช้ระยะยาวที่ง่ายที่สุดคือใช้ profile ของ AWS ที่มีชื่อ
-OpenCode ยังรองรับตัวแปรสภาพแวดล้อมสำหรับคีย์การเข้าถึง, web identity และข้อมูลรับรองจากคอนเทนเนอร์
+ROSSA ยังรองรับตัวแปรสภาพแวดล้อมสำหรับคีย์การเข้าถึง, web identity และข้อมูลรับรองจากคอนเทนเนอร์
 
 ```bash
 aws configure sso --profile work
@@ -443,9 +443,9 @@ aws sso login --profile work
 เลือก profile และรีเจียนในการตั้งค่าผู้ให้บริการ หากระบุ `profile`, `AWS_PROFILE`, `AWS_ACCESS_KEY_ID`, ไฟล์โทเคน
 web identity หรือ URI ข้อมูลรับรองคอนเทนเนอร์ ระบบจะเปิดใช้ผู้ให้บริการ ระบุรีเจียนเพียงอย่างเดียวไม่พอ
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "providers": {
     "amazon-bedrock": {
       "settings": {
@@ -457,12 +457,12 @@ web identity หรือ URI ข้อมูลรับรองคอนเ�
 }
 ```
 
-หากไม่มีรีเจียนชัดเจน OpenCode ใช้ `AWS_REGION` แล้ว `AWS_DEFAULT_REGION` แล้ว `us-east-1` สำหรับเอนด์พอยต์ส่วนตัวหรือ
+หากไม่มีรีเจียนชัดเจน ROSSA ใช้ `AWS_REGION` แล้ว `AWS_DEFAULT_REGION` แล้ว `us-east-1` สำหรับเอนด์พอยต์ส่วนตัวหรือ
 VPC ให้ตั้ง `baseURL` โดยคง profile และรีเจียนเดิม
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "providers": {
     "amazon-bedrock": {
       "settings": {
@@ -476,7 +476,7 @@ VPC ให้ตั้ง `baseURL` โดยคง profile และรีเ�
 ```
 
 คีย์ API ของ Bedrock ใช้ `AWS_BEARER_TOKEN_BEDROCK` ตัวแปร AWS อื่นป้อน SigV4 และไม่ถูกเก็บเป็นบัญชีคีย์ API
-ของ OpenCode
+ของ ROSSA
 
 ## Vertex
 
@@ -487,9 +487,9 @@ Google Vertex ใช้ Application Default Credentials (ADC) และต้อ
 gcloud auth application-default login
 ```
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "providers": {
     "google-vertex": {
       "settings": {
@@ -501,12 +501,12 @@ gcloud auth application-default login
 }
 ```
 
-OpenCode ยังอ่านค่าโปรเจกต์จาก `GOOGLE_VERTEX_PROJECT`, `GOOGLE_CLOUD_PROJECT`, `GCP_PROJECT` หรือ
+ROSSA ยังอ่านค่าโปรเจกต์จาก `GOOGLE_VERTEX_PROJECT`, `GOOGLE_CLOUD_PROJECT`, `GCP_PROJECT` หรือ
 `GCLOUD_PROJECT` ตามลำดับ และอ่านค่าตำแหน่งจาก `GOOGLE_VERTEX_LOCATION`, `GOOGLE_CLOUD_LOCATION` หรือ
 `VERTEX_LOCATION` โดยมีค่าเริ่มต้น `us-central1`
 
 ```bash
-GOOGLE_CLOUD_PROJECT=my-project GOOGLE_VERTEX_LOCATION=europe-west4 opencode --standalone
+GOOGLE_CLOUD_PROJECT=my-project GOOGLE_VERTEX_LOCATION=europe-west4 agent --standalone
 ```
 
 บัญชีบริการทำงานผ่านเส้นทาง ADC เดียวกัน ชี้ `GOOGLE_APPLICATION_CREDENTIALS` ไปยังไฟล์ JSON ของบัญชีบริการ
@@ -515,7 +515,7 @@ GOOGLE_CLOUD_PROJECT=my-project GOOGLE_VERTEX_LOCATION=europe-west4 opencode --s
 ```bash
 GOOGLE_APPLICATION_CREDENTIALS=/secure/vertex.json \
 GOOGLE_CLOUD_PROJECT=my-project \
-opencode --standalone
+agent --standalone
 ```
 
 ใช้ ID ผู้ให้บริการ `google-vertex` เดียวสำหรับโมเดล Gemini, Anthropic และโมเดลที่เข้ากันได้กับ OpenAI ในแคตตาล็อก Vertex
@@ -532,7 +532,7 @@ GitHub Enterprise ทำตามขั้นตอนยืนยันตั�
 /models
 ```
 
-สำหรับ GitHub Enterprise ให้ป้อน URL หรือโดเมนของดีพลอยเมนต์เมื่อถูกขอ OpenCode ใช้เอนด์พอยต์ Copilot API ที่ GitHub
+สำหรับ GitHub Enterprise ให้ป้อน URL หรือโดเมนของดีพลอยเมนต์เมื่อถูกขอ ROSSA ใช้เอนด์พอยต์ Copilot API ที่ GitHub
 คืนมาเมื่อมี มิฉะนั้นจะอนุมานเอนด์พอยต์จากโดเมนองค์กร
 
 ```text
@@ -540,12 +540,12 @@ company.ghe.com
 ```
 
 บัญชีที่เชื่อมต่อต้องมีสิทธิ์ Copilot Chat หาก GitHub รายงานว่าไม่มีสิทธิ์ ให้สมัคร Copilot Free หรือขอให้
-องค์กรจัดสรรสิทธิ์ใช้งาน Copilot ให้ แล้วเชื่อมต่อใหม่ OpenCode ดึงรายการโมเดลปัจจุบันของบัญชีหลังลงชื่อเข้าใช้
+องค์กรจัดสรรสิทธิ์ใช้งาน Copilot ให้ แล้วเชื่อมต่อใหม่ ROSSA ดึงรายการโมเดลปัจจุบันของบัญชีหลังลงชื่อเข้าใช้
 และทุกครั้งที่บัญชี Copilot ที่ใช้งานเปลี่ยน
 
 ## Ollama
 
-เริ่ม Ollama และดึงโมเดล OpenCode ตรวจ `http://127.0.0.1:11434` ค้นพบโมเดล completion และเพิ่มใน
+เริ่ม Ollama และดึงโมเดล ROSSA ตรวจ `http://127.0.0.1:11434` ค้นพบโมเดล completion และเพิ่มใน
 `/models` โดยไม่ต้องเชื่อมต่อบัญชี
 
 ```bash
@@ -553,13 +553,13 @@ ollama serve
 ollama pull qwen3:8b
 ```
 
-ตั้ง `settings.baseURL` ให้ชี้ไปยังเซิร์ฟเวอร์ Ollama ระยะไกลหรือพร็อกซี โดยระบุ `/v1` ไว้ด้วย OpenCode
+ตั้ง `settings.baseURL` ให้ชี้ไปยังเซิร์ฟเวอร์ Ollama ระยะไกลหรือพร็อกซี โดยระบุ `/v1` ไว้ด้วย ROSSA
 จะหาพาธ `/api/tags` และ `/api/show` ของ Ollama จาก URL นั้นเพื่อค้นหาโมเดล ไม่จำเป็นต้องตั้ง `apiKey`
 แต่หากตั้งไว้ ระบบจะส่งค่านี้เป็นโทเคน Bearer ทั้งเมื่อค้นหาและเรียกใช้โมเดล
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "providers": {
     "ollama": {
       "settings": {
@@ -572,16 +572,16 @@ ollama pull qwen3:8b
 ```
 
 ระบบค้นหาโมเดลเป็นระยะ หากเกิดปัญหาชั่วคราวจะใช้รายการล่าสุดที่ดึงมาได้สำเร็จ โมเดลที่ทำได้เฉพาะ embedding
-จะไม่ปรากฏ เพราะ OpenCode เพิ่มเฉพาะโมเดลที่ Ollama ระบุความสามารถ `completion` ไว้ในข้อมูลเมตา
+จะไม่ปรากฏ เพราะ ROSSA เพิ่มเฉพาะโมเดลที่ Ollama ระบุความสามารถ `completion` ไว้ในข้อมูลเมตา
 
 ## รันไทม์
 
-OpenCode ยังค้นหาโมเดลจาก LM Studio และ vLLM ที่รันในเครื่องได้โดยอัตโนมัติ เอนด์พอยต์เริ่มต้นคือ
+ROSSA ยังค้นหาโมเดลจาก LM Studio และ vLLM ที่รันในเครื่องได้โดยอัตโนมัติ เอนด์พอยต์เริ่มต้นคือ
 `http://127.0.0.1:1234/v1` และ `http://127.0.0.1:8000/v1`
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "providers": {
     "lmstudio": {
       "settings": { "baseURL": "http://gpu-host:1234/v1" },
@@ -593,18 +593,18 @@ OpenCode ยังค้นหาโมเดลจาก LM Studio และ vL
 }
 ```
 
-OpenCode ดึงรายการโมเดลภาษาของ LM Studio จาก `/api/v1/models` ส่วน vLLM จะตรวจ `/health` ก่อนอ่าน `/v1/models`
-ข้อมูลจาก vLLM ไม่ระบุว่าโมเดลรองรับเครื่องมือหรือไม่ OpenCode จึงปิดการใช้เครื่องมือไว้ก่อนสำหรับโมเดลที่ค้นพบ
+ROSSA ดึงรายการโมเดลภาษาของ LM Studio จาก `/api/v1/models` ส่วน vLLM จะตรวจ `/health` ก่อนอ่าน `/v1/models`
+ข้อมูลจาก vLLM ไม่ระบุว่าโมเดลรองรับเครื่องมือหรือไม่ ROSSA จึงปิดการใช้เครื่องมือไว้ก่อนสำหรับโมเดลที่ค้นพบ
 สำหรับรันไทม์อื่นที่เข้ากันได้กับ OpenAI ให้ทำตามตัวอย่าง [ผู้ให้บริการกำหนดเอง](#custom) และระบุโมเดลเอง
 
 ## เกตเวย์
 
-OpenRouter ใช้รันไทม์และแคตตาล็อกเนทีฟ ให้ `OPENROUTER_API_KEY` แก่เซิร์ฟเวอร์ OpenCode หรือเชื่อมต่อ
+OpenRouter ใช้รันไทม์และแคตตาล็อกเนทีฟ ให้ `OPENROUTER_API_KEY` แก่เซิร์ฟเวอร์ ROSSA หรือเชื่อมต่อ
 บัญชี OpenRouter แล้วอ้างถึงโมเดลด้วย ID โมเดล OpenRouter เต็มหลังคำนำหน้าผู้ให้บริการ
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "model": "openrouter/anthropic/claude-sonnet-5.5",
 }
 ```
@@ -612,9 +612,9 @@ OpenRouter ใช้รันไทม์และแคตตาล็อกเ
 คงแพ็กเกจ OpenRouter เนทีฟไว้เมื่อแทนที่เอนด์พอยต์หรือกำหนดเส้นทางผ่านเกตเวย์ที่เข้ากันได้กับ OpenRouter
 วิธีนี้รักษาพฤติกรรมคำขอและการให้เหตุผลของ OpenRouter
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "providers": {
     "openrouter": {
       "settings": {
@@ -631,14 +631,14 @@ OpenRouter ใช้รันไทม์และแคตตาล็อกเ
 สำหรับเกตเวย์ที่เปิด API ที่เข้ากันได้กับ OpenAI แต่มีรายการโมเดลของตัวเอง ให้กำหนดผู้ให้บริการกำหนดเองแทน
 คีย์การกำหนดค่าจะกลายเป็นคำนำหน้าผู้ให้บริการ และแต่ละคีย์ `models` จะกลายเป็น ID โมเดลที่เลือกได้
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "model": "company/coder",
   "providers": {
     "company": {
       "env": ["COMPANY_GATEWAY_KEY"],
-      "package": "@opencode/ai/providers/openai-compatible",
+      "package": "@rossa-agent/ai/providers/openai-compatible",
       "settings": {
         "baseURL": "https://gateway.example.com/v1",
       },
@@ -659,13 +659,13 @@ OpenRouter ใช้รันไทม์และแคตตาล็อกเ
 | --- | --- |
 | `No model is available for session ...` | ไม่มีโมเดลที่เปิดใช้งานและเลือกได้ในขณะนี้ ทำการตั้งค่าเฉพาะผู้ให้บริการให้เสร็จ แล้วเลือกโมเดลใน `/models` |
 | `Model unavailable: provider/model` | ผู้ให้บริการไม่ทำงาน ID โมเดลไม่มีหรือถูกปิด หรือการค้นพบแบบไดนามิกไม่คืนอีกต่อไป สำหรับนามแฝงกำหนดเอง ให้ตรวจคีย์ในแมป `models` ไม่ใช่ `modelID` |
-| `Cannot initialize provider/model: NAME is required to resolve the provider endpoint` | ยังมีตัวแทน `${NAME}` ใน `baseURL` ตั้งตัวแปรนั้นในเซิร์ฟเวอร์ OpenCode หรือแทนเทมเพลตด้วยเอนด์พอยต์ที่สมบูรณ์ |
+| `Cannot initialize provider/model: NAME is required to resolve the provider endpoint` | ยังมีตัวแทน `${NAME}` ใน `baseURL` ตั้งตัวแปรนั้นในเซิร์ฟเวอร์ ROSSA หรือแทนเทมเพลตด้วยเอนด์พอยต์ที่สมบูรณ์ |
 | `Azure resource name is missing` | ตั้ง `providers.azure.settings.resourceName`, `AZURE_RESOURCE_NAME` หรือ `settings.baseURL` ที่สมบูรณ์ |
 | Vertex ไม่ปรากฏ | ระบุโปรเจกต์ที่ระบบหาได้ในการตั้งค่าผู้ให้บริการหรือตัวแปรโปรเจกต์ที่รองรับ การตั้ง ADC อย่างเดียวไม่เปิดใช้งานผู้ให้บริการ |
 | Bedrock ไม่ปรากฏ | ระบุ profile หรือแหล่งข้อมูลรับรองอื่นที่ห่วงโซ่ข้อมูลรับรองของ AWS รองรับ การตั้ง `AWS_REGION` เพียงอย่างเดียวเป็นเพียงการเลือกรีเจียน |
 | Ollama ไม่มีโมเดล | ยืนยันว่าเซิร์ฟเวอร์เปิด `/api/tags` และ `/api/show` ที่พาธที่อนุมานจาก `baseURL` และ `/api/show` รายงานความสามารถ `completion` |
 | Copilot ไม่มีโมเดล | ยืนยันว่าบัญชี OAuth ที่ใช้งานมีสิทธิ์ Copilot Chat การซิงค์โมเดลที่ล้มเหลวจะถูกบันทึกเป็น `failed to sync GitHub Copilot models` |
-| `Claude Code is not installed` | ติดตั้ง Claude Code หรือตั้ง `OPENCODE_CLAUDE_PATH` เป็นพาธของมัน |
+| `Claude Code is not installed` | ติดตั้ง Claude Code หรือตั้ง `ROSSA_AGENT_CLAUDE_PATH` เป็นพาธของมัน |
 | `Claude Code is not logged in` | รัน `claude auth login` แล้วเชื่อมต่อ Claude Agent อีกครั้ง เมื่อใช้ `configDir` ให้รันคำสั่งที่ข้อผิดพลาดแสดงสำหรับโฟลเดอร์นั้น |
 | `Claude Code ... is too old` | รัน `claude update` |
 
@@ -678,9 +678,9 @@ V2 ไม่รับ ID ผู้ให้บริการที่เลิ�
 ต่อเนื่องจะใช้คำนำหน้าคำขอที่ไม่เปลี่ยนและส่งเฉพาะเนื้อหาที่เพิ่มตั้งแต่การตอบกลับก่อนหน้า ลดการอัปโหลดใน
 เซสชันยาว
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "providers": {
     "openai": {
       "settings": { "transport": "http" },

@@ -1,6 +1,6 @@
 import { Option, Schema, SchemaTransformation } from "effect"
-import { withStatics } from "@opencode/schema/schema"
-import { Tool } from "@opencode/schema/tool"
+import { withStatics } from "@rossa-agent/schema/schema"
+import { Tool } from "@rossa-agent/schema/tool"
 import {
   type BaseRequest,
   CacheHint,

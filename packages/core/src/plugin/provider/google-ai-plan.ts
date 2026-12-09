@@ -1,6 +1,6 @@
-import type { Context } from "@opencode/plugin/effect/plugin"
-import { define } from "@opencode/plugin/effect/plugin"
-import { Model } from "@opencode/schema/model"
+import type { Context } from "@rossa-agent/plugin/effect/plugin"
+import { define } from "@rossa-agent/plugin/effect/plugin"
+import { Model } from "@rossa-agent/schema/model"
 import { Clock, Effect, Option, Schema } from "effect"
 import { HttpClient, HttpClientRequest } from "effect/http"
 import { Credential } from "../../credential.js"
@@ -29,7 +29,7 @@ const tokenURL = "https://oauth2.googleapis.com/token"
 const revokeURL = "https://oauth2.googleapis.com/revoke"
 const quotaScope = "https://www.googleapis.com/auth/generative-language.peruserquota"
 const baseURL = "https://generativelanguage.googleapis.com/v1beta"
-const modelPackage = "@opencode/ai/providers/google/interactions"
+const modelPackage = "@rossa-agent/ai/providers/google/interactions"
 // Google sends a refresh token only with fresh consent, so a sign-in that got none asks for consent next time.
 const reconsentKey = "google-ai-plan-reconsent"
 // The release models with Google's official names, Google's default first. Other IDs fail on the per-user quota
@@ -78,7 +78,7 @@ const Metadata = Schema.Struct({
 const decodeMetadata = Schema.decodeUnknownOption(Metadata)
 
 export const GoogleAIPlanPlugin = define({
-  id: "opencode.provider.google-ai-plan",
+  id: "rossa.provider.google-ai-plan",
   effect: Effect.fn(function* (ctx) {
     if (!(yield* Flag.enabled("google_ai_plan"))) return
     const http = yield* HttpClient.HttpClient
@@ -163,7 +163,7 @@ export const GoogleAIPlanPlugin = define({
           // Google attributes traffic by a plain <harness>/<semver> User-Agent, not App.useragent's longer form.
           request.headers.set(
             "user-agent",
-            `opencode/${/^\d+\.\d+\.\d+/.test(ctx.app.version) ? ctx.app.version : "0.0.0"}`,
+            `rossa/${/^\d+\.\d+\.\d+/.test(ctx.app.version) ? ctx.app.version : "0.0.0"}`,
           )
           event.request = request
         }),
@@ -183,8 +183,8 @@ export const GoogleAIPlanPlugin = define({
         const copy = unavailable ?? describe(status, message, text, wait)
         if (!copy) return
         yield* Effect.promise(() => event.response.body?.cancel() ?? Promise.resolve())
-        // 402 and a "usage limit" 429 are quota errors, which OpenCode shows once and doesn't retry. Any other 429 is
-        // a per-minute limit and keeps its headers, so OpenCode waits Retry-After and retries.
+        // 402 and a "usage limit" 429 are quota errors, which ROSSA shows once and doesn't retry. Any other 429 is
+        // a per-minute limit and keeps its headers, so ROSSA waits Retry-After and retries.
         const keep = status === 429 && !unavailable
         const headers = keep ? new Headers(event.response.headers) : undefined
         // Google's guidance: without a Retry-After, wait 15 seconds (or the time the message gives).
@@ -353,7 +353,7 @@ const refresh = (http: HttpClient.HttpClient, value: Credential.OAuth) =>
     })
   })
 
-// Disconnect Google Account: Google's /revoke takes the refresh token without a DPoP proof. OpenCode deletes the local
+// Disconnect Google Account: Google's /revoke takes the refresh token without a DPoP proof. ROSSA deletes the local
 // credential even when this fails.
 const revoke = (http: HttpClient.HttpClient, value: Credential.OAuth) =>
   http.execute(HttpClientRequest.post(revokeURL).pipe(HttpClientRequest.bodyUrlParams({ token: value.refresh }))).pipe(
@@ -417,7 +417,7 @@ function describe(status: number, message: string, body: string, retryAfter: num
       ? "Gemini API access isn't available in your region. See https://ai.google.dev/gemini-api/docs/available-regions."
       : undefined
   if (status === 429) {
-    // A neutral message, so wording such as "quota exceeded" can't make OpenCode treat it as a quota error.
+    // A neutral message, so wording such as "quota exceeded" can't make ROSSA treat it as a quota error.
     if (!/today's .*limit|per day|daily limit/i.test(message))
       return "Google is limiting requests right now. Retrying shortly."
     const reset = retryAfter > 0 ? ` It resets in ${duration(retryAfter)}.` : ""

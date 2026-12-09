@@ -1,12 +1,12 @@
 export * as ConfigFormatterPlugin from "./formatter.js"
 
-import { define } from "@opencode/plugin/effect/plugin"
-import type { Entry } from "@opencode/schema/config"
-import type { ConfigFormatter } from "@opencode/schema/config/formatter"
-import { FSUtil } from "@opencode/util/fs-util"
-import { Global } from "@opencode/util/global"
-import { Npm } from "@opencode/util/npm"
-import { AppProcess } from "@opencode/util/process"
+import { define } from "@rossa-agent/plugin/effect/plugin"
+import type { Entry } from "@rossa-agent/schema/config"
+import type { ConfigFormatter } from "@rossa-agent/schema/config/formatter"
+import { FSUtil } from "@rossa-agent/util/fs-util"
+import { Global } from "@rossa-agent/util/global"
+import { Npm } from "@rossa-agent/util/npm"
+import { AppProcess } from "@rossa-agent/util/process"
 import { Effect } from "effect"
 import { Config } from "../../config.js"
 import { Formatter } from "../../formatter.js"
@@ -15,7 +15,7 @@ import { Location } from "../../location.js"
 import { ConfigEntryObserver } from "./entry-observer.js"
 
 export const Plugin = define({
-  id: "opencode.config.formatter",
+  id: "rossa.config.formatter",
   effect: Effect.fn(function* (ctx) {
     const config = yield* Config.Service
     const formatter = yield* Formatter.Service

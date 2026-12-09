@@ -1,5 +1,5 @@
-import type { SkillApi } from "@opencode/client/promise/api"
-import type { Skill } from "@opencode/schema/skill"
+import type { SkillApi } from "@rossa-agent/client/promise/api"
+import type { Skill } from "@rossa-agent/schema/skill"
 import type { Types } from "effect"
 import type { Transform } from "./registration.js"
 

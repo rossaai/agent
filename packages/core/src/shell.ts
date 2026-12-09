@@ -21,13 +21,13 @@ import {
 } from "effect"
 import { ChildProcess } from "effect/process"
 import { produce } from "immer"
-import { Shell } from "@opencode/schema/shell"
-import { AppProcess } from "@opencode/util/process"
-import { CrossSpawnSpawner } from "@opencode/util/cross-spawn-spawner"
-import { makeGlobalNode, makeLocationNode } from "@opencode/util/effect/app-node"
-import { FSUtil } from "@opencode/util/fs-util"
-import { Global } from "@opencode/util/global"
-import type { ShellCreateBefore } from "@opencode/plugin/effect/shell"
+import { Shell } from "@rossa-agent/schema/shell"
+import { AppProcess } from "@rossa-agent/util/process"
+import { CrossSpawnSpawner } from "@rossa-agent/util/cross-spawn-spawner"
+import { makeGlobalNode, makeLocationNode } from "@rossa-agent/util/effect/app-node"
+import { FSUtil } from "@rossa-agent/util/fs-util"
+import { Global } from "@rossa-agent/util/global"
+import type { ShellCreateBefore } from "@rossa-agent/plugin/effect/shell"
 import { Bus } from "./bus.js"
 import { Config } from "./config.js"
 import { EnvironmentHost } from "./environment/host.js"
@@ -57,7 +57,7 @@ export const DIRECTORY = "shell"
 const SPAN_COMMAND_LIMIT = 200
 const STOP_GRACE = Duration.seconds(3)
 
-export const StopGrace = Context.Reference<Duration.Input>("@opencode/Shell/StopGrace", {
+export const StopGrace = Context.Reference<Duration.Input>("@rossa-agent/Shell/StopGrace", {
   defaultValue: () => STOP_GRACE,
 })
 // Bounds the reads a result needs when the daemon did not report the line count, so stopping a call stays quick.
@@ -185,7 +185,7 @@ export interface Interface {
   readonly handoffPrepared: (id: Shell.ID) => boolean
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/Shell") {}
+export class Service extends Context.Service<Service, Interface>()("@rossa-agent/Shell") {}
 
 export const cleanup = Effect.fn("Shell.cleanup")(function* () {
   const fs = yield* FSUtil.Service
@@ -273,7 +273,7 @@ export interface DaemonInterface {
 }
 
 /** The process daemon's shell commands, owned by the server and grouped by Location. */
-export class Daemon extends Context.Service<Daemon, DaemonInterface>()("@opencode/Shell/Daemon") {}
+export class Daemon extends Context.Service<Daemon, DaemonInterface>()("@rossa-agent/Shell/Daemon") {}
 
 // Unified process lifecycle (timeout, stop escalation, exit, retention eviction, removal) shared by
 // persistent daemon runs and Location-scoped spawned runs.
@@ -903,7 +903,7 @@ const layer = () =>
           cwd: input.cwd ?? cwdBase,
           timeout: input.timeout ?? 0,
           shell: target.shell ?? input.shell ?? (yield* shell.resolve({ priority: "config" })),
-          env: { ...baseEnv, TERM: "xterm-256color", OPENCODE_TERMINAL: "1" },
+          env: { ...baseEnv, TERM: "xterm-256color", ROSSA_AGENT_TERMINAL: "1" },
         }
         yield* hooks.trigger("shell", "create.before", invocation)
         if (before) yield* before(invocation)
@@ -1200,11 +1200,11 @@ function annotate(info: Info) {
       ? info.command.toWellFormed()
       : `${info.command.slice(0, SPAN_COMMAND_LIMIT).toWellFormed()}…`
   return Effect.annotateCurrentSpan({
-    "opencode.shell.id": info.id,
-    "opencode.shell.command": command,
+    "rossa.shell.id": info.id,
+    "rossa.shell.command": command,
     ...(typeof sessionID === "string" ? { "session.id": sessionID } : {}),
-    ...(info.metadata.background === true ? { "opencode.shell.background": true } : {}),
-    ...(info.status === "running" ? {} : { "opencode.shell.status": info.status }),
+    ...(info.metadata.background === true ? { "rossa.shell.background": true } : {}),
+    ...(info.status === "running" ? {} : { "rossa.shell.status": info.status }),
     ...(info.exit === undefined ? {} : { "process.exit.code": info.exit }),
   })
 }

@@ -1,11 +1,11 @@
 export * as HomeMemoryPlugin from "./home-memory.js"
 
-import { define, type Context } from "@opencode/plugin/effect/plugin"
-import { AbsolutePath } from "@opencode/schema/schema"
-import { SessionID } from "@opencode/schema/session-id"
-import type { SessionMessage } from "@opencode/schema/session-message"
-import { FSUtil } from "@opencode/util/fs-util"
-import { Global } from "@opencode/util/global"
+import { define, type Context } from "@rossa-agent/plugin/effect/plugin"
+import { AbsolutePath } from "@rossa-agent/schema/schema"
+import { SessionID } from "@rossa-agent/schema/session-id"
+import type { SessionMessage } from "@rossa-agent/schema/session-message"
+import { FSUtil } from "@rossa-agent/util/fs-util"
+import { Global } from "@rossa-agent/util/global"
 import { Cause, Clock, DateTime, Effect, Option, Schema, Semaphore } from "effect"
 import path from "path"
 import { Environment } from "../environment/index.js"
@@ -69,7 +69,7 @@ ${transcripts}
 </conversations>`
 
 export const Plugin = define({
-  id: "opencode.home-memory",
+  id: "rossa.home-memory",
   effect: Effect.fn("HomeMemoryPlugin")(function* (ctx) {
     if (!(yield* Flag.enabled("home_memory"))) return
     const environment = yield* Effect.serviceOption(Environment.Service)

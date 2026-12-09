@@ -1,22 +1,22 @@
 ---
 title: "نظرة عامة على API"
-description: "استخدم مفاتيح API الشخصية أو مفاتيح حسابات الخدمة للمصادقة لدى OpenCode Console API، وحدّد أذونات كل مفتاح."
+description: "استخدم مفاتيح API الشخصية أو مفاتيح حسابات الخدمة للمصادقة لدى ROSSA Console API، وحدّد أذونات كل مفتاح."
 ---
 
 تتيح لك Console API استدعاء النماذج وتصدير بيانات الاستخدام من البرامج النصية والتكاملات. ويتطلّب كل طلب مفتاح API
 للمصادقة.
 
 ```bash
-curl --fail-with-body "https://opencode.ai/inference/v1/models" \
+curl --fail-with-body "https://rossa.ai/inference/v1/models" \
   --header "Authorization: Bearer oc_sk_..."
 ```
 
 | API                                       | نقاط النهاية                                      |
 | ----------------------------------------- | ------------------------------------------------- |
-| [النماذج](/console/api/models)             | `https://opencode.ai/console/api/v1/models`       |
-| [الاستدلال](/console/api/inference)       | `https://opencode.ai/inference/...`               |
-| [المزوّدون](/console/api/providers)        | `https://opencode.ai/inference/custom/...`        |
-| [تصدير الاستخدام](/console/api/usage-export) | `https://opencode.ai/console/api/v2/usage/export` |
+| [النماذج](/console/api/models)             | `https://rossa.ai/console/api/v1/models`       |
+| [الاستدلال](/console/api/inference)       | `https://rossa.ai/inference/...`               |
+| [المزوّدون](/console/api/providers)        | `https://rossa.ai/inference/custom/...`        |
+| [تصدير الاستخدام](/console/api/usage-export) | `https://rossa.ai/console/api/v2/usage/export` |
 
 ## مفاتيح API
 

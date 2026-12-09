@@ -1,4 +1,4 @@
-import type { AutomationInfo } from "@opencode/client/promise"
+import type { AutomationInfo } from "@rossa-agent/client/promise"
 import { expect, test } from "@playwright/test"
 import { project, provider, REMOTE_SERVER, seed, SERVER, sessionHref } from "../utils/app"
 import { mockServers } from "../utils/mock-server"
@@ -6,7 +6,7 @@ import { mockWorkspace } from "../utils/workspace"
 
 test("inspects event and timer automations and manages the selected row", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
-  const directory = "C:/OpenCode/Atlas"
+  const directory = "C:/ROSSA/Atlas"
   const now = Date.UTC(2026, 10, 17, 9, 10)
 
   const base = {
@@ -184,7 +184,7 @@ test("manages a watch outside open locations and opens the recipient instead of 
     ],
     seed: {
       storage: {
-        "opencode.window.browser.dat:tabs": [
+        "rossa.window.browser.dat:tabs": [
           {
             type: "session",
             sessionId: "ses_parent",

@@ -1,4 +1,4 @@
-import { LocationLifecycle } from "@opencode/core/location-lifecycle"
+import { LocationLifecycle } from "@rossa-agent/core/location-lifecycle"
 import { Effect, Queue } from "effect"
 import { Socket } from "effect/socket"
 

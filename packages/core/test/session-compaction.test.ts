@@ -1,4 +1,4 @@
-import { TestAI } from "@opencode/ai/testing"
+import { TestAI } from "@rossa-agent/ai/testing"
 import { expect, test } from "bun:test"
 import {
   AIError,
@@ -8,48 +8,48 @@ import {
   Message,
   ToolDefinition,
   type LLMRequest,
-} from "@opencode/ai/effect"
-import { OpenAIChat } from "@opencode/ai/internal/protocols"
-import { Google } from "@opencode/ai/providers/google"
-import { Database } from "@opencode/core/database/database"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { aiClient } from "@opencode/core/effect/app-node-platform"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Bus } from "@opencode/core/bus"
-import { EventTable } from "@opencode/core/event/sql"
-import { Instructions } from "@opencode/core/instructions/index"
-import { Flag } from "@opencode/core/flag"
-import { Job } from "@opencode/core/job"
-import { SessionCompaction } from "@opencode/core/session/compaction"
-import { SessionCompactionBackground } from "@opencode/core/session/compaction-background"
-import { CodeModeAgents } from "@opencode/core/codemode/agents"
-import { SessionCompactionSubagents } from "@opencode/core/session/compaction-subagents"
-import type { SessionContext } from "@opencode/core/session/context"
-import { MessageDecodeError } from "@opencode/core/session/error"
-import { SessionEvent } from "@opencode/core/session/event"
-import { SessionHistory } from "@opencode/core/session/history"
-import { SessionMessage } from "@opencode/core/session/message"
-import { SessionModelRequest } from "@opencode/core/session/model-request"
-import { PluginHooks } from "@opencode/core/plugin/hooks"
-import { Token } from "@opencode/core/util/token"
-import { SessionProjector } from "@opencode/core/session/projector"
-import { SessionRecentText } from "@opencode/core/session/recent-text"
-import { SessionRunnerModel } from "@opencode/core/session/runner/model"
-import { toLLMMessages } from "@opencode/core/session/runner/to-llm-message"
-import { SessionMessageTable, SessionTable } from "@opencode/core/session/sql"
-import { SessionStore } from "@opencode/core/session/store"
-import { Session } from "@opencode/core/session"
-import { Location } from "@opencode/core/location"
-import { Project } from "@opencode/core/project"
-import { ProjectTable } from "@opencode/core/project/sql"
-import { App } from "@opencode/core/app"
-import { Agent } from "@opencode/core/agent"
-import { Model } from "@opencode/core/model"
-import { Provider } from "@opencode/core/provider"
-import { AbsolutePath } from "@opencode/core/schema"
-import { Money } from "@opencode/schema/money"
-import { Skill } from "@opencode/schema/skill"
-import { Shell } from "@opencode/schema/shell"
+} from "@rossa-agent/ai/effect"
+import { OpenAIChat } from "@rossa-agent/ai/internal/protocols"
+import { Google } from "@rossa-agent/ai/providers/google"
+import { Database } from "@rossa-agent/core/database/database"
+import { AppNodeBuilder } from "@rossa-agent/core/effect/app-node-builder"
+import { aiClient } from "@rossa-agent/core/effect/app-node-platform"
+import { LayerNode } from "@rossa-agent/util/effect/layer-node"
+import { Bus } from "@rossa-agent/core/bus"
+import { EventTable } from "@rossa-agent/core/event/sql"
+import { Instructions } from "@rossa-agent/core/instructions/index"
+import { Flag } from "@rossa-agent/core/flag"
+import { Job } from "@rossa-agent/core/job"
+import { SessionCompaction } from "@rossa-agent/core/session/compaction"
+import { SessionCompactionBackground } from "@rossa-agent/core/session/compaction-background"
+import { CodeModeAgents } from "@rossa-agent/core/codemode/agents"
+import { SessionCompactionSubagents } from "@rossa-agent/core/session/compaction-subagents"
+import type { SessionContext } from "@rossa-agent/core/session/context"
+import { MessageDecodeError } from "@rossa-agent/core/session/error"
+import { SessionEvent } from "@rossa-agent/core/session/event"
+import { SessionHistory } from "@rossa-agent/core/session/history"
+import { SessionMessage } from "@rossa-agent/core/session/message"
+import { SessionModelRequest } from "@rossa-agent/core/session/model-request"
+import { PluginHooks } from "@rossa-agent/core/plugin/hooks"
+import { Token } from "@rossa-agent/core/util/token"
+import { SessionProjector } from "@rossa-agent/core/session/projector"
+import { SessionRecentText } from "@rossa-agent/core/session/recent-text"
+import { SessionRunnerModel } from "@rossa-agent/core/session/runner/model"
+import { toLLMMessages } from "@rossa-agent/core/session/runner/to-llm-message"
+import { SessionMessageTable, SessionTable } from "@rossa-agent/core/session/sql"
+import { SessionStore } from "@rossa-agent/core/session/store"
+import { Session } from "@rossa-agent/core/session"
+import { Location } from "@rossa-agent/core/location"
+import { Project } from "@rossa-agent/core/project"
+import { ProjectTable } from "@rossa-agent/core/project/sql"
+import { App } from "@rossa-agent/core/app"
+import { Agent } from "@rossa-agent/core/agent"
+import { Model } from "@rossa-agent/core/model"
+import { Provider } from "@rossa-agent/core/provider"
+import { AbsolutePath } from "@rossa-agent/core/schema"
+import { Money } from "@rossa-agent/schema/money"
+import { Skill } from "@rossa-agent/schema/skill"
+import { Shell } from "@rossa-agent/schema/shell"
 import { DateTime, Deferred, Effect, Fiber, Layer, Schema, Stream, Tracer } from "effect"
 import { TestClock } from "effect/testing"
 import { asc, eq, inArray, sql } from "drizzle-orm"
@@ -736,15 +736,15 @@ it.effect("manual compaction summarizes short context instead of no-op", () =>
     expect(requests).toHaveLength(1)
     expect(requests[0]?.affinity).toBe(parentID)
     expect(requests[0]?.http?.headers).toEqual({
-      "x-opencode-session-id": session.id,
-      "x-opencode-parent-session-id": parentID,
+      "x-rossa-session-id": session.id,
+      "x-rossa-parent-session-id": parentID,
       "x-session-affinity": parentID,
       "X-Session-Id": parentID,
       "x-parent-session-id": parentID,
       "User-Agent": App.useragent(App.make()),
-      "x-opencode-project": Project.ID.global,
-      "x-opencode-session": parentID,
-      "x-opencode-client": "opencode",
+      "x-rossa-project": Project.ID.global,
+      "x-rossa-session": parentID,
+      "x-rossa-client": "rossa",
     })
     expect(requests[0]?.maxTokens).toBe(30_000)
     expect(JSON.stringify(requests[0]?.messages)).toContain("Manual compaction should include this short conversation.")

@@ -1,5 +1,5 @@
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Global } from "@opencode/util/global"
+import { LayerNode } from "@rossa-agent/util/effect/layer-node"
+import { Global } from "@rossa-agent/util/global"
 import { Commands } from "../commands"
 import { Runtime } from "../../framework/runtime"
 import { Config } from "../../config"
@@ -8,11 +8,11 @@ import { CliError } from "effect/cli"
 import { ServerConnection } from "../../services/server-connection"
 import { Updater } from "../../services/updater"
 import { UpdatePreflight } from "../../services/update-preflight"
-import { Npm } from "@opencode/util/npm"
-import { OPENCODE_ARTIFACT, OPENCODE_CHANNEL, OPENCODE_HIGHLIGHTS, OPENCODE_VERSION } from "../../version"
+import { Npm } from "@rossa-agent/util/npm"
+import { ROSSA_AGENT_ARTIFACT, ROSSA_AGENT_CHANNEL, ROSSA_AGENT_HIGHLIGHTS, ROSSA_AGENT_VERSION } from "../../version"
 import { Env } from "../../env"
-import { Service } from "@opencode/client/effect/service"
-import { OpenCode } from "@opencode/client/promise"
+import { Service } from "@rossa-agent/client/effect/service"
+import { ROSSA } from "@rossa-agent/client/promise"
 import { findSession } from "../../session-target"
 import { errorMessage } from "../../util/error"
 
@@ -26,7 +26,7 @@ export default Runtime.handler(Commands, (input) =>
         Effect.map((info) => info.type === "Directory"),
         Effect.orElseSucceed(() => false),
       )
-      // `opencode login` reads as a mistyped command more often than a directory, so answer with help, not ENOENT.
+      // `agent login` reads as a mistyped command more often than a directory, so answer with help, not ENOENT.
       if (!isDirectory)
         return yield* new CliError.ShowHelp({
           commandPath: [Commands.name],
@@ -60,7 +60,7 @@ export default Runtime.handler(Commands, (input) =>
       },
     }).pipe(
       Effect.tapError(() =>
-        Effect.promise(() => preflight.fail("OpenCode update could not start the new background service")),
+        Effect.promise(() => preflight.fail("ROSSA update could not start the new background service")),
       ),
     )
     const session = Option.getOrUndefined(input.session)
@@ -69,7 +69,7 @@ export default Runtime.handler(Commands, (input) =>
       session !== undefined &&
       (yield* Effect.tryPromise({
         try: () =>
-          findSession(OpenCode.make({ baseUrl: server.endpoint.url, headers: Service.headers(server.endpoint) }), session),
+          findSession(ROSSA.make({ baseUrl: server.endpoint.url, headers: Service.headers(server.endpoint) }), session),
         catch: (cause) => new Error(errorMessage(cause)),
       })) !== undefined
     const updater = yield* Updater.Service
@@ -106,13 +106,13 @@ export default Runtime.handler(Commands, (input) =>
     const runFork = Effect.runForkWith(context)
     const runPromise = Effect.runPromiseWith(context)
     const service = server.service
-    const { run } = yield* Effect.promise(() => import("@opencode/tui"))
+    const { run } = yield* Effect.promise(() => import("@rossa-agent/tui"))
     yield* run({
       app: {
-        name: process.env.OPENCODE_CLIENT ?? OPENCODE_ARTIFACT,
-        version: OPENCODE_VERSION,
-        channel: process.env.OPENCODE_TUI_CHANNEL ?? OPENCODE_CHANNEL,
-        highlights: OPENCODE_HIGHLIGHTS,
+        name: process.env.ROSSA_AGENT_CLIENT ?? ROSSA_AGENT_ARTIFACT,
+        version: ROSSA_AGENT_VERSION,
+        channel: process.env.ROSSA_AGENT_TUI_CHANNEL ?? ROSSA_AGENT_CHANNEL,
+        highlights: ROSSA_AGENT_HIGHLIGHTS,
       },
       server: {
         endpoint: server.endpoint,

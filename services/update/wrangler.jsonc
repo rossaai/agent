@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "opencode-update",
+  "name": "rossa-update",
   "main": "src/index.ts",
   "compatibility_date": "2026-07-21",
   "workers_dev": false,
@@ -14,18 +14,18 @@
   ],
   "routes": [
     {
-      "pattern": "opencode.ai/update",
-      "zone_name": "opencode.ai",
+      "pattern": "rossa.ai/update",
+      "zone_name": "rossa.ai",
     },
     {
-      "pattern": "opencode.ai/update/*",
-      "zone_name": "opencode.ai",
+      "pattern": "rossa.ai/update/*",
+      "zone_name": "rossa.ai",
     },
   ],
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "opencode-update",
+      "database_name": "rossa-update",
       "database_id": "2c010a96-811f-43d5-804d-7188534e5858",
       "migrations_dir": "migrations",
     },

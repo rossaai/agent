@@ -1,3 +1,3 @@
-# @opencode/core
+# @rossa-agent/core
 
-Core runtime services for OpenCode.
+Core runtime services for ROSSA.

@@ -1,11 +1,11 @@
 export * as WarmingPlugin from "./warming.js"
 
-import { define } from "@opencode/plugin/effect/plugin"
-import type { SessionHooks } from "@opencode/plugin/effect/session"
-import type { Provider } from "@opencode/schema/provider"
-import type { Session } from "@opencode/schema/session"
-import { ConfigWarming } from "@opencode/schema/config/warming"
-import { withoutParentSpan } from "@opencode/util/observability/tracing"
+import { define } from "@rossa-agent/plugin/effect/plugin"
+import type { SessionHooks } from "@rossa-agent/plugin/effect/session"
+import type { Provider } from "@rossa-agent/schema/provider"
+import type { Session } from "@rossa-agent/schema/session"
+import { ConfigWarming } from "@rossa-agent/schema/config/warming"
+import { withoutParentSpan } from "@rossa-agent/util/observability/tracing"
 import { Cause, Clock, Data, Deferred, Duration, Effect, FiberMap, Option, Schema, Stream } from "effect"
 import { Config } from "../config.js"
 import { resolveModel } from "./optimize.js"
@@ -38,7 +38,7 @@ const fallbackInterval = Duration.minutes(4)
 const fallbackTTL = Duration.minutes(5)
 
 export const Plugin = define({
-  id: "opencode.warming",
+  id: "rossa.warming",
   effect: Effect.fn(function* (ctx) {
     const config = yield* Config.Service
     // A model's or provider's `cache.warming` overrides the top-level `warming`.

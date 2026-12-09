@@ -1,10 +1,10 @@
 import { describe, expect } from "bun:test"
 import { Effect, Schema, SchemaTransformation } from "effect"
-import { Bus } from "@opencode/core/bus"
-import { Database } from "@opencode/core/database/database"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { Event } from "@opencode/schema/event"
-import { LayerNode } from "@opencode/util/effect/layer-node"
+import { Bus } from "@rossa-agent/core/bus"
+import { Database } from "@rossa-agent/core/database/database"
+import { AppNodeBuilder } from "@rossa-agent/core/effect/app-node-builder"
+import { Event } from "@rossa-agent/schema/event"
+import { LayerNode } from "@rossa-agent/util/effect/layer-node"
 import { testEffect } from "./lib/effect"
 
 // Default Bus configuration: durable payloads are not persisted.

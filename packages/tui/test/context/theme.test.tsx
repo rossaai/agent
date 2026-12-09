@@ -2,10 +2,10 @@
 import { CliRenderEvents, RGBA, type TerminalColors } from "@opentui/core"
 import { testRender } from "@opentui/solid"
 import { expect, test } from "bun:test"
-import { resolveThemeDocument } from "@opencode/theme/tui"
+import { resolveThemeDocument } from "@rossa-agent/theme/tui"
 import { ConfigProvider, useConfig, type Info } from "../../src/config"
 import { ThemeProvider, useTheme, useThemes } from "../../src/context/theme"
-import { getOpenCodeTheme, getOpenCodeClassicTheme } from "../../src/theme"
+import { getROSSATheme, getROSSAClassicTheme } from "../../src/theme"
 import { emptyThemeSource, tmpdir } from "../fixture/fixture"
 import { TestTuiContexts } from "../fixture/tui-environment"
 import { createTuiResolvedConfig } from "../fixture/tui-runtime"
@@ -58,9 +58,9 @@ test("the system theme follows a palette reply that arrives after the query", as
   }
 })
 
-test("names the new theme opencode and the previous one opencode-classic", async () => {
+test("names the new theme rossa and the previous one rossa-classic", async () => {
   await using temporary = await tmpdir()
-  const settings: Info = { theme: { name: "opencode" } }
+  const settings: Info = { theme: { name: "rossa" } }
   let config!: ReturnType<typeof useConfig>
   let themes!: ReturnType<typeof useThemes>
   let theme!: ReturnType<typeof useTheme>
@@ -92,12 +92,12 @@ test("names the new theme opencode and the previous one opencode-classic", async
   try {
     app.renderer.start()
     await app.waitForFrame(() => themes !== undefined)
-    const newTheme = resolveThemeDocument(getOpenCodeTheme(), "dark").background.base
-    const classic = resolveThemeDocument(getOpenCodeClassicTheme(), "dark").background.base
+    const newTheme = resolveThemeDocument(getROSSATheme(), "dark").background.base
+    const classic = resolveThemeDocument(getROSSAClassicTheme(), "dark").background.base
     expect(theme.background.base.equals(newTheme)).toBeTrue()
-    expect(themes.set("opencode-classic")).toBeTrue()
+    expect(themes.set("rossa-classic")).toBeTrue()
     expect(theme.background.base.equals(classic)).toBeTrue()
-    expect(themes.set("opencode2")).toBeTrue()
+    expect(themes.set("rossa2")).toBeTrue()
     expect(theme.background.base.equals(newTheme)).toBeTrue()
 
     // The names do not depend on the new designs experiment.
@@ -105,13 +105,13 @@ test("names the new theme opencode and the previous one opencode-classic", async
       draft.experimental = { "new-designs": false }
     })
     expect(theme.background.base.equals(newTheme)).toBeTrue()
-    expect(themes.has("opencode-classic")).toBeTrue()
+    expect(themes.has("rossa-classic")).toBeTrue()
   } finally {
     app.renderer.destroy()
   }
 })
 
-test("removing theme or theme.name from config reverts to opencode", async () => {
+test("removing theme or theme.name from config reverts to rossa", async () => {
   await using temporary = await tmpdir()
   let settings: Info = { theme: { name: "gruvbox", mode: "light" } }
   let config!: ReturnType<typeof useConfig>
@@ -149,34 +149,34 @@ test("removing theme or theme.name from config reverts to opencode", async () =>
 
   try {
     await app.renderOnce()
-    const opencodeLight = resolveThemeDocument(getOpenCodeTheme(), "light").background.base
+    const rossaLight = resolveThemeDocument(getROSSATheme(), "light").background.base
     expect(themes.selected).toBe("gruvbox")
     expect(themes.mode()).toBe("light")
-    expect(theme.background.base.equals(opencodeLight)).toBeFalse()
+    expect(theme.background.base.equals(rossaLight)).toBeFalse()
 
-    // Removing theme.name reverts to opencode while preserving pinned mode.
+    // Removing theme.name reverts to rossa while preserving pinned mode.
     await config.update((draft) => {
       delete draft.theme?.name
     })
     await app.renderOnce()
-    expect(themes.selected).toBe("opencode")
+    expect(themes.selected).toBe("rossa")
     expect(themes.mode()).toBe("light")
-    expect(theme.background.base.equals(opencodeLight)).toBeTrue()
+    expect(theme.background.base.equals(rossaLight)).toBeTrue()
 
-    // Re-applying a theme and removing the entire theme block also reverts to opencode.
+    // Re-applying a theme and removing the entire theme block also reverts to rossa.
     await config.update((draft) => {
       draft.theme = { name: "gruvbox", mode: "light" }
     })
     await app.renderOnce()
     expect(themes.selected).toBe("gruvbox")
-    expect(theme.background.base.equals(opencodeLight)).toBeFalse()
+    expect(theme.background.base.equals(rossaLight)).toBeFalse()
 
     await config.update((draft) => {
       delete draft.theme
     })
     await app.renderOnce()
-    expect(themes.selected).toBe("opencode")
-    expect(theme.background.base.equals(opencodeLight)).toBeTrue()
+    expect(themes.selected).toBe("rossa")
+    expect(theme.background.base.equals(rossaLight)).toBeTrue()
   } finally {
     app.renderer.destroy()
   }

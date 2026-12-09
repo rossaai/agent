@@ -1,9 +1,9 @@
 ---
 title: "Leverandører"
-description: "Koble OpenCode til modellleverandører som OpenCode Go, ChatGPT, Amazon Bedrock, Google Vertex, GitHub Copilot og Ollama, eller legg til en egen leverandør."
+description: "Koble ROSSA til modellleverandører som ROSSA Go, ChatGPT, Amazon Bedrock, Google Vertex, GitHub Copilot og Ollama, eller legg til en egen leverandør."
 ---
 
-OpenCode bruker katalogen over leverandører og modeller fra [models.dev](https://models.dev). Hos de fleste leverandører
+ROSSA bruker katalogen over leverandører og modeller fra [models.dev](https://models.dev). Hos de fleste leverandører
 må du koble til en konto før du velger modell.
 
 ## Oppsett
@@ -17,12 +17,12 @@ Kjør `/connect`, velg en leverandør og oppgi tilgangsopplysningene. Kjør dere
 
 ## Go
 
-[OpenCode Go](/console/go) er et valgfritt abonnement som gir tilgang til kodingsmodeller OpenCode-teamet har testet.
-Abonner i [Console](https://opencode.ai/console), kopier API-nøkkelen og bruk den til å koble til **OpenCode Go**.
+[ROSSA Go](/console/go) er et valgfritt abonnement som gir tilgang til kodingsmodeller ROSSA-teamet har testet.
+Abonner i [Console](https://rossa.ai/console), kopier API-nøkkelen og bruk den til å koble til **ROSSA Go**.
 
 ```text
 /connect
-# Select OpenCode Go, then paste your API key.
+# Select ROSSA Go, then paste your API key.
 /models
 ```
 
@@ -31,7 +31,7 @@ Se [Go-veiledningen](/console/go) for bruksgrenser, endpoints og informasjon om 
 ## ChatGPT
 
 Du kan bruke et ChatGPT Plus or Pro-abonnement i stedet for en API-nøkkel fra OpenAI. Koble til **OpenAI** og velg **Sign in with ChatGPT**
-eller en av de eldre påloggingsmetodene for **Codex**. Bruken går av kvoten i abonnementet, så OpenCode viser ingen kostnad for disse modellene.
+eller en av de eldre påloggingsmetodene for **Codex**. Bruken går av kvoten i abonnementet, så ROSSA viser ingen kostnad for disse modellene.
 
 ```text
 /connect
@@ -40,7 +40,7 @@ eller en av de eldre påloggingsmetodene for **Codex**. Bruken går av kvoten i 
 
 ### Kontekstgrenser
 
-For disse påloggingene setter OpenCode som standard en lavere grense for kontekstvinduet enn modellen faktisk støtter.
+For disse påloggingene setter ROSSA som standard en lavere grense for kontekstvinduet enn modellen faktisk støtter.
 Grensene er de samme som standardgrensene i Codex, så du bruker opp kvoten omtrent like raskt som i andre OpenAI-produkter.
 
 | Modell                | Inndatagrense |
@@ -51,9 +51,9 @@ Grensene er de samme som standardgrensene i Codex, så du bruker opp kvoten omtr
 Hvis du vil bruke modellens faktiske grense, slår du av pluginen som setter kontekstgrensen. Prefikset `-` deaktiverer
 den innebygde pluginen i konfigurasjonen uten å slå av de andre.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "plugins": ["-opencode.provider.openai-context-caps"],
+  "plugins": ["-rossa.provider.openai-context-caps"],
 }
 ```
 
@@ -82,14 +82,14 @@ Se [Claude Agent](/claude-agent) for detaljer.
 Legg til en leverandør hvis API-et ikke allerede finnes i katalogen. Dette eksempelet viser hvordan du angir
 tilgangsopplysninger, pakke, endpoint og den første modellen for en OpenAI-kompatibel leverandør.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "providers": {
     "acme": {
       "name": "Acme",
       "env": ["ACME_API_KEY"],
-      "package": "@opencode/ai/providers/openai-compatible",
+      "package": "@rossa-agent/ai/providers/openai-compatible",
       "settings": {
         "baseURL": "https://llm.acme.example/v1",
       },
@@ -112,19 +112,19 @@ Nøkkelen i `providers`-objektet er leverandør-ID-en du bruker i modellreferans
 | `package` | Leverandørpakken som brukes ved kjøring. |
 | `canonical` | ID-en til den innebygde leverandøren som standardverdiene i katalogen arves fra. |
 | `compatibility` | API-særegenheter som deles av hver modell fra denne leverandøren. Se [Kompatibilitet](/models#compatibility). |
-| `settings` | OpenCode-innstillinger med definerte typer og JSON-alternativer som sendes til leverandørpakken. |
+| `settings` | ROSSA-innstillinger med definerte typer og JSON-alternativer som sendes til leverandørpakken. |
 | `headers` | HTTP-headere med strengverdi som legges til forespørsler. |
 | `body` | JSON-felt som flettes inn i innholdet i forespørslene. |
-| `models` | Modeller som skal legges til eller overstyres, med OpenCode-modell-ID som nøkkel. |
+| `models` | Modeller som skal legges til eller overstyres, med ROSSA-modell-ID som nøkkel. |
 
 ## Endpoint
 
 Overstyr `settings.baseURL` for å sende forespørsler til en leverandør fra katalogen via en proxy eller et kompatibelt endpoint. Den eksisterende pakken,
 modellene og tilkoblingen gjelder fortsatt.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "providers": {
     "anthropic": {
       "settings": {
@@ -141,9 +141,9 @@ modellene og tilkoblingen gjelder fortsatt.
 
 Bruk `headers` for ekstra HTTP-headere og `body` for JSON-felt som skal flettes inn i innholdet i hver forespørsel.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "providers": {
     "openai": {
       "headers": {
@@ -151,7 +151,7 @@ Bruk `headers` for ekstra HTTP-headere og `body` for JSON-felt som skal flettes 
       },
       "body": {
         "metadata": {
-          "application": "opencode",
+          "application": "rossa",
         },
       },
     },
@@ -161,9 +161,9 @@ Bruk `headers` for ekstra HTTP-headere og `body` for JSON-felt som skal flettes 
 
 Begge feltene kan også angis på en modell eller variant når bare en del av en leverandørs trafikk trenger overstyringen.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "providers": {
     "openai": {
       "models": {
@@ -184,16 +184,16 @@ Begge feltene kan også angis på en modell eller variant når bare en del av en
 
 ## Tidsavbrudd
 
-For HTTP-forespørsler venter OpenCode opptil fem minutter på svarheaderne og opptil femten minutter mellom delene av et
+For HTTP-forespørsler venter ROSSA opptil fem minutter på svarheaderne og opptil femten minutter mellom delene av et
 strømmet svar. Sett leverandørens `settings.headerTimeout` eller `settings.chunkTimeout` til et antall millisekunder
 for å endre ventetiden, eller til `false` for å slå av grensen. `settings.timeout` begrenser den totale tiden fra
 forespørselen sendes til hele svaret er mottatt. Den har ingen standardverdi. Innstillingene gjelder for hele
 leverandøren, ikke for enkeltmodeller eller varianter. Med WebSocket begrenser `chunkTimeout` i stedet ventetiden
 mellom rammer. Standardverdien er da tretti minutter.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "providers": {
     "anthropic": {
       "settings": {
@@ -205,7 +205,7 @@ mellom rammer. Standardverdien er da tretti minutter.
 }
 ```
 
-Hvis en forespørsel overskrider en tidsgrense, oppstår en transportfeil. OpenCode prøver forespørselen på nytt opptil
+Hvis en forespørsel overskrider en tidsgrense, oppstår en transportfeil. ROSSA prøver forespørselen på nytt opptil
 tre ganger.
 
 ## Forespørselskoding
@@ -216,9 +216,9 @@ Bruk bare komprimering som endpointet støtter: De fleste leverandører og gatew
 For OpenAI brukes `"zstd"` som standard hvis du er logget inn med ChatGPT og ikke har angitt en egen `baseURL`.
 Med API-nøkkel sendes ukomprimert JSON. WebSocket-meldinger påvirkes ikke.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "providers": {
     "openai": {
       "settings": { "encoding": "none" },
@@ -232,12 +232,12 @@ Med API-nøkkel sendes ukomprimert JSON. WebSocket-meldinger påvirkes ikke.
 `package`-feltet velger kjøretiden som kommuniserer med en leverandør. Bruk den kompatible kjøretiden for API-er som
 implementerer OpenAIs forespørselsformat.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "providers": {
     "acme": {
-      "package": "@opencode/ai/providers/openai-compatible",
+      "package": "@rossa-agent/ai/providers/openai-compatible",
       "settings": {
         "baseURL": "https://llm.acme.example/v1",
       },
@@ -251,38 +251,38 @@ implementerer OpenAIs forespørselsformat.
 
 Blant de innebygde leverandørpakkene finner du:
 
-- `@opencode/ai/providers/openai`
-- `@opencode/ai/providers/openai/chat`
-- `@opencode/ai/providers/openai/responses`
-- `@opencode/ai/providers/openai-compatible`
-- `@opencode/ai/providers/openai-compatible/responses`
-- `@opencode/ai/providers/anthropic`
-- `@opencode/ai/providers/anthropic-compatible`
-- `@opencode/ai/providers/google`
-- `@opencode/ai/providers/google-vertex`
-- `@opencode/ai/providers/google-vertex/gemini`
-- `@opencode/ai/providers/google-vertex/chat`
-- `@opencode/ai/providers/google-vertex/responses`
-- `@opencode/ai/providers/google-vertex/messages`
-- `@opencode/ai/providers/azure`
-- `@opencode/ai/providers/azure/chat`
-- `@opencode/ai/providers/azure/responses`
-- `@opencode/ai/providers/amazon-bedrock`
-- `@opencode/ai/providers/amazon-bedrock/mantle`
-- `@opencode/ai/providers/amazon-bedrock/mantle/chat`
-- `@opencode/ai/providers/amazon-bedrock/mantle/messages`
-- `@opencode/ai/providers/amazon-bedrock/mantle/responses`
-- `@opencode/ai/providers/openrouter`
-- `@opencode/ai/providers/xai`
+- `@rossa-agent/ai/providers/openai`
+- `@rossa-agent/ai/providers/openai/chat`
+- `@rossa-agent/ai/providers/openai/responses`
+- `@rossa-agent/ai/providers/openai-compatible`
+- `@rossa-agent/ai/providers/openai-compatible/responses`
+- `@rossa-agent/ai/providers/anthropic`
+- `@rossa-agent/ai/providers/anthropic-compatible`
+- `@rossa-agent/ai/providers/google`
+- `@rossa-agent/ai/providers/google-vertex`
+- `@rossa-agent/ai/providers/google-vertex/gemini`
+- `@rossa-agent/ai/providers/google-vertex/chat`
+- `@rossa-agent/ai/providers/google-vertex/responses`
+- `@rossa-agent/ai/providers/google-vertex/messages`
+- `@rossa-agent/ai/providers/azure`
+- `@rossa-agent/ai/providers/azure/chat`
+- `@rossa-agent/ai/providers/azure/responses`
+- `@rossa-agent/ai/providers/amazon-bedrock`
+- `@rossa-agent/ai/providers/amazon-bedrock/mantle`
+- `@rossa-agent/ai/providers/amazon-bedrock/mantle/chat`
+- `@rossa-agent/ai/providers/amazon-bedrock/mantle/messages`
+- `@rossa-agent/ai/providers/amazon-bedrock/mantle/responses`
+- `@rossa-agent/ai/providers/openrouter`
+- `@rossa-agent/ai/providers/xai`
 
-Du kan også bruke en npm-pakke som `@acme/opencode-provider` eller en absolutt `file://`-URL for en lokal pakke.
+Du kan også bruke en npm-pakke som `@acme/rossa-provider` eller en absolutt `file://`-URL for en lokal pakke.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "providers": {
     "acme": {
-      "package": "@acme/opencode-provider",
+      "package": "@acme/rossa-provider",
       "models": { "acme-coder": {} },
     },
   },
@@ -291,12 +291,12 @@ Du kan også bruke en npm-pakke som `@acme/opencode-provider` eller en absolutt 
 
 ## Modeller
 
-Legg til eller overstyr modeller i leverandørens `models`-objekt. Nøkkelen er modell-ID-en OpenCode bruker, mens `modelID`
+Legg til eller overstyr modeller i leverandørens `models`-objekt. Nøkkelen er modell-ID-en ROSSA bruker, mens `modelID`
 endrer ID-en som sendes til leverandøren.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "model": "openai/coding",
   "providers": {
     "openai": {
@@ -318,8 +318,8 @@ endrer ID-en som sendes til leverandøren.
 | `family` | Modellfamilie som brukes til å gruppere relaterte modeller. |
 | `type` | Hva modellen produserer: `chat`, `decision`, `image`, `video`, `realtime`, `embedding` eller `transcription`. Standardverdien er `chat`. Du kan bare velge chatmodeller for økter. Sanntidsmodeller som svarer med tale, kan brukes til tale med mindre `disabled: true` er angitt. |
 | `releaseDate` | Utgivelsesdato som `YYYY-MM-DD` eller `YYYY-MM`. |
-| `package` | Overstyrer leverandørpakken for denne modellen. For en transkripsjonsmodell angir du transkripsjonsprotokollen, for eksempel `@opencode/ai/protocols/openai-transcription`. For sanntidsmodeller angir du ingen pakke, fordi taleøkter startes via modellens API. |
-| `settings` | OpenCode-kontroller på modellnivå og pakkespesifikke JSON-innstillinger. |
+| `package` | Overstyrer leverandørpakken for denne modellen. For en transkripsjonsmodell angir du transkripsjonsprotokollen, for eksempel `@rossa-agent/ai/protocols/openai-transcription`. For sanntidsmodeller angir du ingen pakke, fordi taleøkter startes via modellens API. |
+| `settings` | ROSSA-kontroller på modellnivå og pakkespesifikke JSON-innstillinger. |
 | `headers` | Flere forespørselsheadere med strengverdi. |
 | `body` | Ekstra JSON-felt i forespørselens innhold. |
 | `capabilities` | Verktøystøtte, godtatte inndata- og utdatamedietyper, temperaturstøtte og resonneringskontroller. |
@@ -337,9 +337,9 @@ Standard-endpointet for Azure i katalogen krever et ressursnavn i tillegg til ti
 én gang, og koble deretter til en API-nøkkel eller bruk Microsoft Entra ID-økten fra Azure CLI som beskrevet i
 [Leverandørkontoer](/cli/providers).
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "providers": {
     "azure": {
       "settings": {
@@ -378,39 +378,39 @@ az login --tenant TENANT_ID
 az account set --subscription NAME_OR_ID
 ```
 
-Du kan oppgi ressursnavnet til OpenCode-serveren med `AZURE_RESOURCE_NAME` i stedet for å angi det i konfigurasjonen. Den eldre
+Du kan oppgi ressursnavnet til ROSSA-serveren med `AZURE_RESOURCE_NAME` i stedet for å angi det i konfigurasjonen. Den eldre
 variabelen `AZURE_COGNITIVE_SERVICES_RESOURCE_NAME` virker også.
 
 ### Utrullinger
 
-Azure gjør modeller tilgjengelige gjennom utrullinger. OpenCode viser derfor utrullingene i ressursen din i stedet for
+Azure gjør modeller tilgjengelige gjennom utrullinger. ROSSA viser derfor utrullingene i ressursen din i stedet for
 hele Azure-katalogen. Listen lastes inn i bakgrunnen etter oppstart, tilkobling og kontobytte. Hvis du legger til en
-utrulling senere, kan du oppdatere listen ved å starte OpenCode på nytt eller koble til på nytt.
+utrulling senere, kan du oppdatere listen ved å starte ROSSA på nytt eller koble til på nytt.
 
 - Hele katalogen er tilgjengelig til listen for tilkoblingen er lastet inn, eller hvis den ikke kan lastes inn.
-- Hvis en oppdatering for samme tilkobling mislykkes, beholder OpenCode den siste fullstendige listen.
-- Når du bytter konto, viser OpenCode først hele katalogen, aldri listen for forrige konto.
+- Hvis en oppdatering for samme tilkobling mislykkes, beholder ROSSA den siste fullstendige listen.
+- Når du bytter konto, viser ROSSA først hele katalogen, aldri listen for forrige konto.
 - Utrullinger arver grenser, kostnader og egenskaper fra de tilsvarende modellene i katalogen.
 
-OpenCode bruker utrullingsnavnene som modell-ID-er, med små bokstaver fordi Azure ikke skiller mellom store og små
+ROSSA bruker utrullingsnavnene som modell-ID-er, med små bokstaver fordi Azure ikke skiller mellom store og små
 bokstaver i navn, for eksempel `azure/gpt-production`. En utrulling som har samme navn som modellen,
 for eksempel `gpt-6-luna`, beholder katalog-ID-en. ID-ene endres ikke når andre utrullinger legges til eller fjernes.
 
-OpenCode finner katalogoppføringen ut fra modellen som er rullet ut, eller ut fra navnet når Azure staver modellen
+ROSSA finner katalogoppføringen ut fra modellen som er rullet ut, eller ut fra navnet når Azure staver modellen
 annerledes, som med `gpt-4` for GPT-4 Turbo. En utrulling som er oppkalt etter en annen modell, for eksempel `gpt-6.1-sol`
 som kjører `gpt-6-luna`, viser navnet, grensene og kostnadene til modellen som faktisk kjøres.
 
-Med Azure CLI henter OpenCode utrullinger via Azures administrasjons-API, som krever lesetilgang til ressursen.
-Hvis det mislykkes, eller du kobler til med en API-nøkkel, bruker OpenCode den eldre utrullingslisten for ressursen.
-OpenCode leser alle sidene før listen vises. Med en egendefinert `settings.baseURL` beholdes katalogen.
+Med Azure CLI henter ROSSA utrullinger via Azures administrasjons-API, som krever lesetilgang til ressursen.
+Hvis det mislykkes, eller du kobler til med en API-nøkkel, bruker ROSSA den eldre utrullingslisten for ressursen.
+ROSSA leser alle sidene før listen vises. Med en egendefinert `settings.baseURL` beholdes katalogen.
 
 Konfigurer utrullingen selv hvis modellen ikke finnes i katalogen, for eksempel hvis den er finjustert, eller hvis du vil
-koble en modell-ID til en utrulling selv. OpenCode oppgir navnet på slike utrullinger i en advarsel i loggen.
-OpenCode beholder alltid modellene du selv har konfigurert.
+koble en modell-ID til en utrulling selv. ROSSA oppgir navnet på slike utrullinger i en advarsel i loggen.
+ROSSA beholder alltid modellene du selv har konfigurert.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "providers": {
     "azure": {
       "models": {
@@ -437,7 +437,7 @@ az login --tenant TENANT_ID
 ## Bedrock
 
 Amazon Bedrock bruker AWS' standardrekkefølge for tilgangsopplysninger. En navngitt AWS-profil er det enkleste varige oppsettet.
-OpenCode støtter også tilgangsnøkler i miljøvariabler, webidentitet og tilgangsopplysninger fra containere.
+ROSSA støtter også tilgangsnøkler i miljøvariabler, webidentitet og tilgangsopplysninger fra containere.
 
 ```bash
 aws configure sso --profile work
@@ -448,9 +448,9 @@ Velg profil og region i leverandørinnstillingene. Du kan aktivere leverandøren
 `AWS_ACCESS_KEY_ID`, en fil med et token for webidentitet eller en URI til tilgangsopplysninger for containeren.
 Det holder ikke å angi en region.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "providers": {
     "amazon-bedrock": {
       "settings": {
@@ -462,12 +462,12 @@ Det holder ikke å angi en region.
 }
 ```
 
-Uten en eksplisitt region bruker OpenCode `AWS_REGION`, deretter `AWS_DEFAULT_REGION`, deretter `us-east-1`. For et privat eller
+Uten en eksplisitt region bruker ROSSA `AWS_REGION`, deretter `AWS_DEFAULT_REGION`, deretter `us-east-1`. For et privat eller
 VPC-endpoint angir du `baseURL` og beholder samme profil og region.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "providers": {
     "amazon-bedrock": {
       "settings": {
@@ -481,7 +481,7 @@ VPC-endpoint angir du `baseURL` og beholder samme profil og region.
 ```
 
 API-nøkler for Bedrock bruker `AWS_BEARER_TOKEN_BEDROCK`. Andre AWS-variabler brukes av SigV4 og lagres ikke som
-API-nøkkelbaserte kontoer i OpenCode.
+API-nøkkelbaserte kontoer i ROSSA.
 
 ## Vertex
 
@@ -492,9 +492,9 @@ Opprett lokal ADC, og angi deretter prosjektet og plasseringen i leverandørinns
 gcloud auth application-default login
 ```
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "providers": {
     "google-vertex": {
       "settings": {
@@ -506,12 +506,12 @@ gcloud auth application-default login
 }
 ```
 
-OpenCode kan også hente prosjektet fra `GOOGLE_VERTEX_PROJECT`, `GOOGLE_CLOUD_PROJECT`, `GCP_PROJECT` eller
-`GCLOUD_PROJECT`, i den rekkefølgen. OpenCode henter plasseringen fra `GOOGLE_VERTEX_LOCATION`, `GOOGLE_CLOUD_LOCATION` eller
+ROSSA kan også hente prosjektet fra `GOOGLE_VERTEX_PROJECT`, `GOOGLE_CLOUD_PROJECT`, `GCP_PROJECT` eller
+`GCLOUD_PROJECT`, i den rekkefølgen. ROSSA henter plasseringen fra `GOOGLE_VERTEX_LOCATION`, `GOOGLE_CLOUD_LOCATION` eller
 `VERTEX_LOCATION`, og bruker `us-central1` som standard.
 
 ```bash
-GOOGLE_CLOUD_PROJECT=my-project GOOGLE_VERTEX_LOCATION=europe-west4 opencode --standalone
+GOOGLE_CLOUD_PROJECT=my-project GOOGLE_VERTEX_LOCATION=europe-west4 agent --standalone
 ```
 
 Tjenestekontoer bruker samme ADC-oppsett. La `GOOGLE_APPLICATION_CREDENTIALS` peke til JSON-filen for tjenestekontoen.
@@ -520,7 +520,7 @@ Du må fortsatt oppgi et prosjekt i innstillingene eller i en av prosjektvariabl
 ```bash
 GOOGLE_APPLICATION_CREDENTIALS=/secure/vertex.json \
 GOOGLE_CLOUD_PROJECT=my-project \
-opencode --standalone
+agent --standalone
 ```
 
 Bruk den ene leverandør-ID-en `google-vertex` for Gemini-, Anthropic- og OpenAI-kompatible Vertex-katalogmodeller. Den gamle
@@ -537,20 +537,20 @@ GitHub Enterprise, fullfør innloggingen med enhetskode og åpne `/models`.
 /models
 ```
 
-For GitHub Enterprise oppgir du utrullingens URL eller domene når du blir spurt. OpenCode bruker Copilot API-endpointet som GitHub
-oppgir, hvis tilgjengelig. Ellers finner OpenCode endpointet ut fra bedriftsdomenet.
+For GitHub Enterprise oppgir du utrullingens URL eller domene når du blir spurt. ROSSA bruker Copilot API-endpointet som GitHub
+oppgir, hvis tilgjengelig. Ellers finner ROSSA endpointet ut fra bedriftsdomenet.
 
 ```text
 company.ghe.com
 ```
 
 Kontoen du kobler til, må ha tilgang til Copilot Chat. Hvis GitHub melder at kontoen mangler tilgang, registrerer du deg
-for Copilot Free eller ber organisasjonen om en Copilot-plass før du kobler til på nytt. OpenCode henter modellisten
+for Copilot Free eller ber organisasjonen om en Copilot-plass før du kobler til på nytt. ROSSA henter modellisten
 etter pålogging og hver gang du bytter aktiv Copilot-konto.
 
 ## Ollama
 
-Start Ollama og hent en modell. OpenCode sjekker `http://127.0.0.1:11434`, finner completion-modeller og legger dem til i
+Start Ollama og hent en modell. ROSSA sjekker `http://127.0.0.1:11434`, finner completion-modeller og legger dem til i
 `/models` uten at du trenger å koble til en konto.
 
 ```bash
@@ -558,14 +558,14 @@ ollama serve
 ollama pull qwen3:8b
 ```
 
-Bruk `settings.baseURL` for å få OpenCode til å bruke en ekstern Ollama-server eller en server bak en proxy. Ta med
-`/v1`, slik at OpenCode kan utlede stiene `/api/tags` og `/api/show` for å finne modeller via Ollamas eget API.
-`apiKey` er valgfri. Hvis du angir den, sender OpenCode den som et bearer-token både når den finner modeller og når
+Bruk `settings.baseURL` for å få ROSSA til å bruke en ekstern Ollama-server eller en server bak en proxy. Ta med
+`/v1`, slik at ROSSA kan utlede stiene `/api/tags` og `/api/show` for å finne modeller via Ollamas eget API.
+`apiKey` er valgfri. Hvis du angir den, sender ROSSA den som et bearer-token både når den finner modeller og når
 den sender modellforespørsler.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "providers": {
     "ollama": {
       "settings": {
@@ -577,18 +577,18 @@ den sender modellforespørsler.
 }
 ```
 
-OpenCode oppdaterer modellisten med jevne mellomrom. Ved midlertidige avbrudd beholder den den siste listen den fikk
-hentet. Modeller som bare brukes til embedding, vises ikke: OpenCode legger bare til modeller der metadataene fra
+ROSSA oppdaterer modellisten med jevne mellomrom. Ved midlertidige avbrudd beholder den den siste listen den fikk
+hentet. Modeller som bare brukes til embedding, vises ikke: ROSSA legger bare til modeller der metadataene fra
 Ollama inneholder `completion`-egenskapen.
 
 ## Kjøretider
 
-OpenCode finner også lokale modeller fra LM Studio og vLLM automatisk. Standardadressene til disse endpointene er
+ROSSA finner også lokale modeller fra LM Studio og vLLM automatisk. Standardadressene til disse endpointene er
 `http://127.0.0.1:1234/v1` og `http://127.0.0.1:8000/v1`.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "providers": {
     "lmstudio": {
       "settings": { "baseURL": "http://gpu-host:1234/v1" },
@@ -600,19 +600,19 @@ OpenCode finner også lokale modeller fra LM Studio og vLLM automatisk. Standard
 }
 ```
 
-OpenCode finner språkmodeller i LM Studio via `/api/v1/models`. For vLLM sjekker OpenCode `/health` før den leser
-`/v1/models`. Siden OpenCode ikke kan fastslå hvilke vLLM-modeller som støtter verktøy, er verktøy slått av for
+ROSSA finner språkmodeller i LM Studio via `/api/v1/models`. For vLLM sjekker ROSSA `/health` før den leser
+`/v1/models`. Siden ROSSA ikke kan fastslå hvilke vLLM-modeller som støtter verktøy, er verktøy slått av for
 modellene den finner. Hvis du bruker en annen OpenAI-kompatibel kjøretid, følger du oppskriften for
 [egendefinert leverandør](#custom) og oppgir modellene selv.
 
 ## Gatewayer
 
-OpenRouter bruker sin egen kjøretid og katalog. Oppgi `OPENROUTER_API_KEY` til OpenCode-serveren eller koble til en
+OpenRouter bruker sin egen kjøretid og katalog. Oppgi `OPENROUTER_API_KEY` til ROSSA-serveren eller koble til en
 OpenRouter-konto, og referer deretter til modeller med full OpenRouter-modell-ID etter leverandørprefikset.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "model": "openrouter/anthropic/claude-sonnet-5.5",
 }
 ```
@@ -620,9 +620,9 @@ OpenRouter-konto, og referer deretter til modeller med full OpenRouter-modell-ID
 Behold OpenRouters egen pakke når du overstyrer endpointet eller bruker en OpenRouter-kompatibel gateway.
 Dette bevarer OpenRouters forespørsels- og resonneringsatferd.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "providers": {
     "openrouter": {
       "settings": {
@@ -639,14 +639,14 @@ Dette bevarer OpenRouters forespørsels- og resonneringsatferd.
 Hvis en gateway tilbyr et OpenAI-kompatibelt API, men har sin egen modelliste, legger du til en egendefinert leverandør
 i stedet. Konfigurasjonsnøkkelen blir leverandørprefikset, og hver nøkkel i `models` blir en modell-ID du kan velge.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "model": "company/coder",
   "providers": {
     "company": {
       "env": ["COMPANY_GATEWAY_KEY"],
-      "package": "@opencode/ai/providers/openai-compatible",
+      "package": "@rossa-agent/ai/providers/openai-compatible",
       "settings": {
         "baseURL": "https://gateway.example.com/v1",
       },
@@ -667,13 +667,13 @@ den nøyaktige modell-ID-en før du bytter pakker.
 | --- | --- |
 | `No model is available for session ...` | Ingen aktivert modell er valgbar nå. Fullfør det leverandørspesifikke oppsettet, og velg deretter en modell i `/models`. |
 | `Model unavailable: provider/model` | Leverandøren er inaktiv, modell-ID-en mangler eller er deaktivert, eller modellen blir ikke lenger funnet automatisk. Hvis du bruker et egendefinert alias, sjekker du nøkkelen i `models` i stedet for `modelID`. |
-| `Cannot initialize provider/model: NAME is required to resolve the provider endpoint` | Det står fortsatt en `${NAME}`-plassholder i `baseURL`. Angi variabelen på OpenCode-serveren eller erstatt malen med hele adressen til endpointet. |
+| `Cannot initialize provider/model: NAME is required to resolve the provider endpoint` | Det står fortsatt en `${NAME}`-plassholder i `baseURL`. Angi variabelen på ROSSA-serveren eller erstatt malen med hele adressen til endpointet. |
 | `Azure resource name is missing` | Angi `providers.azure.settings.resourceName`, `AZURE_RESOURCE_NAME` eller en komplett `settings.baseURL`. |
-| Vertex vises ikke | Angi et prosjekt OpenCode kan finne, i leverandørinnstillingene eller i en støttet prosjektvariabel. ADC alene aktiverer ikke leverandøren. |
+| Vertex vises ikke | Angi et prosjekt ROSSA kan finne, i leverandørinnstillingene eller i en støttet prosjektvariabel. ADC alene aktiverer ikke leverandøren. |
 | Bedrock vises ikke | Oppgi en profil eller tilgangsopplysninger fra en annen kilde som AWS støtter. `AWS_REGION` angir bare regionen. |
 | Ollama har ingen modeller | Sjekk at serveren tilbyr `/api/tags` og `/api/show` på stien utledet fra `baseURL`, og at `/api/show` oppgir `completion`-egenskapen. |
 | Copilot har ingen modeller | Bekreft at den aktive OAuth-kontoen har Copilot Chat-tilgang. En mislykket modellsynkronisering logges som `failed to sync GitHub Copilot models`. |
-| `Claude Code is not installed` | Installer Claude Code, eller angi `OPENCODE_CLAUDE_PATH` til banen. |
+| `Claude Code is not installed` | Installer Claude Code, eller angi `ROSSA_AGENT_CLAUDE_PATH` til banen. |
 | `Claude Code is not logged in` | Kjør `claude auth login`, og koble deretter til Claude Agent igjen. Med `configDir` kjører du kommandoen feilen viser for den mappen. |
 | `Claude Code ... is too old` | Kjør `claude update`. |
 
@@ -686,9 +686,9 @@ OpenAI, xAI og støttede Azure Responses-modeller kan holde én WebSocket-tilkob
 gjenbruker det uendrede forespørselsprefikset og sender bare innhold som er lagt til siden forrige svar, noe som reduserer opplastinger i lange
 økter.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "providers": {
     "openai": {
       "settings": { "transport": "http" },
@@ -705,5 +705,5 @@ WebSocket-atferden følger disse reglene:
 - OpenAI-leverandørens komprimering bruker samme tilkobling.
 - xAI fortsetter bare fra lagrede svar. Med standard `store: false` sendes hvert trinn i sin helhet over den gjenbrukte
   tilkoblingen.
-- Hvis WebSocket-tilkoblingen lukkes, prøver OpenCode å koble til igjen ved neste trinn. Hvis det mislykkes, fortsetter økten over HTTP.
+- Hvis WebSocket-tilkoblingen lukkes, prøver ROSSA å koble til igjen ved neste trinn. Hvis det mislykkes, fortsetter økten over HTTP.
 - Leverandørplugins med `http.request`- eller `http.response`-hooks bruker fortsatt HTTP slik at du kan følge med på hver forespørsel.

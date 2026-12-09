@@ -1,7 +1,7 @@
-import { usePlugin } from "@opencode/plugin/gui"
-import { Button } from "@opencode/ui/button"
-import { Icon } from "@opencode/ui/icon"
-import { IconButton } from "@opencode/ui/icon-button"
+import { usePlugin } from "@rossa-agent/plugin/gui"
+import { Button } from "@rossa-agent/ui/button"
+import { Icon } from "@rossa-agent/ui/icon"
+import { IconButton } from "@rossa-agent/ui/icon-button"
 import { For, Show } from "solid-js"
 import type definition from "./index"
 

@@ -1,20 +1,20 @@
 import { describe, expect, test } from "bun:test"
 import { SqliteClient } from "@effect/sql-sqlite-bun"
-import { EffectDrizzleSqlite } from "@opencode/core/database/drizzle"
-import { Database } from "@opencode/core/database/database"
-import { DatabaseMigration } from "@opencode/core/database/migration"
-import { V1Migration } from "@opencode/core/database/v1-migration"
-import { SessionMessage } from "@opencode/core/session/message"
-import { SessionSchema } from "@opencode/core/session/schema"
-import { SessionTable } from "@opencode/core/session/sql"
-import { Project } from "@opencode/core/project"
-import { Agent } from "@opencode/schema/agent"
-import { ProjectTable } from "@opencode/core/project/sql"
-import { AbsolutePath } from "@opencode/core/schema"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { FSUtil } from "@opencode/util/fs-util"
-import { Global } from "@opencode/util/global"
+import { EffectDrizzleSqlite } from "@rossa-agent/core/database/drizzle"
+import { Database } from "@rossa-agent/core/database/database"
+import { DatabaseMigration } from "@rossa-agent/core/database/migration"
+import { V1Migration } from "@rossa-agent/core/database/v1-migration"
+import { SessionMessage } from "@rossa-agent/core/session/message"
+import { SessionSchema } from "@rossa-agent/core/session/schema"
+import { SessionTable } from "@rossa-agent/core/session/sql"
+import { Project } from "@rossa-agent/core/project"
+import { Agent } from "@rossa-agent/schema/agent"
+import { ProjectTable } from "@rossa-agent/core/project/sql"
+import { AbsolutePath } from "@rossa-agent/core/schema"
+import { AppNodeBuilder } from "@rossa-agent/core/effect/app-node-builder"
+import { LayerNode } from "@rossa-agent/util/effect/layer-node"
+import { FSUtil } from "@rossa-agent/util/fs-util"
+import { Global } from "@rossa-agent/util/global"
 import { Effect, Fiber, Layer, Logger, Schedule, Schema, Scope } from "effect"
 import { eq, sql } from "drizzle-orm"
 import type { SqlClient } from "effect/sql/SqlClient"
@@ -944,7 +944,7 @@ describe("V1Migration database workflow", () => {
 
   test("imports previous V2 sessions and messages containing apostrophes", async () => {
     await using tmp = await tmpdir()
-    const filename = path.join(tmp.path, "opencode-next.db")
+    const filename = path.join(tmp.path, "rossa-next.db")
     const sqlite = await import("bun:sqlite")
     const source = new sqlite.Database(filename)
     source.run(`
@@ -1062,7 +1062,7 @@ describe("V1Migration database workflow", () => {
 
   test("imports previous V2 databases missing newer nullable columns", async () => {
     await using tmp = await tmpdir()
-    const filename = path.join(tmp.path, "opencode-next.db")
+    const filename = path.join(tmp.path, "rossa-next.db")
     const sqlite = await import("bun:sqlite")
     const source = new sqlite.Database(filename)
     source.run(`

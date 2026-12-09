@@ -1,9 +1,9 @@
 ---
 title: "Enterprise"
-description: "Steuere, welche Modelle, Anbieter und Integrationen Personen in deiner Organisation in OpenCode nutzen dürfen."
+description: "Steuere, welche Modelle, Anbieter und Integrationen Personen in deiner Organisation in ROSSA nutzen dürfen."
 ---
 
-Nutze [Policies](/policies), um zu steuern, was OpenCode auf den Maschinen deiner Organisation nutzen darf. Lege sie in
+Nutze [Policies](/policies), um zu steuern, was ROSSA auf den Maschinen deiner Organisation nutzen darf. Lege sie in
 die verwaltete Konfiguration, damit Benutzer und Projekte sie nicht ändern können.
 
 ## Bereitstellen
@@ -12,17 +12,17 @@ Lege die Policies in die Systemkonfigurationsdatei:
 
 | Plattform | Datei                                                 |
 | --------- | ----------------------------------------------------- |
-| macOS     | `/Library/Application Support/opencode/opencode.json` |
-| Linux     | `/etc/opencode/opencode.json`                         |
-| Windows   | `%ProgramData%\opencode\opencode.json`                |
+| macOS     | `/Library/Application Support/rossa-agent/agent.json` |
+| Linux     | `/etc/rossa-agent/agent.json`                         |
+| Windows   | `%ProgramData%\rossa\agent.json`                |
 
-Unter macOS kannst du sie auch per MDM als verwaltete Einstellungen für die Domain `ai.opencode.managed` bereitstellen.
+Unter macOS kannst du sie auch per MDM als verwaltete Einstellungen für die Domain `ai.rossa.managed` bereitstellen.
 Siehe [Konfigurationsorte](/config#locations).
 
-```jsonc title="/etc/opencode/opencode.json"
+```jsonc title="/etc/rossa-agent/agent.json"
 {
-  "$schema": "https://opencode.ai/config.json",
-  "policies": [{ "action": "integration.use", "resource": "opencode", "effect": "deny" }],
+  "$schema": "https://rossa.ai/config.json",
+  "policies": [{ "action": "integration.use", "resource": "rossa", "effect": "deny" }],
 }
 ```
 
@@ -36,18 +36,18 @@ eigenen Anbieter und Konten verbinden.
 
 ```jsonc
 {
-  "policies": [{ "action": "integration.use", "resource": "opencode", "effect": "deny" }],
+  "policies": [{ "action": "integration.use", "resource": "rossa", "effect": "deny" }],
 }
 ```
 
-Der Free-Tarif ist die Integration `opencode` ohne Konto. Angemeldete Console-Konten sind `opencode#<account>`, daher
+Der Free-Tarif ist die Integration `agent` ohne Konto. Angemeldete Console-Konten sind `rossa#<account>`, daher
 betrifft diese Anweisung sie nicht.
 
 Ein Console-Workspace kann ebenfalls kostenlose Modelle anbieten. Um sie zu blockieren:
 
 - Schalte in deinem eigenen Workspace **Free models** im Tab Models der Console aus. Siehe
-  [OpenCode-Modelle](/console/providers#opencode-models).
-- Um kostenlose Modelle in jedem Konto auszublenden, setze `OPENCODE_DISABLE_FREE_MODELS=1` auf dem OpenCode-Dienst.
+  [ROSSA-Modelle](/console/providers#rossa-models).
+- Um kostenlose Modelle in jedem Konto auszublenden, setze `ROSSA_AGENT_DISABLE_FREE_MODELS=1` auf dem ROSSA-Dienst.
   Siehe [kostenlose Modelle](/models#free-models).
 
 ## Deinen Console-Workspace vorschreiben
@@ -58,16 +58,16 @@ Erlaube nur den Console-Workspace deiner Organisation. Nichts anderes kann verbu
 {
   "policies": [
     { "action": "integration.connect", "resource": "*", "effect": "deny" },
-    { "action": "integration.connect", "resource": "opencode", "effect": "allow" },
+    { "action": "integration.connect", "resource": "rossa", "effect": "allow" },
     { "action": "integration.use", "resource": "*", "effect": "deny" },
-    { "action": "integration.use", "resource": "opencode#org_01M3CAP8H43Z49CER6NT0Y3ZF1", "effect": "allow" },
+    { "action": "integration.use", "resource": "rossa#org_01M3CAP8H43Z49CER6NT0Y3ZF1", "effect": "allow" },
   ],
 }
 ```
 
-- `/connect` listet nur die OpenCode Console auf, damit sich Personen anmelden können.
+- `/connect` listet nur die ROSSA Console auf, damit sich Personen anmelden können.
 - Nur dein Workspace funktioniert. Der Free-Tarif, persönliche Console-Konten, andere Organisationen, API-Schlüssel aus
-  Umgebungsvariablen und Anbieter aus `opencode.json` sind blockiert.
+  Umgebungsvariablen und Anbieter aus `agent.json` sind blockiert.
 - Die Modelle, MCP-Server und Websuche deines Workspace funktionieren. Ändere sie in der Console, ohne die Policy neu
   bereitzustellen.
 
@@ -83,7 +83,7 @@ OpenAI-kompatibles Gateway.
 {
   "providers": {
     "company-ai": {
-      "package": "@opencode/ai/providers/openai-compatible",
+      "package": "@rossa-agent/ai/providers/openai-compatible",
       "settings": { "baseURL": "https://ai.company.example/v1" },
     },
   },

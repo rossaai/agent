@@ -1,6 +1,6 @@
-import { Splash } from "@opencode/ui/logo"
-import { Wordmark } from "@opencode/ui/wordmark"
-import type { Platform } from "@opencode/app/desktop"
+import { Splash } from "@rossa-agent/ui/logo"
+import { Wordmark } from "@rossa-agent/ui/wordmark"
+import type { Platform } from "@rossa-agent/app/desktop"
 import { onCleanup, onMount, Show } from "solid-js"
 import "./splash.css"
 

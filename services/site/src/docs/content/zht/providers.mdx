@@ -1,9 +1,9 @@
 ---
 title: "供應商"
-description: "將 OpenCode 連接到 OpenCode Go、ChatGPT、Amazon Bedrock、Google Vertex、GitHub Copilot 與 Ollama 等模型供應商，或新增自訂供應商。"
+description: "將 ROSSA 連接到 ROSSA Go、ChatGPT、Amazon Bedrock、Google Vertex、GitHub Copilot 與 Ollama 等模型供應商，或新增自訂供應商。"
 ---
 
-OpenCode 內建來自 [models.dev](https://models.dev) 的供應商與模型目錄。大多數供應商需要先連接帳號，才能選擇模型。
+ROSSA 內建來自 [models.dev](https://models.dev) 的供應商與模型目錄。大多數供應商需要先連接帳號，才能選擇模型。
 
 ## 設定
 
@@ -16,12 +16,12 @@ OpenCode 內建來自 [models.dev](https://models.dev) 的供應商與模型目�
 
 ## Go
 
-[OpenCode Go](/console/go) 是選用的訂閱方案，提供經 OpenCode 團隊測試的編碼模型。請在
-[控制台](https://opencode.ai/console)訂閱、複製 API 金鑰，然後以 **OpenCode Go** 連接。
+[ROSSA Go](/console/go) 是選用的訂閱方案，提供經 ROSSA 團隊測試的編碼模型。請在
+[控制台](https://rossa.ai/console)訂閱、複製 API 金鑰，然後以 **ROSSA Go** 連接。
 
 ```text
 /connect
-# Select OpenCode Go, then paste your API key.
+# Select ROSSA Go, then paste your API key.
 /models
 ```
 
@@ -39,7 +39,7 @@ OpenCode 內建來自 [models.dev](https://models.dev) 的供應商與模型目�
 
 ### 上下文上限
 
-使用上述方式登入時，OpenCode 預設採用低於模型實際上限的上下文視窗上限。這與 Codex 的預設值相同，
+使用上述方式登入時，ROSSA 預設採用低於模型實際上限的上下文視窗上限。這與 Codex 的預設值相同，
 因此消耗方案額度的速度與其他 OpenAI 產品相近。
 
 | 模型 | 輸入上限 |
@@ -49,9 +49,9 @@ OpenCode 內建來自 [models.dev](https://models.dev) 的供應商與模型目�
 
 若要取消這項上限，請在設定中停用負責限制上下文的外掛。`-` 前綴會停用指定的內建外掛，其他外掛不受影響。
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "plugins": ["-opencode.provider.openai-context-caps"],
+  "plugins": ["-rossa.provider.openai-context-caps"],
 }
 ```
 
@@ -80,14 +80,14 @@ claude auth login
 當供應商的 API 尚未收錄在目錄中時，請新增供應商。這個 OpenAI 相容範例會同時定義憑證、
 執行階段套件、端點與第一個模型。
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "providers": {
     "acme": {
       "name": "Acme",
       "env": ["ACME_API_KEY"],
-      "package": "@opencode/ai/providers/openai-compatible",
+      "package": "@rossa-agent/ai/providers/openai-compatible",
       "settings": {
         "baseURL": "https://llm.acme.example/v1",
       },
@@ -110,18 +110,18 @@ claude auth login
 | `package` | 執行階段供應商套件。 |
 | `canonical` | 指定要繼承哪個內建供應商的目錄預設值，填入該供應商的 ID。 |
 | `compatibility` | 此供應商每個模型共用的 API 特殊行為。請參閱[相容性](/models#compatibility)。 |
-| `settings` | 具型別的 OpenCode 控制項，以及傳遞給執行階段套件的 JSON 選項。 |
+| `settings` | 具型別的 ROSSA 控制項，以及傳遞給執行階段套件的 JSON 選項。 |
 | `headers` | 加入請求的 HTTP 標頭，值須為字串。 |
 | `body` | 合併到請求主體的 JSON 欄位。 |
-| `models` | 要新增或覆寫的模型，以 OpenCode 模型 ID 為鍵。 |
+| `models` | 要新增或覆寫的模型，以 ROSSA 模型 ID 為鍵。 |
 
 ## 端點
 
 覆寫 `settings.baseURL`，即可讓目錄中供應商的請求改走代理或相容端點。既有的套件、模型與連線都會沿用。
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "providers": {
     "anthropic": {
       "settings": {
@@ -138,9 +138,9 @@ claude auth login
 
 使用 `headers` 新增 HTTP 標頭，使用 `body` 指定應合併到每個請求主體的 JSON 欄位。
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "providers": {
     "openai": {
       "headers": {
@@ -148,7 +148,7 @@ claude auth login
       },
       "body": {
         "metadata": {
-          "application": "opencode",
+          "application": "rossa",
         },
       },
     },
@@ -158,9 +158,9 @@ claude auth login
 
 若只有供應商的部分流量需要覆寫，也可以在模型或變體上設定這兩個欄位。
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "providers": {
     "openai": {
       "models": {
@@ -187,9 +187,9 @@ HTTP 請求等待回應標頭最多五分鐘，串流回應區塊之間最多等
 它沒有預設值。這些設定會套用至整個供應商，而非個別模型或變體。在
 WebSocket 傳輸上，`chunkTimeout` 改為限制訊框之間的間隔，預設為三十分鐘。
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "providers": {
     "anthropic": {
       "settings": {
@@ -201,7 +201,7 @@ WebSocket 傳輸上，`chunkTimeout` 改為限制訊框之間的間隔，預設�
 }
 ```
 
-請求超過任一上限時，會因傳輸錯誤而失敗。OpenCode 最多會重試三次逾時的請求。
+請求超過任一上限時，會因傳輸錯誤而失敗。ROSSA 最多會重試三次逾時的請求。
 
 ## 請求編碼
 
@@ -210,9 +210,9 @@ WebSocket 傳輸上，`chunkTimeout` 改為限制訊框之間的間隔，預設�
 供應商與閘道會拒絕壓縮的主體。使用 ChatGPT 登入且未設定自訂
 `baseURL` 時，OpenAI 預設為 `"zstd"`；API 金鑰則傳送純 JSON。WebSocket 訊息不受影響。
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "providers": {
     "openai": {
       "settings": { "encoding": "none" },
@@ -226,12 +226,12 @@ WebSocket 傳輸上，`chunkTimeout` 改為限制訊框之間的間隔，預設�
 `package` 欄位會選擇與供應商通訊的執行階段。對於實作 OpenAI 請求格式的 API，請使用
 相容執行階段。
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "providers": {
     "acme": {
-      "package": "@opencode/ai/providers/openai-compatible",
+      "package": "@rossa-agent/ai/providers/openai-compatible",
       "settings": {
         "baseURL": "https://llm.acme.example/v1",
       },
@@ -245,38 +245,38 @@ WebSocket 傳輸上，`chunkTimeout` 改為限制訊框之間的間隔，預設�
 
 原生套件選項包括：
 
-- `@opencode/ai/providers/openai`
-- `@opencode/ai/providers/openai/chat`
-- `@opencode/ai/providers/openai/responses`
-- `@opencode/ai/providers/openai-compatible`
-- `@opencode/ai/providers/openai-compatible/responses`
-- `@opencode/ai/providers/anthropic`
-- `@opencode/ai/providers/anthropic-compatible`
-- `@opencode/ai/providers/google`
-- `@opencode/ai/providers/google-vertex`
-- `@opencode/ai/providers/google-vertex/gemini`
-- `@opencode/ai/providers/google-vertex/chat`
-- `@opencode/ai/providers/google-vertex/responses`
-- `@opencode/ai/providers/google-vertex/messages`
-- `@opencode/ai/providers/azure`
-- `@opencode/ai/providers/azure/chat`
-- `@opencode/ai/providers/azure/responses`
-- `@opencode/ai/providers/amazon-bedrock`
-- `@opencode/ai/providers/amazon-bedrock/mantle`
-- `@opencode/ai/providers/amazon-bedrock/mantle/chat`
-- `@opencode/ai/providers/amazon-bedrock/mantle/messages`
-- `@opencode/ai/providers/amazon-bedrock/mantle/responses`
-- `@opencode/ai/providers/openrouter`
-- `@opencode/ai/providers/xai`
+- `@rossa-agent/ai/providers/openai`
+- `@rossa-agent/ai/providers/openai/chat`
+- `@rossa-agent/ai/providers/openai/responses`
+- `@rossa-agent/ai/providers/openai-compatible`
+- `@rossa-agent/ai/providers/openai-compatible/responses`
+- `@rossa-agent/ai/providers/anthropic`
+- `@rossa-agent/ai/providers/anthropic-compatible`
+- `@rossa-agent/ai/providers/google`
+- `@rossa-agent/ai/providers/google-vertex`
+- `@rossa-agent/ai/providers/google-vertex/gemini`
+- `@rossa-agent/ai/providers/google-vertex/chat`
+- `@rossa-agent/ai/providers/google-vertex/responses`
+- `@rossa-agent/ai/providers/google-vertex/messages`
+- `@rossa-agent/ai/providers/azure`
+- `@rossa-agent/ai/providers/azure/chat`
+- `@rossa-agent/ai/providers/azure/responses`
+- `@rossa-agent/ai/providers/amazon-bedrock`
+- `@rossa-agent/ai/providers/amazon-bedrock/mantle`
+- `@rossa-agent/ai/providers/amazon-bedrock/mantle/chat`
+- `@rossa-agent/ai/providers/amazon-bedrock/mantle/messages`
+- `@rossa-agent/ai/providers/amazon-bedrock/mantle/responses`
+- `@rossa-agent/ai/providers/openrouter`
+- `@rossa-agent/ai/providers/xai`
 
-你也可以使用 `@acme/opencode-provider` 等 npm 套件，或本機套件的絕對 `file://` URL。
+你也可以使用 `@acme/rossa-provider` 等 npm 套件，或本機套件的絕對 `file://` URL。
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "providers": {
     "acme": {
-      "package": "@acme/opencode-provider",
+      "package": "@acme/rossa-provider",
       "models": { "acme-coder": {} },
     },
   },
@@ -285,12 +285,12 @@ WebSocket 傳輸上，`chunkTimeout` 改為限制訊框之間的間隔，預設�
 
 ## 模型
 
-在供應商的 `models` 對照表中新增或覆寫模型。對照表的鍵是 OpenCode 使用的模型 ID；`modelID` 會變更
+在供應商的 `models` 對照表中新增或覆寫模型。對照表的鍵是 ROSSA 使用的模型 ID；`modelID` 會變更
 傳送給供應商的 ID。
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "model": "openai/coding",
   "providers": {
     "openai": {
@@ -312,8 +312,8 @@ WebSocket 傳輸上，`chunkTimeout` 改為限制訊框之間的間隔，預設�
 | `family` | 將相關模型歸在一起的模型系列。 |
 | `type` | 模型產生的內容：`chat`、`decision`、`image`、`video`、`realtime`、`embedding` 或 `transcription`。預設為 `chat`；一般工作階段只能選擇聊天模型。語音功能可選擇以語音回答的即時模型，但不包含設為 `disabled: true` 的模型。 |
 | `releaseDate` | 發布日期，格式為 `YYYY-MM-DD` 或 `YYYY-MM`。 |
-| `package` | 此模型的執行階段覆寫。轉錄模型會指定其轉錄協定，例如 `@opencode/ai/protocols/openai-transcription`；即時模型則不接受此項，因為語音工作階段會透過其 API 啟動。 |
-| `settings` | 模型層級的 OpenCode 控制項與套件專屬 JSON 設定。 |
+| `package` | 此模型的執行階段覆寫。轉錄模型會指定其轉錄協定，例如 `@rossa-agent/ai/protocols/openai-transcription`；即時模型則不接受此項，因為語音工作階段會透過其 API 啟動。 |
+| `settings` | 模型層級的 ROSSA 控制項與套件專屬 JSON 設定。 |
 | `headers` | 其他字串請求標頭。 |
 | `body` | 其他 JSON 請求主體欄位。 |
 | `capabilities` | 工具支援、可接受的輸入與輸出媒體類型、溫度支援，以及推理控制項。 |
@@ -330,9 +330,9 @@ WebSocket 傳輸上，`chunkTimeout` 改為限制訊框之間的間隔，預設�
 Azure 的標準目錄端點除了憑證之外，還需要資源名稱。請先設定一次 `settings.resourceName`，
 再連接 API 金鑰，或使用 [供應商帳號](/cli/providers)所述的 Azure CLI Microsoft Entra ID 工作階段。
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "providers": {
     "azure": {
       "settings": {
@@ -371,13 +371,13 @@ az login --tenant TENANT_ID
 az account set --subscription NAME_OR_ID
 ```
 
-除了設定之外，`AZURE_RESOURCE_NAME` 也會提供資源名稱給 OpenCode 伺服器。舊版的
+除了設定之外，`AZURE_RESOURCE_NAME` 也會提供資源名稱給 ROSSA 伺服器。舊版的
 `AZURE_COGNITIVE_SERVICES_RESOURCE_NAME` 變數也可使用。
 
 ### 部署
 
-Azure 只透過部署提供模型，因此 OpenCode 會顯示該資源的部署清單，而不是整個 Azure 目錄。
-啟動、連接或切換帳號後，清單會在背景載入。若要顯示後來新增的部署，請重新啟動 OpenCode 或重新連接。
+Azure 只透過部署提供模型，因此 ROSSA 會顯示該資源的部署清單，而不是整個 Azure 目錄。
+啟動、連接或切換帳號後，清單會在背景載入。若要顯示後來新增的部署，請重新啟動 ROSSA 或重新連接。
 
 - 在連線的清單載入完成之前，或載入失敗時，整個目錄仍可使用。
 - 同一連線重新載入失敗時，會保留上次完整的清單。
@@ -387,19 +387,19 @@ Azure 只透過部署提供模型，因此 OpenCode 會顯示該資源的部署�
 模型 ID 以部署名稱為準。Azure 的名稱不區分大小寫，因此 ID 一律使用小寫，例如
 `azure/gpt-production`。部署若以模型名稱命名（例如 `gpt-6-luna`），便會沿用目錄中的 ID。這些 ID 不會因其他部署新增或移除而改變。
 
-OpenCode 會依部署的模型，或 Azure 拼寫模型名稱不同時依名稱（例如 GPT-4 Turbo 的
+ROSSA 會依部署的模型，或 Azure 拼寫模型名稱不同時依名稱（例如 GPT-4 Turbo 的
 `gpt-4`），將部署對應到目錄。以另一個模型命名的部署（例如以 `gpt-6.1-sol` 部署
 `gpt-6-luna`）會顯示該模型的名稱、限制與成本。
 
-使用 Azure CLI 時，OpenCode 會透過 Azure 管理 API 列出部署，因此需要該資源的讀取權限。若讀取失敗，或你是用 API 金鑰連接，OpenCode 就會改用該資源的舊版部署清單。OpenCode 會讀完所有分頁才公布清單。若自訂 `settings.baseURL`，則繼續使用模型目錄。
+使用 Azure CLI 時，ROSSA 會透過 Azure 管理 API 列出部署，因此需要該資源的讀取權限。若讀取失敗，或你是用 API 金鑰連接，ROSSA 就會改用該資源的舊版部署清單。ROSSA 會讀完所有分頁才公布清單。若自訂 `settings.baseURL`，則繼續使用模型目錄。
 
 若部署的模型不在目錄中（例如微調模型），或你想自行將模型 ID
-對應到部署，請明確設定部署。OpenCode 會在日誌中警告並列出這類部署。明確設定的模型一律會
+對應到部署，請明確設定部署。ROSSA 會在日誌中警告並列出這類部署。明確設定的模型一律會
 保留。
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "providers": {
     "azure": {
       "models": {
@@ -425,7 +425,7 @@ az login --tenant TENANT_ID
 
 ## Bedrock
 
-Amazon Bedrock 使用 AWS 預設憑證鏈。使用具名的 AWS 設定檔是最簡單、也最適合長期使用的做法。OpenCode 也能
+Amazon Bedrock 使用 AWS 預設憑證鏈。使用具名的 AWS 設定檔是最簡單、也最適合長期使用的做法。ROSSA 也能
 辨識存取金鑰環境變數、Web 身分與容器憑證。
 
 ```bash
@@ -436,9 +436,9 @@ aws sso login --profile work
 請在供應商設定中選擇設定檔與地區。已設定的 `profile`、`AWS_PROFILE`、`AWS_ACCESS_KEY_ID`、Web
 身分權杖檔案或容器憑證 URI 會啟用供應商；只有地區則不會。
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "providers": {
     "amazon-bedrock": {
       "settings": {
@@ -450,12 +450,12 @@ aws sso login --profile work
 }
 ```
 
-若未明確指定地區，OpenCode 會依序使用 `AWS_REGION`、`AWS_DEFAULT_REGION`，最後是 `us-east-1`。若使用私有或
+若未明確指定地區，ROSSA 會依序使用 `AWS_REGION`、`AWS_DEFAULT_REGION`，最後是 `us-east-1`。若使用私有或
 VPC 端點，請設定 `baseURL`，並沿用相同的設定檔與地區。
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "providers": {
     "amazon-bedrock": {
       "settings": {
@@ -468,7 +468,7 @@ VPC 端點，請設定 `baseURL`，並沿用相同的設定檔與地區。
 }
 ```
 
-Bedrock API 金鑰使用 `AWS_BEARER_TOKEN_BEDROCK`。其他 AWS 變數會提供 SigV4 使用，不會儲存為 OpenCode API 金鑰
+Bedrock API 金鑰使用 `AWS_BEARER_TOKEN_BEDROCK`。其他 AWS 變數會提供 SigV4 使用，不會儲存為 ROSSA API 金鑰
 帳號。
 
 ## Vertex
@@ -480,9 +480,9 @@ Google Vertex 使用 Application Default Credentials（ADC），且需要專案�
 gcloud auth application-default login
 ```
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "providers": {
     "google-vertex": {
       "settings": {
@@ -494,12 +494,12 @@ gcloud auth application-default login
 }
 ```
 
-OpenCode 也會依序從 `GOOGLE_VERTEX_PROJECT`、`GOOGLE_CLOUD_PROJECT`、`GCP_PROJECT` 或
+ROSSA 也會依序從 `GOOGLE_VERTEX_PROJECT`、`GOOGLE_CLOUD_PROJECT`、`GCP_PROJECT` 或
 `GCLOUD_PROJECT` 解析專案。位置則從 `GOOGLE_VERTEX_LOCATION`、`GOOGLE_CLOUD_LOCATION` 或
 `VERTEX_LOCATION` 解析，預設為 `us-central1`。
 
 ```bash
-GOOGLE_CLOUD_PROJECT=my-project GOOGLE_VERTEX_LOCATION=europe-west4 opencode --standalone
+GOOGLE_CLOUD_PROJECT=my-project GOOGLE_VERTEX_LOCATION=europe-west4 agent --standalone
 ```
 
 服務帳號也使用 ADC。請將 `GOOGLE_APPLICATION_CREDENTIALS` 指向服務帳號的 JSON 檔案；
@@ -508,7 +508,7 @@ GOOGLE_CLOUD_PROJECT=my-project GOOGLE_VERTEX_LOCATION=europe-west4 opencode --s
 ```bash
 GOOGLE_APPLICATION_CREDENTIALS=/secure/vertex.json \
 GOOGLE_CLOUD_PROJECT=my-project \
-opencode --standalone
+agent --standalone
 ```
 
 Gemini、Anthropic 與 OpenAI 相容的 Vertex 目錄模型，請一律使用 `google-vertex` 供應商 ID。舊的
@@ -525,7 +525,7 @@ GitHub Enterprise，完成裝置流程後再開啟 `/models`。
 /models
 ```
 
-若使用 GitHub Enterprise，請在提示時輸入部署 URL 或網域。OpenCode 會在可用時使用 GitHub 傳回的
+若使用 GitHub Enterprise，請在提示時輸入部署 URL 或網域。ROSSA 會在可用時使用 GitHub 傳回的
 Copilot API 端點；否則會從企業網域推導端點。
 
 ```text
@@ -533,24 +533,24 @@ company.ghe.com
 ```
 
 已連接的帳號需要 Copilot Chat 存取權。若 GitHub 回報沒有授權，請註冊 Copilot Free 或請
-組織指派 Copilot 席次，然後重新連接。OpenCode 會在登入後，以及作用中的 Copilot 帳號變更時，
+組織指派 Copilot 席次，然後重新連接。ROSSA 會在登入後，以及作用中的 Copilot 帳號變更時，
 擷取帳號目前的模型清單。
 
 ## Ollama
 
-啟動 Ollama 並下載模型。OpenCode 會探查 `http://127.0.0.1:11434`，找出支援文字補全的模型並加入 `/models`，不必連接帳號。
+啟動 Ollama 並下載模型。ROSSA 會探查 `http://127.0.0.1:11434`，找出支援文字補全的模型並加入 `/models`，不必連接帳號。
 
 ```bash
 ollama serve
 ollama pull qwen3:8b
 ```
 
-用 `settings.baseURL` 指定遠端或透過代理存取的 Ollama 伺服器。URL 須包含 `/v1`；OpenCode 會據此找出用於模型探索的原生路徑
-`/api/tags` 與 `/api/show`。若有設定 `apiKey`，OpenCode 會在探索和模型請求中以 Bearer 權杖傳送。
+用 `settings.baseURL` 指定遠端或透過代理存取的 Ollama 伺服器。URL 須包含 `/v1`；ROSSA 會據此找出用於模型探索的原生路徑
+`/api/tags` 與 `/api/show`。若有設定 `apiKey`，ROSSA 會在探索和模型請求中以 Bearer 權杖傳送。
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "providers": {
     "ollama": {
       "settings": {
@@ -562,17 +562,17 @@ ollama pull qwen3:8b
 }
 ```
 
-OpenCode 會定期更新探索到的模型清單，連線暫時中斷時則沿用上次成功取得的清單。只支援嵌入的模型不會出現，
-因為 OpenCode 只加入 Ollama 中繼資料標明支援 `completion` 的模型。
+ROSSA 會定期更新探索到的模型清單，連線暫時中斷時則沿用上次成功取得的清單。只支援嵌入的模型不會出現，
+因為 ROSSA 只加入 Ollama 中繼資料標明支援 `completion` 的模型。
 
 ## 執行階段
 
 LM Studio 與 vLLM 也內建本機探索。其預設端點為
 `http://127.0.0.1:1234/v1` 與 `http://127.0.0.1:8000/v1`。
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "providers": {
     "lmstudio": {
       "settings": { "baseURL": "http://gpu-host:1234/v1" },
@@ -590,12 +590,12 @@ LM Studio 會從 `/api/v1/models` 探索語言模型。vLLM 會先檢查 `/healt
 
 ## 閘道
 
-OpenRouter 使用其原生執行階段與目錄。請將 `OPENROUTER_API_KEY` 提供給 OpenCode 伺服器，或連接
+OpenRouter 使用其原生執行階段與目錄。請將 `OPENROUTER_API_KEY` 提供給 ROSSA 伺服器，或連接
 OpenRouter 帳號，然後在供應商前綴後使用完整的 OpenRouter 模型 ID 來引用模型。
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "model": "openrouter/anthropic/claude-sonnet-5.5",
 }
 ```
@@ -603,9 +603,9 @@ OpenRouter 帳號，然後在供應商前綴後使用完整的 OpenRouter 模型
 覆寫端點或透過 OpenRouter 相容閘道路由時，請保留原生 OpenRouter 套件。
 這可保留 OpenRouter 的請求與推理行為。
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "providers": {
     "openrouter": {
       "settings": {
@@ -622,14 +622,14 @@ OpenRouter 帳號，然後在供應商前綴後使用完整的 OpenRouter 模型
 若閘道提供 OpenAI 相容 API，但擁有自己的模型清單，請改為定義自訂供應商。
 設定鍵會成為供應商前綴，每個 `models` 鍵則會成為可選取的模型 ID。
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "model": "company/coder",
   "providers": {
     "company": {
       "env": ["COMPANY_GATEWAY_KEY"],
-      "package": "@opencode/ai/providers/openai-compatible",
+      "package": "@rossa-agent/ai/providers/openai-compatible",
       "settings": {
         "baseURL": "https://gateway.example.com/v1",
       },
@@ -650,13 +650,13 @@ ID。
 | --- | --- |
 | `No model is available for session ...` | 目前沒有已啟用的模型可選取。請完成供應商專屬設定，然後在 `/models` 中選擇模型。 |
 | `Model unavailable: provider/model` | 供應商未啟用、模型 ID 不存在或已停用，或動態探索不再回傳它。若是自訂別名，請檢查 `models` 對照表的鍵，而不是 `modelID`。 |
-| `Cannot initialize provider/model: NAME is required to resolve the provider endpoint` | `baseURL` 中仍有 `${NAME}` 預留位置。請在 OpenCode 伺服器上設定該變數，或將範本換成完整的端點。 |
+| `Cannot initialize provider/model: NAME is required to resolve the provider endpoint` | `baseURL` 中仍有 `${NAME}` 預留位置。請在 ROSSA 伺服器上設定該變數，或將範本換成完整的端點。 |
 | `Azure resource name is missing` | 設定 `providers.azure.settings.resourceName`、`AZURE_RESOURCE_NAME`，或完整的 `settings.baseURL`。 |
 | Vertex 沒有出現 | 在供應商設定或支援的專案變數中設定可解析的專案。只有 ADC 不會啟用供應商。 |
 | Bedrock 沒有出現 | 指定 AWS 設定檔，或提供 AWS 憑證鏈支援的其他憑證來源。單獨的 `AWS_REGION` 只會選擇地區。 |
 | Ollama 沒有模型 | 確認伺服器在從 `baseURL` 推導的路徑上提供 `/api/tags` 與 `/api/show`，且 `/api/show` 回報 `completion` 能力。 |
 | Copilot 沒有模型 | 確認作用中的 OAuth 帳號具有 Copilot Chat 存取權。模型同步失敗會記錄為 `failed to sync GitHub Copilot models`。 |
-| `Claude Code is not installed` | 安裝 Claude Code，或將 `OPENCODE_CLAUDE_PATH` 設為其路徑。 |
+| `Claude Code is not installed` | 安裝 Claude Code，或將 `ROSSA_AGENT_CLAUDE_PATH` 設為其路徑。 |
 | `Claude Code is not logged in` | 執行 `claude auth login`，然後再次連接 Claude Agent。使用 `configDir` 時，請為該資料夾執行錯誤訊息顯示的指令。 |
 | `Claude Code ... is too old` | 執行 `claude update`。 |
 
@@ -668,9 +668,9 @@ V2 會拒絕已淘汰的供應商 ID，並直接提供替代方案。請使用 `
 OpenAI、xAI 和受支援的 Azure Responses 模型可在每個工作階段維持一條 WebSocket 連線。相鄰步驟會沿用未變更的請求前綴，
 只傳送自上次回應後新增的內容，以減少長時間工作階段的上傳量。
 
-```jsonc title="opencode.jsonc"
+```jsonc title="agent.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://rossa.ai/config.json",
   "providers": {
     "openai": {
       "settings": { "transport": "http" },

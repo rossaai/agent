@@ -1,9 +1,9 @@
-import { Button } from "@opencode/ui/button"
-import { useDialog } from "@opencode/ui/context/dialog"
-import { useFilteredList } from "@opencode/ui/hooks"
-import { Icon } from "@opencode/ui/icon"
-import { Slash } from "@opencode/ui/slash"
-import { Switch } from "@opencode/ui/switch"
+import { Button } from "@rossa-agent/ui/button"
+import { useDialog } from "@rossa-agent/ui/context/dialog"
+import { useFilteredList } from "@rossa-agent/ui/hooks"
+import { Icon } from "@rossa-agent/ui/icon"
+import { Slash } from "@rossa-agent/ui/slash"
+import { Switch } from "@rossa-agent/ui/switch"
 import {
   batch,
   type Component,

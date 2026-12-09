@@ -4,44 +4,44 @@ description: "Wyświetlaj modele dostępne w obszarze roboczym wraz z ich limita
 ---
 
 Istnieją dwa rodzaje listy modeli. [Lista Console](#console-model-list) zwraca wszystko, czego może używać obszar
-roboczy, w tym podłączonych dostawców. [Listy inferencji](#inference-model-lists) zwracają publiczne katalogi OpenCode
+roboczy, w tym podłączonych dostawców. [Listy inferencji](#inference-model-lists) zwracają publiczne katalogi ROSSA
 Models i Go w formacie listy OpenAI.
 
 | Lista                                               | Zwraca                                                                                         | Klucz      |
 | --------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------- |
 | [`/console/api/v1/models`](#console-model-list)     | Każdy dostawca i model dostępny dla wywołującego, z zastosowanymi zmianami obszaru roboczego.   | Wymagany   |
-| [`/inference/v1/models`](#inference-model-lists)    | OpenCode Models. Wszystkie publiczne modele bez klucza; z kluczem modele dostępne w jego obszarze roboczym. | Opcjonalny |
+| [`/inference/v1/models`](#inference-model-lists)    | ROSSA Models. Wszystkie publiczne modele bez klucza; z kluczem modele dostępne w jego obszarze roboczym. | Opcjonalny |
 | [`/inference/go/v1/models`](#inference-model-lists) | Modele [Go](/console/go) w tych samych formatach.                                              | Opcjonalny |
 
-Użyj listy Console, gdy Twój klient ma oferować te same modele co OpenCode, wraz z podłączonymi dostawcami. Użyj listy
-inferencji, gdy potrzebujesz tylko OpenCode Models lub Go albo nie masz jeszcze klucza i chcesz pobrać publiczny katalog.
+Użyj listy Console, gdy Twój klient ma oferować te same modele co ROSSA, wraz z podłączonymi dostawcami. Użyj listy
+inferencji, gdy potrzebujesz tylko ROSSA Models lub Go albo nie masz jeszcze klucza i chcesz pobrać publiczny katalog.
 
 ## Lista modeli Console
 
-`GET https://opencode.ai/console/api/v1/models` zwraca każdego dostawcę dostępnego dla wywołującego, a pod każdym
+`GET https://rossa.ai/console/api/v1/models` zwraca każdego dostawcę dostępnego dla wywołującego, a pod każdym
 modele, które może wywołać.
 
 ```bash
-curl --fail-with-body "https://opencode.ai/console/api/v1/models" \
+curl --fail-with-body "https://rossa.ai/console/api/v1/models" \
   --header "Authorization: Bearer oc_sk_..."
 ```
 
-Może ją wywołać każdy członek obszaru roboczego: z sesji przeglądarki, logowania OpenCode,
+Może ją wywołać każdy członek obszaru roboczego: z sesji przeglądarki, logowania ROSSA,
 [osobistego klucza API](/console/api#personal-api-keys) lub [klucza konta usługowego](/console/api#service-accounts)
-z **Models › Read**. Używa tych samych zasad co konfiguracja OpenCode generowana przez Console, więc lista odpowiada
-temu, co pokazuje `/models` w OpenCode. Odpowiedź nigdy nie jest cache'owana (`Cache-Control: private, no-store`).
+z **Models › Read**. Używa tych samych zasad co konfiguracja ROSSA generowana przez Console, więc lista odpowiada
+temu, co pokazuje `/models` w ROSSA. Odpowiedź nigdy nie jest cache'owana (`Cache-Control: private, no-store`).
 
 ### Dostawcy
 
-Odpowiedź to obiekt z kluczami według ID dostawcy, czyli ID używanego przez OpenCode.
+Odpowiedź to obiekt z kluczami według ID dostawcy, czyli ID używanego przez ROSSA.
 
 | ID dostawcy                 | Dostawca                                                                                                                         |
 | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `opencode`                  | [OpenCode Models](/console/models), opłacane ze środków obszaru roboczego.                                                       |
-| `opencode-go`               | Modele [Go](/console/go). Występuje tylko z subskrypcją Go.                                                                      |
+| `agent`                  | [ROSSA Models](/console/models), opłacane ze środków obszaru roboczego.                                                       |
+| `rossa-go`               | Modele [Go](/console/go). Występuje tylko z subskrypcją Go.                                                                      |
 | `console-<connection slug>` | [Połączenie](/console/providers) dodane przez obszar roboczy, takie jak `console-openai`, `console-anthropic` lub `console-aws-bedrock`. |
 
-Każdy dostawca ma `id`, `name` i `models`. `name` to nazwa pokazywana przez OpenCode, zwykle nazwa obszaru roboczego,
+Każdy dostawca ma `id`, `name` i `models`. `name` to nazwa pokazywana przez ROSSA, zwykle nazwa obszaru roboczego,
 po której następuje nazwa dostawcy. `models` to obiekt z kluczami według ID modelu.
 
 ### Przykład
@@ -50,9 +50,9 @@ Skrócony do jednego dostawcy i jednego modelu:
 
 ```json
 {
-  "opencode": {
-    "id": "opencode",
-    "name": "Acme Inc. / OpenCode",
+  "rossa": {
+    "id": "rossa",
+    "name": "Acme Inc. / ROSSA",
     "models": {
       "claude-sonnet-5-5": {
         "type": "chat",
@@ -91,10 +91,10 @@ Skrócony do jednego dostawcy i jednego modelu:
         },
         "api": {
           "messages": {
-            "base_url": "https://opencode.ai/inference/anthropic/v1",
+            "base_url": "https://rossa.ai/inference/anthropic/v1",
             "sdk": {
               "aisdk": "@ai-sdk/anthropic",
-              "opencodeai": "@opencode/ai/providers/anthropic"
+              "opencodeai": "@rossa-agent/ai/providers/anthropic"
             }
           }
         }
@@ -130,9 +130,9 @@ zastąpionym adresem Console, bez pozostałych protokołów.
 
 | Pole             | Znaczenie                                                                                                                                                                                                                                          |
 | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `base_url`       | Dokąd wysyłać żądania dla tego modelu. OpenCode Models używa `https://opencode.ai/inference/...`, Go używa `https://opencode.ai/inference/go/...`, a połączenie używa swojego adresu Console API, `https://opencode.ai/inference/custom/<connection_id>`. |
+| `base_url`       | Dokąd wysyłać żądania dla tego modelu. ROSSA Models używa `https://rossa.ai/inference/...`, Go używa `https://rossa.ai/inference/go/...`, a połączenie używa swojego adresu Console API, `https://rossa.ai/inference/custom/<connection_id>`. |
 | `sdk.aisdk`      | Pakiet AI SDK dla protokołu, ten sam co w tabeli [endpointów modeli](/console/models#endpoints).                                                                                                                                                   |
-| `sdk.opencodeai` | Odpowiadający moduł dostawcy wczytywany przez OpenCode.                                                                                                                                                                                            |
+| `sdk.opencodeai` | Odpowiadający moduł dostawcy wczytywany przez ROSSA.                                                                                                                                                                                            |
 
 Model w dodanym przez Ciebie połączeniu wygląda tak. Dopisz ścieżkę protokołu, taką jak `/chat/completions` lub
 `/responses`, zgodnie z opisem w [API dostawców](/console/api/providers#endpoints).
@@ -140,10 +140,10 @@ Model w dodanym przez Ciebie połączeniu wygląda tak. Dopisz ścieżkę protok
 ```json
 "api": {
   "responses": {
-    "base_url": "https://opencode.ai/inference/custom/conn_...",
+    "base_url": "https://rossa.ai/inference/custom/conn_...",
     "sdk": {
       "aisdk": "@ai-sdk/openai",
-      "opencodeai": "@opencode/ai/providers/openai/responses"
+      "opencodeai": "@rossa-agent/ai/providers/openai/responses"
     }
   }
 }
@@ -151,11 +151,11 @@ Model w dodanym przez Ciebie połączeniu wygląda tak. Dopisz ścieżkę protok
 
 ## Listy modeli inferencji
 
-`GET https://opencode.ai/inference/v1/models` wyświetla OpenCode Models, a `GET https://opencode.ai/inference/go/v1/models`
+`GET https://rossa.ai/inference/v1/models` wyświetla ROSSA Models, a `GET https://rossa.ai/inference/go/v1/models`
 modele Go. Oba zwracają format listy OpenAI.
 
 ```bash
-curl https://opencode.ai/inference/v1/models
+curl https://rossa.ai/inference/v1/models
 ```
 
 Skrócony do jednego modelu i jego typowych pól:
@@ -168,7 +168,7 @@ Skrócony do jednego modelu i jego typowych pól:
       "id": "claude-sonnet-5-5",
       "object": "model",
       "created": 1795006281,
-      "owned_by": "opencode",
+      "owned_by": "rossa",
       "name": "Claude Sonnet 5.5",
       "type": "chat",
       "limit": { "context": 1000000, "output": 128000 },

@@ -1,8 +1,8 @@
-import { BlobStore } from "@opencode/schema/blob-store"
-import { Session } from "@opencode/schema/session"
+import { BlobStore } from "@rossa-agent/schema/blob-store"
+import { Session } from "@rossa-agent/schema/session"
 import { Schema } from "effect"
 import { HttpApiEndpoint, HttpApiSchema, OpenApi } from "effect/http-api"
-import { PositiveInt } from "@opencode/schema/schema"
+import { PositiveInt } from "@rossa-agent/schema/schema"
 import {
   BlobNotFoundError,
   InvalidCursorError,

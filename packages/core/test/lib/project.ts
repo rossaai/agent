@@ -1,7 +1,7 @@
-import { Database } from "@opencode/core/database/database"
-import { Project } from "@opencode/core/project"
-import { upsertProject } from "@opencode/core/project/sql"
-import { makeGlobalNode } from "@opencode/util/effect/app-node"
+import { Database } from "@rossa-agent/core/database/database"
+import { Project } from "@rossa-agent/core/project"
+import { upsertProject } from "@rossa-agent/core/project/sql"
+import { makeGlobalNode } from "@rossa-agent/util/effect/app-node"
 import { Effect, Layer } from "effect"
 
 export const globalProjectNode = makeGlobalNode({

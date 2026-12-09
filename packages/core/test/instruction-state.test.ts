@@ -1,26 +1,26 @@
 import { describe, expect } from "bun:test"
 import { and, asc, eq } from "drizzle-orm"
 import { Effect, Schema } from "effect"
-import { Database } from "@opencode/core/database/database"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Bus } from "@opencode/core/bus"
-import { Event } from "@opencode/schema/event"
-import { EventTable } from "@opencode/core/event/sql"
-import { InstructionDiscovery } from "@opencode/core/instruction-discovery"
-import { Instructions } from "@opencode/core/instructions/index"
-import { Project } from "@opencode/core/project"
-import { ProjectTable } from "@opencode/core/project/sql"
-import { AbsolutePath } from "@opencode/core/schema"
-import { InstructionState } from "@opencode/core/session/instruction-state"
-import { SessionProjector } from "@opencode/core/session/projector"
-import { SessionSchema } from "@opencode/core/session/schema"
+import { Database } from "@rossa-agent/core/database/database"
+import { AppNodeBuilder } from "@rossa-agent/core/effect/app-node-builder"
+import { LayerNode } from "@rossa-agent/util/effect/layer-node"
+import { Bus } from "@rossa-agent/core/bus"
+import { Event } from "@rossa-agent/schema/event"
+import { EventTable } from "@rossa-agent/core/event/sql"
+import { InstructionDiscovery } from "@rossa-agent/core/instruction-discovery"
+import { Instructions } from "@rossa-agent/core/instructions/index"
+import { Project } from "@rossa-agent/core/project"
+import { ProjectTable } from "@rossa-agent/core/project/sql"
+import { AbsolutePath } from "@rossa-agent/core/schema"
+import { InstructionState } from "@rossa-agent/core/session/instruction-state"
+import { SessionProjector } from "@rossa-agent/core/session/projector"
+import { SessionSchema } from "@rossa-agent/core/session/schema"
 import {
   InstructionBlobTable,
   InstructionStateTable,
   SessionMessageTable,
   SessionTable,
-} from "@opencode/core/session/sql"
+} from "@rossa-agent/core/session/sql"
 import { testEffect } from "./lib/effect"
 
 const it = testEffect(

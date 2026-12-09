@@ -6,11 +6,11 @@ use std::sync::{Arc, Condvar, Mutex};
 use std::time::{Duration, SystemTime};
 
 use base64::Engine;
-use opencode_api::client::Client;
-use opencode_api::generated::{ExperimentalMediaGetInput, FileReadInput, LocationQueryInput, MediaHash};
+use rossa_api::client::Client;
+use rossa_api::generated::{ExperimentalMediaGetInput, FileReadInput, LocationQueryInput, MediaHash};
 
 use super::model::{MEDIA_EXTENSIONS, MediaItem, location_path, media_hash, media_mime, percent_decode};
-use opencode_util::path::Flavor;
+use rossa_util::path::Flavor;
 
 const DAY: Duration = Duration::from_secs(24 * 60 * 60);
 
@@ -74,7 +74,7 @@ impl MediaFiles {
         }
         let file = self.directory.join(format!("{hash}{extension}"));
         std::fs::create_dir_all(&self.directory)?;
-        let temporary = self.directory.join(format!("{hash}{extension}.{}.tmp", opencode_local::id::v4()));
+        let temporary = self.directory.join(format!("{hash}{extension}.{}.tmp", rossa_local::id::v4()));
         std::fs::write(&temporary, bytes)
             .and_then(|()| std::fs::rename(&temporary, &file))
             .inspect_err(|_| drop(std::fs::remove_file(&temporary)))?;
@@ -83,7 +83,7 @@ impl MediaFiles {
 
     /// Writes `bytes` under their own hash. Blocks.
     pub fn write(&self, bytes: &[u8], extension: &str) -> std::io::Result<PathBuf> {
-        self.ensure(&opencode_util::hash::sha256_hex(bytes), extension, bytes)
+        self.ensure(&rossa_util::hash::sha256_hex(bytes), extension, bytes)
     }
 }
 
@@ -169,7 +169,7 @@ pub async fn image_bytes(item: MediaItem, sources: Sources) -> Result<Vec<u8>, S
         return tokio::fs::read(file).await.map_err(|error| error.to_string());
     }
     if item.uri.starts_with("data:") {
-        return opencode_ui::prompt_input::attach::data_uri(&item.uri).ok_or_else(|| "Invalid data URI".into());
+        return rossa_ui::prompt_input::attach::data_uri(&item.uri).ok_or_else(|| "Invalid data URI".into());
     }
     if let Some(hash) = media_hash(&item.uri) {
         return read_media(&sources.client, hash).await;
@@ -193,7 +193,7 @@ async fn local_file(item: &MediaItem, local_server: bool) -> Option<PathBuf> {
     }
     let uri = if item.uri.starts_with("file:") { Some(item.uri.as_str()) } else { item.source.as_deref() };
     let file =
-        uri.filter(|_| local_server).and_then(|uri| opencode_api::js::parse_url(uri).ok()?.to_file_path().ok())?;
+        uri.filter(|_| local_server).and_then(|uri| rossa_api::js::parse_url(uri).ok()?.to_file_path().ok())?;
     exists(file).await
 }
 
@@ -205,7 +205,7 @@ async fn read_media(client: &Client, hash: &str) -> Result<Vec<u8>, String> {
 /// `readServerFile`: a `file:` uri inside the item's Location, read through the server.
 async fn read_server_file(item: &MediaItem, client: &Client) -> Result<Vec<u8>, String> {
     let unreadable = || format!("Cannot read {} from this terminal", item.uri);
-    let url = opencode_api::js::parse_url(&item.uri).map_err(|_| unreadable())?;
+    let url = rossa_api::js::parse_url(&item.uri).map_err(|_| unreadable())?;
     let location = item.location.as_ref().ok_or_else(unreadable)?;
     if url.scheme() != "file" || url.host_str().is_some_and(|host| !host.is_empty()) {
         return Err(unreadable());

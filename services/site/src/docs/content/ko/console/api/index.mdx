@@ -1,22 +1,22 @@
 ---
 title: "API 개요"
-description: "개인 API 키 또는 서비스 계정 키로 OpenCode Console API 요청을 인증하고 각 키에 허용할 작업을 지정하세요."
+description: "개인 API 키 또는 서비스 계정 키로 ROSSA Console API 요청을 인증하고 각 키에 허용할 작업을 지정하세요."
 ---
 
 Console API를 사용하면 스크립트와 통합에서 모델을 호출하고 사용량을 내보낼 수 있습니다. 모든 요청은 API 키로
 인증합니다.
 
 ```bash
-curl --fail-with-body "https://opencode.ai/inference/v1/models" \
+curl --fail-with-body "https://rossa.ai/inference/v1/models" \
   --header "Authorization: Bearer oc_sk_..."
 ```
 
 | API                                       | 엔드포인트                                        |
 | ----------------------------------------- | ------------------------------------------------- |
-| [Models](/console/api/models)             | `https://opencode.ai/console/api/v1/models`       |
-| [Inference](/console/api/inference)       | `https://opencode.ai/inference/...`               |
-| [Providers](/console/api/providers)       | `https://opencode.ai/inference/custom/...`        |
-| [Usage export](/console/api/usage-export) | `https://opencode.ai/console/api/v2/usage/export` |
+| [Models](/console/api/models)             | `https://rossa.ai/console/api/v1/models`       |
+| [Inference](/console/api/inference)       | `https://rossa.ai/inference/...`               |
+| [Providers](/console/api/providers)       | `https://rossa.ai/inference/custom/...`        |
+| [Usage export](/console/api/usage-export) | `https://rossa.ai/console/api/v2/usage/export` |
 
 ## API 키
 

@@ -6,9 +6,9 @@ use crate::support::{self, DIRECTORY};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 
-use opencode_api::memory::{Memory, Route as MemoryRoute};
-use opencode_api::transport::{BoxFuture, Request, Response, Transport};
-use opencode_tui::{Deps, Route};
+use rossa_api::memory::{Memory, Route as MemoryRoute};
+use rossa_api::transport::{BoxFuture, Request, Response, Transport};
+use rossa_tui::{Deps, Route};
 use serde_json::{Value, json};
 
 const CATALOGS: [&str; 4] = ["/api/agent", "/api/model", "/api/provider", "/api/command"];

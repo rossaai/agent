@@ -1,6 +1,6 @@
-import { usePlugin } from "@opencode/plugin/gui"
-import { Button } from "@opencode/ui/button"
-import { Menu } from "@opencode/ui/menu"
+import { usePlugin } from "@rossa-agent/plugin/gui"
+import { Button } from "@rossa-agent/ui/button"
+import { Menu } from "@rossa-agent/ui/menu"
 import { For, Show } from "solid-js"
 import { moreDevices, quickPresets, type Device } from "./viewport-presets"
 

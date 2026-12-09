@@ -1,22 +1,22 @@
 ---
 title: "Przegląd API"
-description: "Uwierzytelniaj się w API OpenCode Console osobistymi kluczami API lub kluczami kont usługowych i ograniczaj, co może robić każdy klucz."
+description: "Uwierzytelniaj się w API ROSSA Console osobistymi kluczami API lub kluczami kont usługowych i ograniczaj, co może robić każdy klucz."
 ---
 
 API Console pozwala skryptom i integracjom wywoływać modele i eksportować użycie. Każde żądanie uwierzytelnia się
 kluczem API.
 
 ```bash
-curl --fail-with-body "https://opencode.ai/inference/v1/models" \
+curl --fail-with-body "https://rossa.ai/inference/v1/models" \
   --header "Authorization: Bearer oc_sk_..."
 ```
 
 | API                                       | Endpointy                                         |
 | ----------------------------------------- | ------------------------------------------------- |
-| [Modele](/console/api/models)             | `https://opencode.ai/console/api/v1/models`       |
-| [Inferencja](/console/api/inference)      | `https://opencode.ai/inference/...`               |
-| [Dostawcy](/console/api/providers)        | `https://opencode.ai/inference/custom/...`        |
-| [Eksport użycia](/console/api/usage-export) | `https://opencode.ai/console/api/v2/usage/export` |
+| [Modele](/console/api/models)             | `https://rossa.ai/console/api/v1/models`       |
+| [Inferencja](/console/api/inference)      | `https://rossa.ai/inference/...`               |
+| [Dostawcy](/console/api/providers)        | `https://rossa.ai/inference/custom/...`        |
+| [Eksport użycia](/console/api/usage-export) | `https://rossa.ai/console/api/v2/usage/export` |
 
 ## Klucze API
 

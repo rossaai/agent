@@ -1,9 +1,9 @@
 ---
 title: "Enterprise"
-description: "Controla qué modelos, proveedores e integraciones pueden usar las personas de tu organización en OpenCode."
+description: "Controla qué modelos, proveedores e integraciones pueden usar las personas de tu organización en ROSSA."
 ---
 
-Usa [políticas](/policies) para controlar qué puede usar OpenCode en las máquinas de tu organización. Ponlas en la configuración
+Usa [políticas](/policies) para controlar qué puede usar ROSSA en las máquinas de tu organización. Ponlas en la configuración
 gestionada para que los usuarios y los proyectos no puedan cambiarlas.
 
 ## Desplegar
@@ -12,17 +12,17 @@ Pon las políticas en el archivo de configuración del sistema:
 
 | Plataforma | Archivo                                               |
 | ---------- | ----------------------------------------------------- |
-| macOS      | `/Library/Application Support/opencode/opencode.json` |
-| Linux      | `/etc/opencode/opencode.json`                         |
-| Windows    | `%ProgramData%\opencode\opencode.json`                |
+| macOS      | `/Library/Application Support/rossa-agent/agent.json` |
+| Linux      | `/etc/rossa-agent/agent.json`                         |
+| Windows    | `%ProgramData%\rossa\agent.json`                |
 
-En macOS, también puedes desplegarlas con MDM como preferencias gestionadas del dominio `ai.opencode.managed`. Consulta las
+En macOS, también puedes desplegarlas con MDM como preferencias gestionadas del dominio `ai.rossa.managed`. Consulta las
 [ubicaciones de configuración](/config#locations).
 
-```jsonc title="/etc/opencode/opencode.json"
+```jsonc title="/etc/rossa-agent/agent.json"
 {
-  "$schema": "https://opencode.ai/config.json",
-  "policies": [{ "action": "integration.use", "resource": "opencode", "effect": "deny" }],
+  "$schema": "https://rossa.ai/config.json",
+  "policies": [{ "action": "integration.use", "resource": "rossa", "effect": "deny" }],
 }
 ```
 
@@ -35,18 +35,18 @@ Bloquea el nivel gratuito para quienes no hayan iniciado sesión. Todo lo demás
 
 ```jsonc
 {
-  "policies": [{ "action": "integration.use", "resource": "opencode", "effect": "deny" }],
+  "policies": [{ "action": "integration.use", "resource": "rossa", "effect": "deny" }],
 }
 ```
 
-El nivel gratis es la integración `opencode` sin cuenta. Las cuentas de Console con sesión iniciada son `opencode#<account>`, así que
+El nivel gratis es la integración `agent` sin cuenta. Las cuentas de Console con sesión iniciada son `rossa#<account>`, así que
 esta declaración no les afecta.
 
 Un espacio de trabajo de Console también puede ofrecer modelos gratis. Para bloquearlos:
 
 - En tu propio espacio de trabajo, desactiva **Free models** en la pestaña Models de Console. Consulta
-  los [modelos de OpenCode](/console/providers#opencode-models).
-- Para ocultar los modelos gratis en todas las cuentas, define `OPENCODE_DISABLE_FREE_MODELS=1` en el servicio de OpenCode. Consulta
+  los [modelos de ROSSA](/console/providers#rossa-models).
+- Para ocultar los modelos gratis en todas las cuentas, define `ROSSA_AGENT_DISABLE_FREE_MODELS=1` en el servicio de ROSSA. Consulta
   los [modelos gratis](/models#free-models).
 
 ## Exigir tu espacio de trabajo de Console
@@ -57,16 +57,16 @@ Permite solo el espacio de trabajo de Console de tu organización. No se puede c
 {
   "policies": [
     { "action": "integration.connect", "resource": "*", "effect": "deny" },
-    { "action": "integration.connect", "resource": "opencode", "effect": "allow" },
+    { "action": "integration.connect", "resource": "rossa", "effect": "allow" },
     { "action": "integration.use", "resource": "*", "effect": "deny" },
-    { "action": "integration.use", "resource": "opencode#org_01M3CAP8H43Z49CER6NT0Y3ZF1", "effect": "allow" },
+    { "action": "integration.use", "resource": "rossa#org_01M3CAP8H43Z49CER6NT0Y3ZF1", "effect": "allow" },
   ],
 }
 ```
 
-- `/connect` solo lista OpenCode Console, para que las personas puedan iniciar sesión.
+- `/connect` solo lista ROSSA Console, para que las personas puedan iniciar sesión.
 - Solo funciona tu espacio de trabajo. Se bloquean el nivel gratis, las cuentas personales de Console, otras organizaciones, las claves de API de variables
-  de entorno y los proveedores de `opencode.json`.
+  de entorno y los proveedores de `agent.json`.
 - Los modelos, los servidores MCP y la búsqueda web de tu espacio de trabajo funcionan. Cámbialos en Console sin volver a desplegar la política.
 
 Reemplaza `org_01M3CAP8H43Z49CER6NT0Y3ZF1` por el ID de organización de tu espacio de trabajo. Para bloquear también los modelos gratis en el espacio de trabajo,
@@ -80,7 +80,7 @@ Deniega todos los proveedores y luego permite los que apruebes. Este ejemplo per
 {
   "providers": {
     "company-ai": {
-      "package": "@opencode/ai/providers/openai-compatible",
+      "package": "@rossa-agent/ai/providers/openai-compatible",
       "settings": { "baseURL": "https://ai.company.example/v1" },
     },
   },

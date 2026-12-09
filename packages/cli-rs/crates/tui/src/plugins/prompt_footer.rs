@@ -1,9 +1,9 @@
 //! Prompt footer for session activity, hints, and status.
 
-use opencode_plugin::abi::interact::{Event, Handled};
-use opencode_plugin::abi::v2::{ContentRef, MountId, Node, Place, Source, Surface, SurfaceInput};
-use opencode_plugin::abi::{self, Absolute, Click, Layout, Placement, PromptInput, SlotInput, Span, Width, Wrap};
-use opencode_plugin::slot;
+use rossa_plugin::abi::interact::{Event, Handled};
+use rossa_plugin::abi::v2::{ContentRef, MountId, Node, Place, Source, Surface, SurfaceInput};
+use rossa_plugin::abi::{self, Absolute, Click, Layout, Placement, PromptInput, SlotInput, Span, Width, Wrap};
+use rossa_plugin::slot;
 use unicode_width::UnicodeWidthStr;
 
 use super::goal::{self, Goal, Goals};
@@ -13,7 +13,7 @@ use super::{hidden, kept};
 use crate::prelude::*;
 
 /// The footer's plugin ID; the host answers it reads it answers no other plugin.
-pub(crate) const ID: &str = "opencode.prompt.footer";
+pub(crate) const ID: &str = "rossa.prompt.footer";
 
 pub fn plugin() -> abi::Plugin {
     abi::Plugin { id: ID, setup }
@@ -52,7 +52,7 @@ const COST: &str = "session.footer_cost";
 /// The indicator's node, whose hover shows its numbers in words.
 const INDICATOR: &str = "indicator";
 /// The section in the sidebar that shows the usage the indicator would repeat.
-const CONTEXT: &str = "opencode.sidebar.context";
+const CONTEXT: &str = "rossa.sidebar.context";
 
 fn setup(setup: &mut abi::Setup) -> Result<(), String> {
     let goals = Rc::new(Goals::default());
@@ -397,7 +397,7 @@ fn view(model: &Model, session: &str) -> Node {
                     // The pie and the tokens light together, so the hover is the row's.
                     let image = Node::image(Source::Content(pie)).layout(cell);
                     let rest = text(numbers[1..].to_vec()).fg(if model.hovered { "text.base" } else { "text.muted" });
-                    let hover = opencode_plugin::abi::interact::Interact { hover_events: true, ..Default::default() };
+                    let hover = rossa_plugin::abi::interact::Interact { hover_events: true, ..Default::default() };
                     // The rings a change would show next, hidden, so the host has decoded them when they show.
                     let ahead = model.pie.1.iter().map(|ring| Node::image(Source::Content(*ring)).layout(cell));
                     let ahead = Node::row(ahead.collect()).visible(false);
@@ -603,7 +603,7 @@ impl Pies {
     /// that dims the footer closes.
     fn sync(
         pies: &mut Option<Pies>,
-        cx: &mut opencode_plugin::abi::v2::View<'_>,
+        cx: &mut rossa_plugin::abi::v2::View<'_>,
         glyphs: Glyphs,
         percent: Option<i64>,
         hovered: bool,

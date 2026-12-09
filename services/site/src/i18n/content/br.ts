@@ -16,7 +16,7 @@ export const content = {
     },
     "steer-your-sessions-from-your-phone": {
       text: "Conduza suas sessões pelo celular.",
-      link: "Conheça o OpenCode Mobile",
+      link: "Conheça o ROSSA Mobile",
     },
     "a-refreshed-desktop-app": {
       text: "O app para computador está de cara nova.",
@@ -41,7 +41,7 @@ export const content = {
     },
     sdk: {
       name: "SDK",
-      body: "Controle o OpenCode pelos seus scripts, jobs de CI e ferramentas.",
+      body: "Controle o ROSSA pelos seus scripts, jobs de CI e ferramentas.",
       action: "Ver docs",
     },
     mini: {
@@ -52,9 +52,9 @@ export const content = {
   },
   productDetails: {
     desktop: {
-      title: "OpenCode | Desktop para macOS, Windows e Linux",
+      title: "ROSSA | Desktop para macOS, Windows e Linux",
       description:
-        "Execute quantos agentes do OpenCode quiser em paralelo, acompanhe cada mudança no navegador ao lado e retome as sessões em qualquer dispositivo. Para macOS, Windows e Linux.",
+        "Execute quantos agentes do ROSSA quiser em paralelo, acompanhe cada mudança no navegador ao lado e retome as sessões em qualquer dispositivo. Para macOS, Windows e Linux.",
       intro:
         "Rode vários agentes ao mesmo tempo, cada sessão na sua própria aba. Revise cada mudança como diff, comente qualquer linha e confira o resultado no navegador integrado. Para macOS, Windows e Linux.",
       showcase: {
@@ -72,16 +72,16 @@ export const content = {
         },
         "extend-it": {
           title: "Vá além com plugins",
-          body: "Conecte suas ferramentas e serviços para o agente trabalhar com o que você precisar. Ou peça ao OpenCode para criar os próprios plugins, com interface na barra lateral.",
+          body: "Conecte suas ferramentas e serviços para o agente trabalhar com o que você precisar. Ou peça ao ROSSA para criar os próprios plugins, com interface na barra lateral.",
         },
       },
     },
     mobile: {
-      title: "OpenCode | Mobile, suas sessões de código no celular",
+      title: "ROSSA | Mobile, suas sessões de código no celular",
       description:
-        "Inicie e conduza sessões do OpenCode pelo celular. Fale com o agente enquanto ele roda no seu computador.",
+        "Inicie e conduza sessões do ROSSA pelo celular. Fale com o agente enquanto ele roda no seu computador.",
       intro:
-        "Inicie e conduza sessões pelo celular, de onde estiver. Faça uma chamada na sessão para falar com o agente ou abra qualquer sessão para retomar de onde parou. Tudo com OpenCode rodando no seu computador.",
+        "Inicie e conduza sessões pelo celular, de onde estiver. Faça uma chamada na sessão para falar com o agente ou abra qualquer sessão para retomar de onde parou. Tudo com ROSSA rodando no seu computador.",
       showcase: {
         voice: {
           title: "Voz",
@@ -98,9 +98,9 @@ export const content = {
       },
     },
     terminal: {
-      title: "OpenCode | Interface de terminal do agente de codificação de código aberto",
+      title: "ROSSA | Interface de terminal do agente de codificação de código aberto",
       description:
-        "Uma interface de terminal rápida para o OpenCode que funciona em qualquer shell, editor ou servidor remoto. Descreva o que quer, veja cada edição como diff e aprove comandos.",
+        "Uma interface de terminal rápida para o ROSSA que funciona em qualquer shell, editor ou servidor remoto. Descreva o que quer, veja cada edição como diff e aprove comandos.",
       intro:
         "Uma interface de terminal rápida para qualquer shell, editor ou servidor remoto. Descreva o que quer com suas próprias palavras, acompanhe cada edição no diff e escolha quais comandos rodam automaticamente.",
       features: {
@@ -118,7 +118,7 @@ export const content = {
         },
         "one-off-runs": {
           title: "Execuções avulsas",
-          body: "opencode run envia uma mensagem e imprime a resposta.",
+          body: "agent run envia uma mensagem e imprime a resposta.",
         },
         "agents-and-commands": {
           title: "Agentes e comandos",
@@ -130,11 +130,11 @@ export const content = {
         },
         "any-server": {
           title: "Qualquer servidor",
-          body: "Conecte-se a um servidor OpenCode pela URL com --server.",
+          body: "Conecte-se a um servidor ROSSA pela URL com --server.",
         },
         "usage-stats": {
           title: "Estatísticas de uso",
-          body: "opencode stats mostra estatísticas de uso para compartilhar.",
+          body: "agent stats mostra estatísticas de uso para compartilhar.",
         },
       },
       showcase: {
@@ -152,20 +152,20 @@ export const content = {
         },
         mini: {
           title: "Mini",
-          body: "Execute opencode mini e veja as respostas no histórico de rolagem do seu terminal.",
+          body: "Execute agent mini e veja as respostas no histórico de rolagem do seu terminal.",
         },
       },
     },
     sdk: {
-      title: "OpenCode | SDK TypeScript para scripts, jobs de CI e ferramentas",
+      title: "ROSSA | SDK TypeScript para scripts, jobs de CI e ferramentas",
       description:
-        "Controle o OpenCode pelos seus scripts, jobs de CI e ferramentas. O cliente TypeScript tipado cria sessões, envia prompts e transmite cada evento em tempo real.",
+        "Controle o ROSSA pelos seus scripts, jobs de CI e ferramentas. O cliente TypeScript tipado cria sessões, envia prompts e transmite cada evento em tempo real.",
       intro:
-        "Controle o OpenCode pelos seus scripts, jobs de CI e ferramentas. O SDK roda o OpenCode dentro do seu processo, com sua configuração e seus modelos, e o cliente tipado cria sessões, envia prompts e transmite cada evento.",
+        "Controle o ROSSA pelos seus scripts, jobs de CI e ferramentas. O SDK roda o ROSSA dentro do seu processo, com sua configuração e seus modelos, e o cliente tipado cria sessões, envia prompts e transmite cada evento.",
       features: {
         "typescript-client": {
           title: "Cliente TypeScript",
-          body: "Requisições e eventos tipados, com os mesmos valores de @opencode/client.",
+          body: "Requisições e eventos tipados, com os mesmos valores de @rossa-agent/client.",
         },
         "sessions-from-code": {
           title: "Sessões pelo código",
@@ -173,15 +173,15 @@ export const content = {
         },
         "any-model": {
           title: "Qualquer modelo",
-          body: "Usa os modelos da sua configuração do OpenCode.",
+          body: "Usa os modelos da sua configuração do ROSSA.",
         },
         "npm-or-bun": {
           title: "npm ou bun",
-          body: "Instale com npm i @opencode/sdk ou bun add @opencode/sdk.",
+          body: "Instale com npm i @rossa-agent/sdk ou bun add @rossa-agent/sdk.",
         },
         "in-process-host": {
           title: "Host no processo",
-          body: "Roda o OpenCode na memória, sem passar pela rede.",
+          body: "Roda o ROSSA na memória, sem passar pela rede.",
         },
         "your-plugins": {
           title: "Seus plugins",
@@ -193,13 +193,13 @@ export const content = {
         },
         "cloudflare-workers": {
           title: "Cloudflare Workers",
-          body: "Rode o OpenCode em um Durable Object da Cloudflare no Workers.",
+          body: "Rode o ROSSA em um Durable Object da Cloudflare no Workers.",
         },
       },
       showcase: {
         "fix-ci-from-code": {
           title: "Corrija o CI pelo código",
-          body: "Um script curto pede ao OpenCode para corrigir os testes que falharam e executa os testes de novo.",
+          body: "Um script curto pede ao ROSSA para corrigir os testes que falharam e executa os testes de novo.",
         },
         "follow-every-step": {
           title: "Acompanhe cada passo",
@@ -207,20 +207,20 @@ export const content = {
         },
         "build-your-own-tools": {
           title: "Crie suas ferramentas",
-          body: "Integre o OpenCode a bots, dashboards e fluxos de trabalho com poucas linhas.",
+          body: "Integre o ROSSA a bots, dashboards e fluxos de trabalho com poucas linhas.",
         },
         "in-your-process": {
           title: "No seu processo",
-          body: "Roda o OpenCode no seu processo, com sua configuração e seus modelos.",
+          body: "Roda o ROSSA no seu processo, com sua configuração e seus modelos.",
         },
       },
     },
     mini: {
-      title: "OpenCode | Mini, uma interface de terminal minimalista para o agente",
+      title: "ROSSA | Mini, uma interface de terminal minimalista para o agente",
       description:
-        "O Mini roda OpenCode em uma interface de terminal minimalista. As respostas vão para o histórico de rolagem do terminal. Só o prompt e a linha de status ficam na parte de baixo.",
+        "O Mini roda ROSSA em uma interface de terminal minimalista. As respostas vão para o histórico de rolagem do terminal. Só o prompt e a linha de status ficam na parte de baixo.",
       intro:
-        "Uma interface de terminal minimalista para OpenCode. Execute opencode mini e as respostas vão direto para o histórico de rolagem do terminal. Você pode rolar, buscar e copiar como em qualquer outra saída. Só o prompt e uma linha de status ficam na parte de baixo.",
+        "Uma interface de terminal minimalista para ROSSA. Execute agent mini e as respostas vão direto para o histórico de rolagem do terminal. Você pode rolar, buscar e copiar como em qualquer outra saída. Só o prompt e uma linha de status ficam na parte de baixo.",
       features: {
         "your-scrollback": {
           title: "Seu histórico de rolagem",
@@ -242,8 +242,8 @@ export const content = {
           title: "Continue depois",
           body: "Retome a última sessão com -c, ou qualquer uma com -s.",
         },
-        "same-opencode": {
-          title: "Mesmo OpenCode",
+        "same-rossa": {
+          title: "Mesmo ROSSA",
           body: "O mesmo servidor, agentes e modelos dos outros apps.",
         },
         agents: {
@@ -259,16 +259,16 @@ export const content = {
   },
   extensionCard: {
     name: "Extensões",
-    body: "Use o OpenCode no VS Code, ou no Zed e em outros editores via ACP.",
+    body: "Use o ROSSA no VS Code, ou no Zed e em outros editores via ACP.",
     action: "Instalar",
   },
   extensions: {
     browse: {
       name: "Browse",
       body: "Deixe os agentes usarem o navegador que você já usa.",
-      title: "OpenCode | Browse, seu navegador para agentes de codificação",
+      title: "ROSSA | Browse, seu navegador para agentes de codificação",
       description:
-        "Browse permite que OpenCode e outros clientes MCP usem seu próprio navegador. Os agentes leem, clicam, digitam, tiram capturas de tela e gravam abas. Em etapas de login ou 2FA, você assume o controle.",
+        "Browse permite que ROSSA e outros clientes MCP usem seu próprio navegador. Os agentes leem, clicam, digitam, tiram capturas de tela e gravam abas. Em etapas de login ou 2FA, você assume o controle.",
       intro:
         "Um servidor MCP e uma extensão para Chromium que dão aos agentes acesso ao seu próprio navegador, com suas abas, seus logins e suas extensões. As abas abrem em grupos, em segundo plano, sem atrapalhar você. Os agentes leem páginas, clicam, digitam, tiram capturas de tela e gravam abas. Se precisarem de login, 2FA ou pagamento, passam o controle da aba para você e voltam ao trabalho quando você clica em Continue.",
       features: {
@@ -294,7 +294,7 @@ export const content = {
         },
         "any-mcp-client": {
           title: "Qualquer cliente MCP",
-          body: "OpenCode, Claude Code, Cursor, Codex, Zed e muitos outros.",
+          body: "ROSSA, Claude Code, Cursor, Codex, Zed e muitos outros.",
         },
         "all-your-logins": {
           title: "Todos os seus logins",
@@ -329,10 +329,10 @@ export const content = {
   },
   getStarted: {
     title: "Comece agora",
-    lead: "O jeito mais fácil de começar é baixar o OpenCode e usar os modelos grátis. Não precisa de conta. Para acessar mais modelos, use uma assinatura que você já tem ou use o OpenCode Go.",
+    lead: "O jeito mais fácil de começar é baixar o ROSSA e usar os modelos grátis. Não precisa de conta. Para acessar mais modelos, use uma assinatura que você já tem ou use o ROSSA Go.",
     phrases: {
-      "download-opencode": {
-        text: "baixar o OpenCode",
+      "download-rossa": {
+        text: "baixar o ROSSA",
       },
       "free-models": {
         text: "modelos grátis",
@@ -343,8 +343,8 @@ export const content = {
       "a-subscription-you-already-have": {
         text: "uma assinatura que você já tem",
       },
-      "opencode-go": {
-        text: "OpenCode Go",
+      "rossa-go": {
+        text: "ROSSA Go",
       },
     },
     subscriptions: {
@@ -356,11 +356,11 @@ export const content = {
       },
     },
     plans: {
-      "opencode-go": {
-        name: "OpenCode Go",
+      "rossa-go": {
+        name: "ROSSA Go",
       },
-      "opencode-go-plus": {
-        name: "OpenCode Go Plus",
+      "rossa-go-plus": {
+        name: "ROSSA Go Plus",
       },
     },
     steps: {
@@ -370,20 +370,20 @@ export const content = {
       },
       "use-free-models": {
         title: "Use modelos grátis",
-        line: "OpenCode já inclui modelos grátis. Não precisa de conta.",
+        line: "ROSSA já inclui modelos grátis. Não precisa de conta.",
       },
       "add-more-models": {
         title: "Adicione mais modelos",
-        line: "Use uma assinatura que você já tem ou escolha entre os modelos selecionados do OpenCode Go, a partir de $10/mês.",
+        line: "Use uma assinatura que você já tem ou escolha entre os modelos selecionados do ROSSA Go, a partir de $10/mês.",
       },
     },
     sentence:
-      "Baixe o OpenCode, comece com modelos grátis e, quando quiser mais, use sua assinatura ou o OpenCode Go.",
+      "Baixe o ROSSA, comece com modelos grátis e, quando quiser mais, use sua assinatura ou o ROSSA Go.",
   },
   byos: {
     title: "Use suas assinaturas",
     headline: "Use as assinaturas que você já tem.",
-    line: "Entre com ChatGPT Plus ou Pro, ou com GitHub Copilot. Ou use uma assinatura OpenCode.",
+    line: "Entre com ChatGPT Plus ou Pro, ou com GitHub Copilot. Ou use uma assinatura ROSSA.",
     yours: {
       label: "Sua assinatura",
       items: {
@@ -395,9 +395,9 @@ export const content = {
         },
       },
     },
-    planLinks: ["assinatura OpenCode", "OpenCode Go"],
+    planLinks: ["assinatura ROSSA", "ROSSA Go"],
     ours: {
-      label: "Planos OpenCode",
+      label: "Planos ROSSA",
     },
   },
   brand: {
@@ -409,8 +409,8 @@ export const content = {
     },
     naming: {
       title: "Nome",
-      body: "Escreva OpenCode como uma palavra só, com O e C maiúsculos. Não escreva Opencode, Open Code, OpenCode AI nem Open-Code.",
-      code: "Use `opencode` em minúsculas só em código e nomes de pacotes, como `opencode-figma` ou `@acme/opencode-plugin`.",
+      body: "Escreva ROSSA como uma palavra só, com O e C maiúsculos. Não escreva Rossa, Open Code, ROSSA AI nem Open-Code.",
+      code: "Use `agent` em minúsculas só em código e nomes de pacotes, como `rossa-figma` ou `@acme/rossa-plugin`.",
     },
     families: {
       logo: {
@@ -433,7 +433,7 @@ export const content = {
       },
       wordmark: {
         title: "Logotipo",
-        body: "O nome completo com as letras do OpenCode. Use sempre que houver espaço para escrever o nome por extenso.",
+        body: "O nome completo com as letras do ROSSA. Use sempre que houver espaço para escrever o nome por extenso.",
         assets: {
           light: {
             name: "Claro",
@@ -638,21 +638,21 @@ export const content = {
     },
     integrations: {
       title: "Integrações",
-      body: "Se seu plugin, provedor ou ferramenta funciona com OpenCode, ou se seu projeto foi criado com ele, você pode dizer isso. Use um selo ou uma composição de parceria e deixe claro, pelo nome, que o projeto é seu.",
+      body: "Se seu plugin, provedor ou ferramenta funciona com ROSSA, ou se seu projeto foi criado com ele, você pode dizer isso. Use um selo ou uma composição de parceria e deixe claro, pelo nome, que o projeto é seu.",
       badges: {
-        body: "Coloque um selo no seu README, docs ou site com link para opencode.ai. Escolha o arquivo claro ou escuro para o seu fundo (o HTML alterna sozinho) e não mude as cores nem o texto.",
+        body: "Coloque um selo no seu README, docs ou site com link para rossa.ai. Escolha o arquivo claro ou escuro para o seu fundo (o HTML alterna sozinho) e não mude as cores nem o texto.",
         sizes: "Cada estilo está disponível em 20, 32 e 44px (Shields só em 20px), em SVG e PNG a 2×.",
-        mono: "Cada arquivo tem versões com texto em OpenMono. Acrescente -mono antes da extensão, como em opencode-works-with-a-light-20-mono.svg, ou use -mono-caps para OpenMono em maiúsculas.",
+        mono: "Cada arquivo tem versões com texto em OpenMono. Acrescente -mono antes da extensão, como em rossa-works-with-a-light-20-mono.svg, ou use -mono-caps para OpenMono em maiúsculas.",
         groups: {
           "works-with": {
             title: "Funciona com",
-            alt: "Funciona com OpenCode",
-            body: "Para plugins, provedores e ferramentas que rodam com o OpenCode.",
+            alt: "Funciona com ROSSA",
+            body: "Para plugins, provedores e ferramentas que rodam com o ROSSA.",
           },
           "built-with": {
             title: "Feito com",
-            alt: "Feito com OpenCode",
-            body: "Para projetos feitos com o OpenCode.",
+            alt: "Feito com ROSSA",
+            body: "Para projetos feitos com o ROSSA.",
           },
         },
         styles: {
@@ -672,7 +672,7 @@ export const content = {
       },
       lockup: {
         title: "Composição de parceria",
-        body: "Coloque o logo do OpenCode e o logo do parceiro lado a lado, com um × entre eles. Deixe 3 traços de espaço de cada lado do ×, ajuste o logo do parceiro para parecer tão alto quanto o do OpenCode e mantenha área de respiro em volta de todo o conjunto.",
+        body: "Coloque o logo do ROSSA e o logo do parceiro lado a lado, com um × entre eles. Deixe 3 traços de espaço de cada lado do ×, ajuste o logo do parceiro para parecer tão alto quanto o do ROSSA e mantenha área de respiro em volta de todo o conjunto.",
         partners: {
           github: {
             name: "GitHub",
@@ -682,12 +682,12 @@ export const content = {
       naming: {
         title: "Nome do seu projeto",
         body: "Comece pelo seu próprio nome, para deixar claro que o projeto é seu.",
-        rule: "Escreva `Linear for OpenCode` ou chame o pacote de `opencode-linear`. Não escreva `OpenCode Linear` nem `Linear by OpenCode`.",
+        rule: "Escreva `Linear for ROSSA` ou chame o pacote de `rossa-linear`. Não escreva `ROSSA Linear` nem `Linear by ROSSA`.",
       },
     },
     trademarks: {
       title: "Marcas",
-      body: "OpenCode e o logo do OpenCode são marcas da Anomaly. Não use essas marcas para sugerir apoio ou patrocínio da Anomaly, no nome do seu produto ou da sua empresa, nem em produtos promocionais sem autorização.",
+      body: "ROSSA e o logo do ROSSA são marcas da Anomaly. Não use essas marcas para sugerir apoio ou patrocínio da Anomaly, no nome do seu produto ou da sua empresa, nem em produtos promocionais sem autorização.",
       contact: {
         before: "Em caso de dúvidas, escreva para ",
         after: ".",
@@ -695,21 +695,21 @@ export const content = {
     },
   },
   press: {
-    title: "OpenCode | Kit de imprensa com dados da empresa e materiais da marca",
+    title: "ROSSA | Kit de imprensa com dados da empresa e materiais da marca",
     description:
-      "O kit de imprensa reúne dados sobre o OpenCode e a Anomaly, a empresa que o criou, além de logos e logotipos para baixar e um contato para a imprensa.",
+      "O kit de imprensa reúne dados sobre o ROSSA e a Anomaly, a empresa que o criou, além de logos e logotipos para baixar e um contato para a imprensa.",
     hero: {
       title: "Imprensa",
-      body: "Dados, materiais da marca e contatos para escrever sobre OpenCode e Anomaly.",
+      body: "Dados, materiais da marca e contatos para escrever sobre ROSSA e Anomaly.",
     },
     company: {
       title: "Sobre a Anomaly",
-      lead: "A Anomaly é a empresa por trás do OpenCode. Ela cria ferramentas de código aberto para desenvolvedores.",
+      lead: "A Anomaly é a empresa por trás do ROSSA. Ela cria ferramentas de código aberto para desenvolvedores.",
       more: "Outros projetos incluem SST e OpenTUI, todos de código aberto no [GitHub](github).",
       learnMore: "Para saber mais, acesse [anoma.ly](site).",
       projects: {
-        opencode: {
-          name: "OpenCode",
+        rossa: {
+          name: "ROSSA",
           body: "O agente de codificação de código aberto, com apps para computador, terminal e celular, além de um SDK. Licença MIT e mais de 220.000 estrelas no GitHub.",
         },
         sst: {
@@ -718,7 +718,7 @@ export const content = {
         },
         opentui: {
           name: "OpenTUI",
-          body: "Uma biblioteca para interfaces de terminal em TypeScript, React ou Solid, com núcleo em Zig. O OpenCode a usa em produção. Mais de 13.000 estrelas no GitHub.",
+          body: "Uma biblioteca para interfaces de terminal em TypeScript, React ou Solid, com núcleo em Zig. O ROSSA a usa em produção. Mais de 13.000 estrelas no GitHub.",
         },
         "models-dev": {
           name: "Models.dev",
@@ -735,31 +735,31 @@ export const content = {
       },
     },
     about: {
-      title: "Sobre o OpenCode",
-      body: "Descrições do OpenCode e de seus produtos em versões longa e curta, prontas para copiar.",
+      title: "Sobre o ROSSA",
+      body: "Descrições do ROSSA e de seus produtos em versões longa e curta, prontas para copiar.",
       boilerplate: {
-        long: "OpenCode é um agente de codificação de código aberto. Está disponível como app para computador, interface de terminal, app para celular e SDK. Funciona com modelos de qualquer provedor, incluindo Claude, GPT e Gemini. Desenvolvido pela Anomaly sob licença MIT, o projeto tem mais de 220.000 estrelas no GitHub e mais de 1.000 colaboradores. Mais de 22 milhões de desenvolvedores usam OpenCode todo mês.",
+        long: "ROSSA é um agente de codificação de código aberto. Está disponível como app para computador, interface de terminal, app para celular e SDK. Funciona com modelos de qualquer provedor, incluindo Claude, GPT e Gemini. Desenvolvido pela Anomaly sob licença MIT, o projeto tem mais de 220.000 estrelas no GitHub e mais de 1.000 colaboradores. Mais de 22 milhões de desenvolvedores usam ROSSA todo mês.",
         short:
-          "OpenCode é um agente de codificação de código aberto da Anomaly, com apps para computador, terminal e celular, além de um SDK.",
+          "ROSSA é um agente de codificação de código aberto da Anomaly, com apps para computador, terminal e celular, além de um SDK.",
       },
       products: {
-        "opencode-console": {
-          name: "OpenCode Console",
-          long: "No app web OpenCode Console, desenvolvedores e equipes compram e gerenciam o acesso a modelos de IA para OpenCode e outros agentes de codificação. A inferência para modelos de fronteira e de pesos abertos é cobrada por requisição, com créditos pré-pagos. Também há assinaturas do OpenCode Go. As equipes têm espaços de trabalho com funções Member, Admin e Owner, limites de gastos por espaço de trabalho e por usuário, login único com Okta, Microsoft Entra ID ou Google Workspace, e SCIM. O Console é compatível com mais de 30 provedores. As equipes podem conectar as contas que já têm, e usar a inferência do OpenCode é opcional. Acesse opencode.ai/console.",
+        "rossa-console": {
+          name: "ROSSA Console",
+          long: "No app web ROSSA Console, desenvolvedores e equipes compram e gerenciam o acesso a modelos de IA para ROSSA e outros agentes de codificação. A inferência para modelos de fronteira e de pesos abertos é cobrada por requisição, com créditos pré-pagos. Também há assinaturas do ROSSA Go. As equipes têm espaços de trabalho com funções Member, Admin e Owner, limites de gastos por espaço de trabalho e por usuário, login único com Okta, Microsoft Entra ID ou Google Workspace, e SCIM. O Console é compatível com mais de 30 provedores. As equipes podem conectar as contas que já têm, e usar a inferência do ROSSA é opcional. Acesse rossa.ai/console.",
           short:
-            "OpenCode Console é o app web da Anomaly para acessar modelos de IA pagando por uso, assinar o OpenCode Go e gerenciar equipes com limites mensais e login único.",
+            "ROSSA Console é o app web da Anomaly para acessar modelos de IA pagando por uso, assinar o ROSSA Go e gerenciar equipes com limites mensais e login único.",
         },
-        "opencode-go": {
-          name: "OpenCode Go",
-          long: "OpenCode Go é uma assinatura para desenvolvedores que querem pagar um preço mensal fixo por modelos de codificação. O Go custa $10/mês, o Go Plus custa $40/mês e tem limites maiores, e o Go Teams custa $20/mês por membro. Cada plano inclui uma seleção de modelos testados para codificação com agentes. Cada modelo tem um limite de uso mensal em dólares, com cotas de uso de 20% e 50% desse limite em janelas móveis de 5 horas e uma semana, respectivamente. Assinantes podem recarregar o crédito, usar o saldo para pagar por uso e cancelar quando quiserem. O Go funciona com OpenCode e outros agentes. Acesse opencode.ai/console/go.",
+        "rossa-go": {
+          name: "ROSSA Go",
+          long: "ROSSA Go é uma assinatura para desenvolvedores que querem pagar um preço mensal fixo por modelos de codificação. O Go custa $10/mês, o Go Plus custa $40/mês e tem limites maiores, e o Go Teams custa $20/mês por membro. Cada plano inclui uma seleção de modelos testados para codificação com agentes. Cada modelo tem um limite de uso mensal em dólares, com cotas de uso de 20% e 50% desse limite em janelas móveis de 5 horas e uma semana, respectivamente. Assinantes podem recarregar o crédito, usar o saldo para pagar por uso e cancelar quando quiserem. O Go funciona com ROSSA e outros agentes. Acesse rossa.ai/console/go.",
           short:
-            "OpenCode Go é uma assinatura mensal da Anomaly com limites de uso mensais para uma seleção de modelos de codificação, a partir de $10/mês.",
+            "ROSSA Go é uma assinatura mensal da Anomaly com limites de uso mensais para uma seleção de modelos de codificação, a partir de $10/mês.",
         },
-        "opencode-data": {
-          name: "OpenCode Data",
-          long: "O OpenCode Data é um painel público que mostra quais modelos de IA os desenvolvedores usam no OpenCode e como essa combinação muda ao longo do tempo. Ele publica um ranking dos principais modelos, uso de tokens, custos por sessão e por token, taxas de cache, participação de mercado e uma divisão por país. Os números são agregados a cada hora, com dias e semanas em UTC. As contagens de usuários e sessões são aproximadas, e os custos usam preços de tabela do catálogo de modelos do OpenCode. Jornalistas podem citá-lo como OpenCode Data (opencode.ai/data), com o horário de atualização mostrado na página.",
+        "rossa-data": {
+          name: "ROSSA Data",
+          long: "O ROSSA Data é um painel público que mostra quais modelos de IA os desenvolvedores usam no ROSSA e como essa combinação muda ao longo do tempo. Ele publica um ranking dos principais modelos, uso de tokens, custos por sessão e por token, taxas de cache, participação de mercado e uma divisão por país. Os números são agregados a cada hora, com dias e semanas em UTC. As contagens de usuários e sessões são aproximadas, e os custos usam preços de tabela do catálogo de modelos do ROSSA. Jornalistas podem citá-lo como ROSSA Data (rossa.ai/data), com o horário de atualização mostrado na página.",
           short:
-            "O OpenCode Data é um painel público em opencode.ai/data que classifica modelos de IA pelo uso real no OpenCode, com tokens, custos e participação de mercado atualizados a cada hora.",
+            "O ROSSA Data é um painel público em rossa.ai/data que classifica modelos de IA pelo uso real no ROSSA, com tokens, custos e participação de mercado atualizados a cada hora.",
         },
       },
     },
@@ -788,9 +788,9 @@ export const content = {
           date: "out. 2025",
           text: "1 mi+ de downloads",
         },
-        "opencode-1-0": {
+        "rossa-1-0": {
           date: "out. 2025",
-          text: "OpenCode 1.0",
+          text: "ROSSA 1.0",
         },
         "desktop-app-ships": {
           date: "dez. 2025",
@@ -800,9 +800,9 @@ export const content = {
           date: "jan. 2026",
           text: "10 mi+ de downloads",
         },
-        "opencode-2-0": {
+        "rossa-2-0": {
           date: "set. 2026",
-          text: "OpenCode 2.0",
+          text: "ROSSA 2.0",
         },
         "220-000-github-stars": {
           date: "nov. 2026",
@@ -812,7 +812,7 @@ export const content = {
     },
     news: {
       title: "Últimas versões",
-      intro: "O OpenCode lança versões com frequência. Estas são as mais recentes com novos recursos.",
+      intro: "O ROSSA lança versões com frequência. Estas são as mais recentes com novos recursos.",
       changelog: {
         text: "Changelog completo",
       },
@@ -823,7 +823,7 @@ export const content = {
     media: {
       title: "Mídia",
       intro:
-        "Imagens e vídeos curtos de cada app, gravados do produto real. Você pode usá-los para escrever sobre o OpenCode.",
+        "Imagens e vídeos curtos de cada app, gravados do produto real. Você pode usá-los para escrever sobre o ROSSA.",
       note: "Todas as capturas usam o tema escuro. Imagens e capas são JPGs de até 1920 × 1080, ou 1080 × 1350 na vertical. Os vídeos são clipes MP4 sem som.",
       products: {
         desktop: {
@@ -990,13 +990,13 @@ export const content = {
     brand: {
       title: "Marca",
       before:
-        "Baixe os logos e logotipos do OpenCode em um único arquivo ZIP. Para arquivos individuais, variantes e regras de uso, acesse a página da ",
+        "Baixe os logos e logotipos do ROSSA em um único arquivo ZIP. Para arquivos individuais, variantes e regras de uso, acesse a página da ",
       link: {
         text: "marca",
       },
       after: ".",
       usage:
-        "Você pode usar estes arquivos para escrever sobre o OpenCode. Não os altere e não sugira que o OpenCode apoia o seu trabalho.",
+        "Você pode usar estes arquivos para escrever sobre o ROSSA. Não os altere e não sugira que o ROSSA apoia o seu trabalho.",
     },
     product: {
       title: "Produto",
@@ -1007,7 +1007,7 @@ export const content = {
         },
         mobile: {
           name: "Mobile",
-          body: "O app mais novo do OpenCode. Faça uma chamada na sessão para falar com o agente e depois revise e aprove as mudanças pelo celular, de onde estiver.",
+          body: "O app mais novo do ROSSA. Faça uma chamada na sessão para falar com o agente e depois revise e aprove as mudanças pelo celular, de onde estiver.",
         },
         terminal: {
           name: "Terminal",
@@ -1028,7 +1028,7 @@ export const content = {
         },
         support: {
           title: "Suporte",
-          body: "Para ajuda com o OpenCode, abra uma issue ou pergunte à comunidade. Para dúvidas de conta e cobrança, mande um e-mail.",
+          body: "Para ajuda com o ROSSA, abra uma issue ou pergunte à comunidade. Para dúvidas de conta e cobrança, mande um e-mail.",
           links: {
             "github-issues": {
               text: "Issues no GitHub",
@@ -1105,7 +1105,7 @@ export const content = {
       },
     },
     mini: {
-      lead: "Mini já vem com a OpenCode CLI. Use uma das opções de instalação e execute opencode mini.",
+      lead: "Mini já vem com a ROSSA CLI. Use uma das opções de instalação e execute agent mini.",
       commands: {
         curl: {
           name: "Script",
@@ -1124,11 +1124,11 @@ export const content = {
     title: "Conecte seu celular",
     cardTitle: "Pareie seu celular com um comando",
     intro:
-      "OpenCode Mobile funciona como controle remoto para OpenCode no seu computador. As sessões continuam rodando lá. Pelo app, você acompanha e conduz cada uma.",
+      "ROSSA Mobile funciona como controle remoto para ROSSA no seu computador. As sessões continuam rodando lá. Pelo app, você acompanha e conduz cada uma.",
     steps: {
       "get-the-app": {
         title: "Baixe o app",
-        body: "Instale o OpenCode no iPhone pela App Store ou no seu celular Android pelo Google Play.",
+        body: "Instale o ROSSA no iPhone pela App Store ou no seu celular Android pelo Google Play.",
       },
       "run-this-on-your-computer": {
         title: "Execute o comando no computador",
@@ -1139,12 +1139,12 @@ export const content = {
         body: "Escaneie o código QR no app ou cole o link. As sessões recentes do computador abrem no celular.",
       },
     },
-    note: "--remote conecta por um endereço OpenTunnel, então funciona de qualquer rede. Na mesma rede Wi-Fi, rode opencode service set hostname 0.0.0.0 uma vez e depois opencode pair.",
+    note: "--remote conecta por um endereço OpenTunnel, então funciona de qualquer rede. Na mesma rede Wi-Fi, rode agent service set hostname 0.0.0.0 uma vez e depois agent pair.",
     facts: [
       "O pareamento funciona de qualquer rede, porque --remote conecta por um endereço OpenTunnel.",
       "O link e o código funcionam uma vez e expiram em 5 minutos.",
       "Deixe o computador ligado, porque o agente roda nele e não no celular.",
-      "Na mesma rede Wi-Fi, rode opencode service set hostname 0.0.0.0 uma vez e depois opencode pair.",
+      "Na mesma rede Wi-Fi, rode agent service set hostname 0.0.0.0 uma vez e depois agent pair.",
     ],
   },
 } satisfies ContentOverlay

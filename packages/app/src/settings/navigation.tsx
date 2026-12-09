@@ -1,7 +1,7 @@
-import { Button } from "@opencode/ui/button"
-import { Icon } from "@opencode/ui/icon"
-import { Menu } from "@opencode/ui/menu"
-import { Tabs } from "@opencode/ui/tabs"
+import { Button } from "@rossa-agent/ui/button"
+import { Icon } from "@rossa-agent/ui/icon"
+import { Menu } from "@rossa-agent/ui/menu"
+import { Tabs } from "@rossa-agent/ui/tabs"
 import {
   createEffect,
   ErrorBoundary,

@@ -1,31 +1,31 @@
 import { expect } from "bun:test"
-import { Automation } from "@opencode/core/automation"
-import { AutomationTable } from "@opencode/core/automation/sql"
-import { Agent } from "@opencode/core/agent"
-import { Bus } from "@opencode/core/bus"
-import { Config } from "@opencode/core/config"
-import { Database } from "@opencode/core/database/database"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { LocationServiceMap } from "@opencode/core/location-service-map"
-import { LocationLifecycle } from "@opencode/core/location-lifecycle"
-import { LocationActivity } from "@opencode/core/location-activity"
-import { Mcp } from "@opencode/core/mcp/index"
-import { McpClient } from "@opencode/core/mcp/client"
-import { Plugin } from "@opencode/core/plugin"
-import { PluginHooks } from "@opencode/core/plugin/hooks"
-import { PluginSupervisor } from "@opencode/core/plugin/supervisor"
-import { Session } from "@opencode/core/session"
-import { SessionExecution } from "@opencode/core/session/execution"
-import { SessionProjector } from "@opencode/core/session/projector"
-import { SessionMessage } from "@opencode/core/session/message"
-import { Permission } from "@opencode/core/permission"
-import { SessionInboxTable, SessionTable } from "@opencode/core/session/sql"
-import { AbsolutePath } from "@opencode/schema/schema"
-import { Tool } from "@opencode/schema/tool"
-import { Tool as ToolRegistry } from "@opencode/core/tool"
-import { Document, Info } from "@opencode/schema/config"
-import { ConfigExperimental } from "@opencode/schema/config/experimental"
-import { LayerNode } from "@opencode/util/effect/layer-node"
+import { Automation } from "@rossa-agent/core/automation"
+import { AutomationTable } from "@rossa-agent/core/automation/sql"
+import { Agent } from "@rossa-agent/core/agent"
+import { Bus } from "@rossa-agent/core/bus"
+import { Config } from "@rossa-agent/core/config"
+import { Database } from "@rossa-agent/core/database/database"
+import { AppNodeBuilder } from "@rossa-agent/core/effect/app-node-builder"
+import { LocationServiceMap } from "@rossa-agent/core/location-service-map"
+import { LocationLifecycle } from "@rossa-agent/core/location-lifecycle"
+import { LocationActivity } from "@rossa-agent/core/location-activity"
+import { Mcp } from "@rossa-agent/core/mcp/index"
+import { McpClient } from "@rossa-agent/core/mcp/client"
+import { Plugin } from "@rossa-agent/core/plugin"
+import { PluginHooks } from "@rossa-agent/core/plugin/hooks"
+import { PluginSupervisor } from "@rossa-agent/core/plugin/supervisor"
+import { Session } from "@rossa-agent/core/session"
+import { SessionExecution } from "@rossa-agent/core/session/execution"
+import { SessionProjector } from "@rossa-agent/core/session/projector"
+import { SessionMessage } from "@rossa-agent/core/session/message"
+import { Permission } from "@rossa-agent/core/permission"
+import { SessionInboxTable, SessionTable } from "@rossa-agent/core/session/sql"
+import { AbsolutePath } from "@rossa-agent/schema/schema"
+import { Tool } from "@rossa-agent/schema/tool"
+import { Tool as ToolRegistry } from "@rossa-agent/core/tool"
+import { Document, Info } from "@rossa-agent/schema/config"
+import { ConfigExperimental } from "@rossa-agent/schema/config/experimental"
+import { LayerNode } from "@rossa-agent/util/effect/layer-node"
 import { Clock, Context, Duration, Effect, Fiber, Latch, Layer, Schedule, Schema } from "effect"
 import { TestClock } from "effect/testing"
 import { eq } from "drizzle-orm"
@@ -593,7 +593,7 @@ it.effect("validates permission, push capability and arguments before creating a
       sessionID,
       permissions: [
         {
-          action: "opencode_watch_mcp_event",
+          action: "rossa_watch_mcp_event",
           resource: "ci",
           effect: "deny",
         },
@@ -771,7 +771,7 @@ for (const stop of ["terminated", "permission revoked", "expired"]) {
             sessionID,
             permissions: [
               {
-                action: "opencode_watch_mcp_event",
+                action: "rossa_watch_mcp_event",
                 resource: "ci",
                 effect: "deny",
               },

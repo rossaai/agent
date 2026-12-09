@@ -10,8 +10,8 @@ use std::collections::HashMap;
 use std::time::Duration;
 
 use base64::Engine;
-use opencode_local::cli_config::ContextRing;
-use opencode_plugin::abi;
+use rossa_local::cli_config::ContextRing;
+use rossa_plugin::abi;
 use opentui::native::{CapabilityFlags, Multiplexer};
 
 use crate::prelude::*;

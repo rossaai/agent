@@ -1,6 +1,6 @@
 export * as ModelResolver from "./model-resolver.js"
 
-import { makeLocationNode } from "@opencode/util/effect/app-node"
+import { makeLocationNode } from "@rossa-agent/util/effect/app-node"
 import {
   ai,
   DecisionModelCompatibility,
@@ -9,15 +9,15 @@ import {
   type DecisionModel,
   type ImageModel,
   type VideoModel,
-} from "@opencode/ai/effect"
-import { Api, mergeTransport, ProviderShared, type ProviderPackage } from "@opencode/ai/internal"
+} from "@rossa-agent/ai/effect"
+import { Api, mergeTransport, ProviderShared, type ProviderPackage } from "@rossa-agent/ai/internal"
 import { Context, Effect, Layer, Schema, Struct } from "effect"
 import { AISDK } from "./aisdk.js"
 import { Credential } from "./credential.js"
 import { Integration } from "./integration.js"
 import { Capabilities, Compatibility, ID, Info, Model, Ref, VariantID } from "./model.js"
 import type { RuntimeInfo } from "./model.js"
-import { Npm } from "@opencode/util/npm"
+import { Npm } from "@rossa-agent/util/npm"
 import { Provider } from "./provider.js"
 
 export class VariantUnavailableError extends Schema.TaggedError<VariantUnavailableError>()(
@@ -157,7 +157,7 @@ export interface Interface {
   readonly resolveDecision: (ref: Ref) => Effect.Effect<DecisionModel | undefined, MediaError>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/ModelResolver") {}
+export class Service extends Context.Service<Service, Interface>()("@rossa-agent/ModelResolver") {}
 
 // Variant resolution adds request-local overlays without changing the committed model snapshot.
 export const withVariant = (
@@ -302,14 +302,14 @@ const capabilities = (base: LanguageModel["capabilities"], compatibility: Compat
   ...("supportsSystemUpdates" in compatibility ? { systemUpdates: compatibility.supportsSystemUpdates } : {}),
 })
 
-const gzipProviders = new Set<string>([Provider.ID.opencode, "opencode-go"])
+const gzipProviders = new Set<string>([Provider.ID.rossa, "rossa-go"])
 
-const isOpencodeHost = (value: string | undefined) => {
+const isRossaHost = (value: string | undefined) => {
   if (!value || !URL.canParse(value)) return false
   const url = new URL(value)
   if (url.protocol !== "https:") return false
   const host = url.hostname.toLowerCase()
-  return host === "opencode.ai" || host.endsWith(".opencode.ai")
+  return host === "rossa.ai" || host.endsWith(".rossa.ai")
 }
 
 const defaultEncoding = (
@@ -319,8 +319,8 @@ const defaultEncoding = (
 ) => {
   const explicit = Provider.encoding(configured)
   if (explicit !== undefined) return explicit
-  if (["1", "true"].includes(globalThis.process?.env?.OPENCODE_DISABLE_GZIP?.toLowerCase() ?? "")) return undefined
-  return gzipProviders.has(resolved.canonical ?? resolved.providerID) && isOpencodeHost(baseURL)
+  if (["1", "true"].includes(globalThis.process?.env?.ROSSA_AGENT_DISABLE_GZIP?.toLowerCase() ?? "")) return undefined
+  return gzipProviders.has(resolved.canonical ?? resolved.providerID) && isRossaHost(baseURL)
     ? ("gzip" as const)
     : undefined
 }
@@ -458,7 +458,7 @@ const nativeCredentialSettings = (model: RuntimeInfo, specifier: string, credent
   if (credential.type === "key") return { apiKey: credential.key }
   if (credential.type === "oauth") return tokenSettings(specifier, credential.access)
   // The Bedrock plugin projects the saved profile into settings; SigV4 keeps an ambient bearer token from taking over.
-  if (specifier.startsWith("@opencode/ai/providers/amazon-bedrock")) return { auth: "sigv4" }
+  if (specifier.startsWith("@rossa-agent/ai/providers/amazon-bedrock")) return { auth: "sigv4" }
   // The Azure plugin's request hooks replace this with an Entra ID token from the Azure CLI; it only gets the
   // request past the package's own credential check.
   if (model.providerID === Provider.ID.azure) return tokenSettings(specifier, "azure-cli")
@@ -466,11 +466,11 @@ const nativeCredentialSettings = (model: RuntimeInfo, specifier: string, credent
 }
 
 const tokenSettings = (specifier: string, token: string) => {
-  if (specifier === "@opencode/ai/providers/anthropic" || specifier === "@opencode/ai/providers/anthropic-compatible")
+  if (specifier === "@rossa-agent/ai/providers/anthropic" || specifier === "@rossa-agent/ai/providers/anthropic-compatible")
     return { authToken: token }
   if (
-    specifier === "@opencode/ai/providers/google-vertex" ||
-    specifier.startsWith("@opencode/ai/providers/google-vertex/")
+    specifier === "@rossa-agent/ai/providers/google-vertex" ||
+    specifier.startsWith("@rossa-agent/ai/providers/google-vertex/")
   )
     return { accessToken: token }
   return { apiKey: token }
@@ -635,27 +635,27 @@ const API_KEY_AUTH_PACKAGES: ReadonlySet<string> = new Set([
   "@ai-sdk/xai",
   "@openrouter/ai-sdk-provider",
   "@ai-sdk/azure",
-  "@opencode/ai/providers/openai",
-  "@opencode/ai/providers/anthropic",
-  "@opencode/ai/providers/anthropic-compatible",
-  "@opencode/ai/providers/baseten",
-  "@opencode/ai/providers/cerebras",
-  "@opencode/ai/providers/cloudflare-ai-gateway",
-  "@opencode/ai/providers/cloudflare-workers-ai",
-  "@opencode/ai/providers/deepinfra",
-  "@opencode/ai/providers/deepseek",
-  "@opencode/ai/providers/fireworks",
-  "@opencode/ai/providers/openai-compatible",
-  "@opencode/ai/providers/openai-compatible/decisions",
-  "@opencode/ai/providers/google",
-  "@opencode/ai/providers/google/interactions",
-  "@opencode/ai/providers/groq",
-  "@opencode/ai/providers/mistral",
-  "@opencode/ai/providers/togetherai",
-  "@opencode/ai/providers/vercel-ai-gateway",
-  "@opencode/ai/providers/xai",
-  "@opencode/ai/providers/openrouter",
-  "@opencode/ai/providers/azure",
+  "@rossa-agent/ai/providers/openai",
+  "@rossa-agent/ai/providers/anthropic",
+  "@rossa-agent/ai/providers/anthropic-compatible",
+  "@rossa-agent/ai/providers/baseten",
+  "@rossa-agent/ai/providers/cerebras",
+  "@rossa-agent/ai/providers/cloudflare-ai-gateway",
+  "@rossa-agent/ai/providers/cloudflare-workers-ai",
+  "@rossa-agent/ai/providers/deepinfra",
+  "@rossa-agent/ai/providers/deepseek",
+  "@rossa-agent/ai/providers/fireworks",
+  "@rossa-agent/ai/providers/openai-compatible",
+  "@rossa-agent/ai/providers/openai-compatible/decisions",
+  "@rossa-agent/ai/providers/google",
+  "@rossa-agent/ai/providers/google/interactions",
+  "@rossa-agent/ai/providers/groq",
+  "@rossa-agent/ai/providers/mistral",
+  "@rossa-agent/ai/providers/togetherai",
+  "@rossa-agent/ai/providers/vercel-ai-gateway",
+  "@rossa-agent/ai/providers/xai",
+  "@rossa-agent/ai/providers/openrouter",
+  "@rossa-agent/ai/providers/azure",
 ])
 
 function usesAPIKeyAuth(packageName: string | undefined) {
@@ -663,8 +663,8 @@ function usesAPIKeyAuth(packageName: string | undefined) {
   if (name === undefined) return false
   return (
     API_KEY_AUTH_PACKAGES.has(name) ||
-    name.startsWith("@opencode/ai/providers/openai/") ||
-    name.startsWith("@opencode/ai/providers/azure/")
+    name.startsWith("@rossa-agent/ai/providers/openai/") ||
+    name.startsWith("@rossa-agent/ai/providers/azure/")
   )
 }
 

@@ -1,6 +1,6 @@
-export * as SessionSchema from "@opencode/schema/session"
+export * as SessionSchema from "@rossa-agent/schema/session"
 
-import { Session } from "@opencode/schema/session"
+import { Session } from "@rossa-agent/schema/session"
 
 export const ID = Session.ID
 export type ID = typeof ID.Type

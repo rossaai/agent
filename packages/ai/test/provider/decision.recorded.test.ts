@@ -7,7 +7,7 @@ import { CloudflareWorkersAI } from "../../src/providers/cloudflare-workers-ai.j
 import { DigitalOcean } from "../../src/providers/digitalocean.js"
 import { Google } from "../../src/providers/google.js"
 import { OpenAI } from "../../src/providers/openai.js"
-import { OpenCode } from "../../src/providers/opencode.js"
+import { ROSSA } from "../../src/providers/rossa.js"
 import { OpenRouter } from "../../src/providers/openrouter.js"
 import { TypeSafeAI } from "../../src/providers/typesafe-ai.js"
 import { recordedTests } from "../recorded-test.js"
@@ -46,11 +46,11 @@ const typesafe = recordedTests({
   metadata: { model: "jev-latest" },
 })
 
-const opencode = recordedTests({
-  prefix: "opencode-decision",
-  provider: "opencode",
+const rossa = recordedTests({
+  prefix: "rossa-decision",
+  provider: "rossa",
   protocol: "system-one",
-  requires: ["OPENCODE_API_KEY"],
+  requires: ["ROSSA_AGENT_API_KEY"],
   metadata: { model: "jev-1.13-free" },
 })
 
@@ -125,9 +125,9 @@ describe("Decision recorded", () => {
     ),
   )
 
-  opencode.effect("decides choice score and predicate questions", () =>
+  rossa.effect("decides choice score and predicate questions", () =>
     assertDecision(
-      OpenCode.opencode({ apiKey: process.env.OPENCODE_API_KEY ?? "fixture" }).decision("jev-1.13-free", {
+      ROSSA.rossa({ apiKey: process.env.ROSSA_AGENT_API_KEY ?? "fixture" }).decision("jev-1.13-free", {
         api: "system-one",
       }),
     ),

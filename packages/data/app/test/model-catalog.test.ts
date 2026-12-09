@@ -12,9 +12,9 @@ const listing = (overrides: Record<string, unknown> = {}) => ({
 })
 
 describe("free models", () => {
-  test("lists current $0 OpenCode offerings and drops ended or paid ones", () => {
+  test("lists current $0 ROSSA offerings and drops ended or paid ones", () => {
     const catalog = buildModelCatalog([], {
-      opencode: {
+      rossa: {
         models: {
           "hy4-flash-free": listing({ id: "hy4-flash-free" }),
           "ended-free": listing({ id: "ended-free", status: "deprecated" }),
@@ -29,10 +29,10 @@ describe("free models", () => {
 })
 
 describe("stealth model specs", () => {
-  test("reads public specs for stealth models from OpenCode provider listings", () => {
+  test("reads public specs for stealth models from ROSSA provider listings", () => {
     const catalog = buildModelCatalog([], {
-      opencode: {
-        id: "opencode",
+      rossa: {
+        id: "rossa",
         models: { "exo-free": listing(), "gpt-5-nano": listing({ id: "gpt-5-nano" }) },
       },
       "nano-gpt": { id: "nano-gpt", models: { "stealth/exo-alpha": listing({ limit: { context: 1 } }) } },
@@ -48,17 +48,17 @@ describe("stealth model specs", () => {
     })
   })
 
-  test("prefers the opencode listing over opencode-go", () => {
+  test("prefers the rossa listing over rossa-go", () => {
     const catalog = buildModelCatalog([], {
-      opencode: { models: { "exo-free": listing() } },
-      "opencode-go": { models: { "exo-free": listing({ release_date: "2026-01-01" }) } },
+      rossa: { models: { "exo-free": listing() } },
+      "rossa-go": { models: { "exo-free": listing({ release_date: "2026-01-01" }) } },
     })
 
     expect(catalog.stealthSpecs["exo"]?.releaseDate).toBe("2026-09-23")
   })
 
   test("leaves stealth models out of the lab catalog", () => {
-    const catalog = buildModelCatalog([], { opencode: { models: { "exo-free": listing() } } })
+    const catalog = buildModelCatalog([], { rossa: { models: { "exo-free": listing() } } })
 
     expect(catalog.models).toEqual([])
     expect(catalog.labs).toEqual([])

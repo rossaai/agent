@@ -1,6 +1,6 @@
 import { batch, createEffect, createMemo, createSignal, on, onCleanup, untrack, type Accessor } from "solid-js"
-import { ease, frameLoop, prefersReducedMotion, Spring, type DurationOptions } from "@opencode/ui/motion"
-import { motionTimeScale } from "@opencode/ui/motion-tuning"
+import { ease, frameLoop, prefersReducedMotion, Spring, type DurationOptions } from "@rossa-agent/ui/motion"
+import { motionTimeScale } from "@rossa-agent/ui/motion-tuning"
 import {
   createPanelMotionState,
   PANEL_FLIGHT_TIMEOUT_MS,

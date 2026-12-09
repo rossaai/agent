@@ -1,21 +1,21 @@
 import { gzipSync } from "node:zlib"
 import { describe, expect, setSystemTime, test } from "bun:test"
-import { Money } from "@opencode/schema/money"
+import { Money } from "@rossa-agent/schema/money"
 import { Effect, Exit, Fiber, Layer, Ref, Scope, Stream, Tracer } from "effect"
 import { TestClock } from "effect/testing"
 import { HttpClient, HttpClientResponse } from "effect/http"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { LayerNodePlatform } from "@opencode/util/effect/app-node-platform"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Bus } from "@opencode/core/bus"
-import { KV } from "@opencode/core/kv"
-import { Location } from "@opencode/core/location"
-import { Model } from "@opencode/core/model"
-import { bodyDigest, ModelsDev } from "@opencode/core/models-dev"
+import { AppNodeBuilder } from "@rossa-agent/core/effect/app-node-builder"
+import { LayerNodePlatform } from "@rossa-agent/util/effect/app-node-platform"
+import { LayerNode } from "@rossa-agent/util/effect/layer-node"
+import { Bus } from "@rossa-agent/core/bus"
+import { KV } from "@rossa-agent/core/kv"
+import { Location } from "@rossa-agent/core/location"
+import { Model } from "@rossa-agent/core/model"
+import { bodyDigest, ModelsDev } from "@rossa-agent/core/models-dev"
 import { compileModelsSnapshot } from "../script/models-snapshot"
-import { Provider } from "@opencode/core/provider"
-import { AbsolutePath } from "@opencode/core/schema"
-import { SessionUsage } from "@opencode/core/session/usage"
+import { Provider } from "@rossa-agent/core/provider"
+import { AbsolutePath } from "@rossa-agent/core/schema"
+import { SessionUsage } from "@rossa-agent/core/session/usage"
 import { location } from "./fixture/location"
 import { it } from "./lib/effect"
 
@@ -42,7 +42,7 @@ const sourceModel = (id: string, input: Record<string, unknown> = {}) => ({
   api: {
     "chat-completions": {
       base_url: "https://api.example.test/v1",
-      sdk: { aisdk: "@ai-sdk/openai-compatible", opencodeai: "@opencode/ai/providers/openai-compatible" },
+      sdk: { aisdk: "@ai-sdk/openai-compatible", opencodeai: "@rossa-agent/ai/providers/openai-compatible" },
     },
   },
   ...input,
@@ -59,7 +59,7 @@ const fixture = {
         api: {
           "chat-completions": {
             base_url: "https://api.acme.test/v1",
-            sdk: { aisdk: "@ai-sdk/openai-compatible", opencodeai: "@opencode/ai/providers/openai-compatible" },
+            sdk: { aisdk: "@ai-sdk/openai-compatible", opencodeai: "@rossa-agent/ai/providers/openai-compatible" },
             compatibility: { reasoning_field: "vendor_reasoning" },
           },
         },
@@ -82,7 +82,7 @@ const fixtureSnapshot = [
       id: Provider.ID.make("acme"),
       name: "Acme",
       activation: "auto",
-      package: "@opencode/ai/providers/openai-compatible",
+      package: "@rossa-agent/ai/providers/openai-compatible",
       settings: { baseURL: "https://api.acme.test/v1" },
     },
     models: [
@@ -133,7 +133,7 @@ const fixture2Snapshot = [
       id: Provider.ID.make("beta"),
       name: "Beta",
       activation: "auto",
-      package: "@opencode/ai/providers/openai-compatible",
+      package: "@rossa-agent/ai/providers/openai-compatible",
       settings: { baseURL: "https://api.example.test/v1" },
     },
     models: [
@@ -292,7 +292,7 @@ describe("ModelsDev Service", () => {
               api: {
                 responses: {
                   base_url: "https://api.acme.test/v1",
-                  sdk: { aisdk: "@ai-sdk/openai", opencodeai: "@opencode/ai/providers/openai/responses" },
+                  sdk: { aisdk: "@ai-sdk/openai", opencodeai: "@rossa-agent/ai/providers/openai/responses" },
                   capabilities: {
                     tools: { freeform: ["text", "future-grammar", "lark"] },
                     effort_updates: true,
@@ -322,15 +322,15 @@ describe("ModelsDev Service", () => {
           name: "Azure",
           env: ["AZURE_RESOURCE_NAME", "AZURE_API_KEY"],
           models: {
-            "gpt-5": sourceModel("gpt-5", { api: azureAPI("responses", "@opencode/ai/providers/azure/responses") }),
+            "gpt-5": sourceModel("gpt-5", { api: azureAPI("responses", "@rossa-agent/ai/providers/azure/responses") }),
             "custom-chat": sourceModel("custom-chat", {
-              api: azureAPI("chat-completions", "@opencode/ai/providers/azure/chat"),
+              api: azureAPI("chat-completions", "@rossa-agent/ai/providers/azure/chat"),
             }),
             claude: sourceModel("claude", {
               api: {
                 messages: {
                   base_url: "https://${AZURE_RESOURCE_NAME}.services.ai.azure.com/anthropic/v1",
-                  sdk: { aisdk: "@ai-sdk/anthropic", opencodeai: "@opencode/ai/providers/anthropic-compatible" },
+                  sdk: { aisdk: "@ai-sdk/anthropic", opencodeai: "@rossa-agent/ai/providers/anthropic-compatible" },
                 },
               },
             }),
@@ -344,12 +344,12 @@ describe("ModelsDev Service", () => {
         ModelsDev.Service.use((service) => service.get()),
       )
       const acmeModel = (id: string) => acme?.models.find((model) => model.id === id)
-      expect(acmeModel("acme-responses")?.package).toBe("@opencode/ai/providers/openai/responses")
+      expect(acmeModel("acme-responses")?.package).toBe("@rossa-agent/ai/providers/openai/responses")
       expect(acmeModel("acme-responses")?.settings).toBeUndefined()
       expect(acmeModel("acme-responses")?.capabilities.freeform).toEqual(["text", "lark"])
       expect(acmeModel("acme-1")?.capabilities.freeform).toBeUndefined()
-      // Without an opencode package, the AI SDK package maps to the native one as before.
-      expect(acmeModel("acme-fallback")?.package).toBe("@opencode/ai/providers/anthropic")
+      // Without an rossa package, the AI SDK package maps to the native one as before.
+      expect(acmeModel("acme-fallback")?.package).toBe("@rossa-agent/ai/providers/anthropic")
       expect(acmeModel("acme-fallback")?.capabilities.freeform).toEqual([])
       // Only a yes on the model's API is passed on; false leaves the protocol's own detection.
       expect(acmeModel("acme-responses")?.compatibility).toMatchObject({
@@ -360,11 +360,11 @@ describe("ModelsDev Service", () => {
       expect(acmeModel("acme-fallback")?.settings).toEqual({ baseURL: "https://claude.acme.test/v1" })
 
       const azureModel = (id: string) => azure?.models.find((model) => model.id === id)
-      expect(azure?.info.package).toBe("@opencode/ai/providers/azure/responses")
+      expect(azure?.info.package).toBe("@rossa-agent/ai/providers/azure/responses")
       expect(azure?.info.settings).toBeUndefined()
       expect(azureModel("gpt-5")?.package).toBeUndefined()
       expect(azureModel("gpt-5")?.settings).toBeUndefined()
-      expect(azureModel("custom-chat")?.package).toBe("@opencode/ai/providers/azure/chat")
+      expect(azureModel("custom-chat")?.package).toBe("@rossa-agent/ai/providers/azure/chat")
       expect(azureModel("custom-chat")?.settings).toBeUndefined()
       expect(azureModel("claude")?.settings).toEqual({
         baseURL: "https://${AZURE_RESOURCE_NAME}.services.ai.azure.com/anthropic/v1",
@@ -393,7 +393,7 @@ describe("ModelsDev Service", () => {
                   base_url: "https://api.example.test/v1",
                   sdk: {
                     aisdk: "@acme/ai-sdk-provider",
-                    opencodeai: "@opencode/ai/providers/openai-compatible/images",
+                    opencodeai: "@rossa-agent/ai/providers/openai-compatible/images",
                   },
                 },
               },
@@ -420,8 +420,8 @@ describe("ModelsDev Service", () => {
         ["acme-image-fast", "image"],
       ])
       expect(acme?.models[1]?.capabilities).toMatchObject({ input: ["text", "image", "pdf"], output: ["image"] })
-      expect(acme?.models[1]?.package).toBe("@opencode/ai/providers/openai-compatible/images")
-      // Without an opencode package a non-chat model is left out ("acme-sdk-image" above).
+      expect(acme?.models[1]?.package).toBe("@rossa-agent/ai/providers/openai-compatible/images")
+      // Without an rossa package a non-chat model is left out ("acme-sdk-image" above).
     }),
   )
 
@@ -503,11 +503,11 @@ describe("ModelsDev Service", () => {
     }),
   )
 
-  it.effect("skips APIs whose opencode entrypoint this build doesn't have", () =>
+  it.effect("skips APIs whose rossa entrypoint this build doesn't have", () =>
     Effect.gen(function* () {
       const unknown = (path: string) => ({
         base_url: "https://new.acme.test/v1",
-        sdk: { opencodeai: `@opencode/ai/providers/acme/${path}` },
+        sdk: { opencodeai: `@rossa-agent/ai/providers/acme/${path}` },
       })
       const image = (id: string, api: Record<string, unknown>) =>
         sourceModel(id, { type: "image", modalities: { input: ["text"], output: ["image/png"] }, api })
@@ -523,7 +523,7 @@ describe("ModelsDev Service", () => {
                 api: {
                   "new-api": {
                     base_url: "https://claude.acme.test/v1",
-                    sdk: { aisdk: "@ai-sdk/anthropic", opencodeai: "@opencode/ai/providers/acme/new-api" },
+                    sdk: { aisdk: "@ai-sdk/anthropic", opencodeai: "@rossa-agent/ai/providers/acme/new-api" },
                   },
                 },
               }),
@@ -533,7 +533,7 @@ describe("ModelsDev Service", () => {
                 images: unknown("images"),
                 "openai-images": {
                   base_url: "https://api.acme.test/v1",
-                  sdk: { opencodeai: "@opencode/ai/providers/openai-compatible/images" },
+                  sdk: { opencodeai: "@rossa-agent/ai/providers/openai-compatible/images" },
                 },
               }),
             },
@@ -545,16 +545,16 @@ describe("ModelsDev Service", () => {
         ["next", "sdk-fallback", "image-known"].map((id) => Model.ID.make(id)),
       )
       expect(acme?.info).toMatchObject({
-        package: "@opencode/ai/providers/openai-compatible",
+        package: "@rossa-agent/ai/providers/openai-compatible",
         settings: { baseURL: "https://api.example.test/v1" },
       })
       expect(model("next")).toMatchObject({ package: undefined, settings: { provider: "acme" } })
       expect(model("sdk-fallback")).toMatchObject({
-        package: "@opencode/ai/providers/anthropic",
+        package: "@rossa-agent/ai/providers/anthropic",
         settings: { baseURL: "https://claude.acme.test/v1" },
       })
       expect(model("image-known")).toMatchObject({
-        package: "@opencode/ai/providers/openai-compatible/images",
+        package: "@rossa-agent/ai/providers/openai-compatible/images",
         settings: { baseURL: "https://api.acme.test/v1" },
       })
     }),
@@ -644,12 +644,12 @@ describe("ModelsDev Service", () => {
     }),
   )
 
-  it.effect("skips non-chat models whose only opencode package serves another type", () =>
+  it.effect("skips non-chat models whose only rossa package serves another type", () =>
     Effect.gen(function* () {
       const api = (opencodeai: string) => ({
         "chat-completions": { base_url: "https://api.acme.test/v1", sdk: { opencodeai } },
       })
-      const chatPackage = "@opencode/ai/providers/openai-compatible"
+      const chatPackage = "@rossa-agent/ai/providers/openai-compatible"
       const [acme] = yield* ModelsDev.decodeSnapshot(
         JSON.stringify({
           acme: {
@@ -661,17 +661,17 @@ describe("ModelsDev Service", () => {
                 type: "image",
                 api: {
                   ...api(chatPackage),
-                  images: api("@opencode/ai/providers/openai-compatible/images")["chat-completions"],
+                  images: api("@rossa-agent/ai/providers/openai-compatible/images")["chat-completions"],
                 },
               }),
               "decision-chat-only": sourceModel("decision-chat-only", { type: "decision", api: api(chatPackage) }),
               "decision-image-only": sourceModel("decision-image-only", {
                 type: "decision",
-                api: api("@opencode/ai/providers/openrouter/images"),
+                api: api("@rossa-agent/ai/providers/openrouter/images"),
               }),
               decision: sourceModel("decision", {
                 type: "decision",
-                api: api("@opencode/ai/providers/openrouter/decisions"),
+                api: api("@rossa-agent/ai/providers/openrouter/decisions"),
               }),
             },
           },
@@ -679,8 +679,8 @@ describe("ModelsDev Service", () => {
       )
       expect(acme?.models.map((item) => [item.id, item.type, item.package ?? acme.info.package])).toEqual([
         [Model.ID.make("chat"), "chat", chatPackage],
-        [Model.ID.make("image"), "image", "@opencode/ai/providers/openai-compatible/images"],
-        [Model.ID.make("decision"), "decision", "@opencode/ai/providers/openrouter/decisions"],
+        [Model.ID.make("image"), "image", "@rossa-agent/ai/providers/openai-compatible/images"],
+        [Model.ID.make("decision"), "decision", "@rossa-agent/ai/providers/openrouter/decisions"],
       ])
     }),
   )
@@ -719,7 +719,7 @@ describe("ModelsDev Service", () => {
         ["streaming", "realtime", undefined, "https://api.acme.test/v1"],
         ["retired", "realtime", undefined, "https://api.acme.test/v1"],
       ])
-      expect(acme?.info.package).toBe("@opencode/ai/providers/openai-compatible")
+      expect(acme?.info.package).toBe("@rossa-agent/ai/providers/openai-compatible")
       expect(acme?.voices).toEqual([{ id: "voice", name: "Voice 1", api: "live", releaseDate: "2026-09-10" }])
     }),
   )
@@ -737,7 +737,7 @@ describe("ModelsDev Service", () => {
                 api: {
                   embeddings: {
                     base_url: "https://api.acme.test/v1",
-                    sdk: { opencodeai: "@opencode/ai/providers/openai-compatible/embeddings" },
+                    sdk: { opencodeai: "@rossa-agent/ai/providers/openai-compatible/embeddings" },
                   },
                 },
               }),
@@ -746,11 +746,11 @@ describe("ModelsDev Service", () => {
                 api: {
                   transcriptions: {
                     base_url: "https://api.acme.test/v1",
-                    sdk: { opencodeai: "@opencode/ai/protocols/openai-transcription" },
+                    sdk: { opencodeai: "@rossa-agent/ai/protocols/openai-transcription" },
                   },
                 },
               }),
-              // No OpenCode protocol for this API, so nothing can call it.
+              // No ROSSA protocol for this API, so nothing can call it.
               "transcribe-unknown": sourceModel("transcribe-unknown", {
                 type: "transcription",
                 api: { transcriptions: { base_url: "https://api.acme.test/v1", sdk: {} } },
@@ -761,17 +761,17 @@ describe("ModelsDev Service", () => {
       )
       expect(acme?.models.map((item) => [item.id, item.type, item.package])).toEqual([
         ["chat", "chat", undefined],
-        ["embed", "embedding", "@opencode/ai/providers/openai-compatible/embeddings"],
-        ["transcribe", "transcription", "@opencode/ai/protocols/openai-transcription"],
+        ["embed", "embedding", "@rossa-agent/ai/providers/openai-compatible/embeddings"],
+        ["transcribe", "transcription", "@rossa-agent/ai/protocols/openai-transcription"],
       ])
     }),
   )
 
-  it.live("drops model types opencode doesn't keep", () =>
+  it.live("drops model types rossa doesn't keep", () =>
     Effect.gen(function* () {
       const cache = makeCache()
       const api = {
-        images: { base_url: "https://api.acme.test/v1", sdk: { opencodeai: "@opencode/ai/providers/openai/images" } },
+        images: { base_url: "https://api.acme.test/v1", sdk: { opencodeai: "@rossa-agent/ai/providers/openai/images" } },
       }
       const model = (id: string, type: string) => ({
         id,
@@ -820,7 +820,7 @@ describe("ModelsDev Service", () => {
                 future: { url: 42 },
                 "chat-completions": {
                   base_url: "https://api.acme.test/v1",
-                  sdk: { opencodeai: "@opencode/ai/providers/openai-compatible" },
+                  sdk: { opencodeai: "@rossa-agent/ai/providers/openai-compatible" },
                 },
               },
               experimental: {
@@ -837,7 +837,7 @@ describe("ModelsDev Service", () => {
         ModelsDev.Service.use((service) => service.get()),
       )
       expect(acme?.info).toMatchObject({
-        package: "@opencode/ai/providers/openai-compatible",
+        package: "@rossa-agent/ai/providers/openai-compatible",
         settings: { baseURL: "https://api.acme.test/v1" },
       })
       expect(acme?.models.map((model) => model.id)).toEqual([Model.ID.make("acme-1"), Model.ID.make("acme-1-fast")])
@@ -881,7 +881,7 @@ describe("ModelsDev Service", () => {
         ModelsDev.Service.use((service) => service.get()),
       )
       expect(acme?.info).toMatchObject({
-        package: "@opencode/ai/providers/openai-compatible",
+        package: "@rossa-agent/ai/providers/openai-compatible",
         settings: { baseURL: "https://api.acme.test/v1" },
       })
       expect(acme?.models[0]).toMatchObject({
@@ -1020,7 +1020,7 @@ describe("ModelsDev Service", () => {
         Effect.provide(buildLayer(state, cache, { url: "", fetch: true, snapshot: false })),
       )
       expect((yield* Ref.get(state)).calls[0]?.url).toBe(
-        "https://models.opencode.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription&include=openai-codex,openai-chatgpt",
+        "https://models.rossa.ai/experimental/v2.0/api.json?type=chat,decision,image,video,realtime,embedding,transcription&include=openai-codex,openai-chatgpt",
       )
     }),
   )
@@ -1087,7 +1087,7 @@ describe("ModelsDev Service", () => {
       const final = yield* Ref.get(state)
       expect(final.calls.length).toBe(1)
       expect(final.calls[0].url).toContain(ModelsDev.catalogPath)
-      expect(final.calls[0].userAgent).toContain("/opencode")
+      expect(final.calls[0].userAgent).toContain("/rossa")
     }),
   )
 

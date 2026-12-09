@@ -1,5 +1,5 @@
-import type { AutomationInfo } from "@opencode/client/promise"
-import { createSimpleContext } from "@opencode/ui/context"
+import type { AutomationInfo } from "@rossa-agent/client/promise"
+import { createSimpleContext } from "@rossa-agent/ui/context"
 import { useQueries } from "@tanstack/solid-query"
 import { createEffect, createMemo } from "solid-js"
 import { ServerConnection, useServers } from "@/runtime/server/registry"

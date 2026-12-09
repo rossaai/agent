@@ -1,6 +1,6 @@
 import { describe, expect } from "bun:test"
-import { ServerHandoff } from "@opencode/core/codemode/handoff-signal"
-import { PersistentPty } from "@opencode/core/persistent-pty"
+import { ServerHandoff } from "@rossa-agent/core/codemode/handoff-signal"
+import { PersistentPty } from "@rossa-agent/core/persistent-pty"
 import { Cause, Deferred, Duration, Effect, Exit, Fiber } from "effect"
 import { TestClock } from "effect/testing"
 import { it } from "../../core/test/lib/effect"

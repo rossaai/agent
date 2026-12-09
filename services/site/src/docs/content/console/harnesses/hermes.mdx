@@ -3,23 +3,23 @@ title: "Hermes"
 description: "Use Console and Go models from Hermes Agent."
 ---
 
-[Hermes Agent](https://hermes-agent.nousresearch.com) includes OpenCode providers for pay-as-you-go and Go. It picks the
-right API for each paid or Go model. Free-tier chat models require OpenCode and return HTTP `403` from Hermes.
+[Hermes Agent](https://hermes-agent.nousresearch.com) includes ROSSA providers for pay-as-you-go and Go. It picks the
+right API for each paid or Go model. Free-tier chat models require ROSSA and return HTTP `403` from Hermes.
 
 <Callout>
   The [Console CLI](/console/harnesses#console-cli) sets up Hermes with one command, including the workspace's policies,
-  MCP servers, skills and instructions. It needs Hermes v0.22.6 or later. Run `npx @opencode/console setup hermes`, then
+  MCP servers, skills and instructions. It needs Hermes v0.22.6 or later. Run `npx @rossa-agent/console setup hermes`, then
   `hermes gateway restart`. The steps below set it up by hand.
 </Callout>
 
 | Provider       | Plan          | Key variable           |
 | -------------- | ------------- | ---------------------- |
-| `opencode-zen` | Pay-as-you-go | `OPENCODE_ZEN_API_KEY` |
-| `opencode-go`  | Go            | `OPENCODE_GO_API_KEY`  |
+| `rossa-zen` | Pay-as-you-go | `ROSSA_AGENT_ZEN_API_KEY` |
+| `rossa-go`  | Go            | `ROSSA_AGENT_GO_API_KEY`  |
 
 ## Configure
 
-Run the model setup and select **OpenCode Zen** for pay-as-you-go or **OpenCode Go** for Go.
+Run the model setup and select **ROSSA Zen** for pay-as-you-go or **ROSSA Go** for Go.
 
 ```bash
 hermes model
@@ -30,7 +30,7 @@ key to `~/.hermes/.env` and the selection to `~/.hermes/config.yaml`.
 
 ```yaml title="~/.hermes/config.yaml"
 model:
-  provider: opencode-go
+  provider: rossa-go
   default: kimi-k3
 ```
 
@@ -42,7 +42,7 @@ Use model IDs from the [Console](/console/models#endpoints) or [Go](/console/go#
 Switch models in a session with `/model`, or pick one for a single run.
 
 ```bash
-hermes chat --provider opencode-zen --model claude-sonnet-5-5
+hermes chat --provider rossa-zen --model claude-sonnet-5-5
 ```
 
 ## Console MCP
@@ -50,15 +50,15 @@ hermes chat --provider opencode-zen --model claude-sonnet-5-5
 Add the [Console MCP](/console/harnesses#console-mcp) server with OAuth, then sign in from the browser.
 
 ```bash
-hermes mcp add opencode-console --url https://opencode.ai/console/mcp --auth oauth
-hermes mcp login opencode-console
+hermes mcp add rossa-console --url https://rossa.ai/console/mcp --auth oauth
+hermes mcp login rossa-console
 ```
 
 Or add it to `~/.hermes/config.yaml` and run `/reload mcp` in a session.
 
 ```yaml title="~/.hermes/config.yaml"
 mcp_servers:
-  opencode-console:
-    url: https://opencode.ai/console/mcp
+  rossa-console:
+    url: https://rossa.ai/console/mcp
     auth: oauth
 ```

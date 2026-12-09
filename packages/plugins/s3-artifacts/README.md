@@ -1,20 +1,20 @@
 # S3 artifacts
 
-An opt-in OpenCode plugin that publishes artifacts to an S3-compatible bucket (AWS S3, Cloudflare R2, MinIO and others) as public static pages. It registers the `s3` artifact provider only once a bucket is configured.
+An opt-in ROSSA plugin that publishes artifacts to an S3-compatible bucket (AWS S3, Cloudflare R2, MinIO and others) as public static pages. It registers the `s3` artifact provider only once a bucket is configured.
 
 ## Install
 
 ```sh
-opencode plugin add 'git+https://github.com/anomalyco/opencode.git#path:packages/plugins/s3-artifacts'
+agent plugin add 'git+https://rossaai/agent.git#path:packages/plugins/s3-artifacts'
 ```
 
-Then configure it in `opencode.jsonc`:
+Then configure it in `agent.jsonc`:
 
 ```jsonc
 {
   "plugins": [
     {
-      "package": "@opencode/plugin-s3-artifacts",
+      "package": "@rossa-agent/plugin-s3-artifacts",
       "options": {
         "bucket": "my-artifacts",
         "prefix": "pages",

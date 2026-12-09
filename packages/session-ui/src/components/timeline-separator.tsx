@@ -1,5 +1,5 @@
-import { ProviderIcon } from "@opencode/ui/provider-icon"
-import { Tooltip } from "@opencode/ui/tooltip"
+import { ProviderIcon } from "@rossa-agent/ui/provider-icon"
+import { Tooltip } from "@rossa-agent/ui/tooltip"
 import { Show } from "solid-js"
 
 export function TimelineSeparator(props: {

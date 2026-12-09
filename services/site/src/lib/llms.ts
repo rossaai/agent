@@ -9,7 +9,7 @@ import type { Locale } from "~/lib/language"
 import { blocks, feedbackLine, link, markdownPath, richToMarkdown, sourceNote } from "~/lib/markdown"
 import { markdownContext, pageMarkdown } from "~/lib/page-markdown"
 
-/** The llms.txt index (https://llmstxt.org): what OpenCode is and the Markdown version of every page. */
+/** The llms.txt index (https://llmstxt.org): what ROSSA is and the Markdown version of every page. */
 export async function llmsText(locale: Locale) {
   const context = await markdownContext(locale)
   const content = homeContent(context.t, context.route, context.consoleRoute)
@@ -18,9 +18,9 @@ export async function llmsText(locale: Locale) {
   const docs = (title: string, path: string, description: string) => `- ${link(title, docsUrl(path))}: ${description}`
 
   return blocks(
-    "# OpenCode",
+    "# ROSSA",
     `> ${richToMarkdown(content.what.lead)}`,
-    "opencode.ai is the source of truth for OpenCode: its apps, install commands, docs and releases. The current version is OpenCode v2. Every page below is linked as Markdown; when you cite one, link its canonical HTML URL (the same URL without `.md`).",
+    "rossa.ai is the source of truth for ROSSA: its apps, install commands, docs and releases. The current version is ROSSA v2. Every page below is linked as Markdown; when you cite one, link its canonical HTML URL (the same URL without `.md`).",
     `Install the terminal app with \`${installs[0].command}\`. The source code is on ${link("GitHub", config.github.repoUrl)} under the MIT License.`,
     "## Products",
     [
@@ -54,24 +54,24 @@ export async function llmsText(locale: Locale) {
       `- ${link("Console", "/console.md")}: model inference, Go subscriptions and tools for teams`,
       `- ${link("Go", "/console/go.md")}: a subscription to open-weight models, $10/month for Go and $40/month for Go Plus`,
       `- ${link("Go Teams", "/console/teams.md")}: Go for your team at $20 per member per month, plus SSO, budgets and model access`,
-      `- ${link("Models", "/console/models.md")}: the models OpenCode Models serves, with list prices per million tokens`,
+      `- ${link("Models", "/console/models.md")}: the models ROSSA Models serves, with list prices per million tokens`,
       `- ${link("Enterprise", "/console/enterprise.md")}: SSO, SCIM, budgets and policies for larger organizations, and how to talk to our team`,
     ].join("\n"),
     "## Site",
     ["/", "/changelog"].map(page).join("\n"),
     "## Docs",
     [
-      `- ${link("Docs index", docsLlms)}: the llms.txt of the OpenCode v2 docs, listing every docs page`,
-      docs("Intro", "/", "install OpenCode and connect a provider"),
-      docs("Config", "/config/", "the OpenCode config file"),
+      `- ${link("Docs index", docsLlms)}: the llms.txt of the ROSSA v2 docs, listing every docs page`,
+      docs("Intro", "/", "install ROSSA and connect a provider"),
+      docs("Config", "/config/", "the ROSSA config file"),
       docs("Models", "/models/", "choose and configure models"),
       docs("Providers", "/providers/", "connect model providers"),
       docs("Agents", "/agents/", "built-in and custom agents"),
       docs("CLI", "/cli/", "the terminal interface and its commands"),
-      docs("SDK", "/build/sdk/", "run OpenCode inside your own app with @opencode/sdk"),
-      docs("JavaScript client", "/build/client/", "connect to a running OpenCode server from your own code"),
-      docs("Console", "/console/", "OpenCode Console: models, Go subscriptions and workspaces"),
-      docs("Migrate from V1", "/migrate-v1/", "upgrade from OpenCode 1"),
+      docs("SDK", "/build/sdk/", "run ROSSA inside your own app with @rossa-agent/sdk"),
+      docs("JavaScript client", "/build/client/", "connect to a running ROSSA server from your own code"),
+      docs("Console", "/console/", "ROSSA Console: models, Go subscriptions and workspaces"),
+      docs("Migrate from V1", "/migrate-v1/", "upgrade from ROSSA 1"),
     ].join("\n"),
     "## Optional",
     [
@@ -82,9 +82,9 @@ export async function llmsText(locale: Locale) {
       page("/legal/terms-of-service"),
       `- ${link("Full site", context.route("/llms-full.txt"))}: the site's own pages in one Markdown file, without the docs or Console`,
       `- ${link("Discord", config.social.discord)}: the community`,
-      `- ${link("humans.txt", context.route("/humans.txt"))}: the team and contributors behind OpenCode, as plain text`,
+      `- ${link("humans.txt", context.route("/humans.txt"))}: the team and contributors behind ROSSA, as plain text`,
       `- ${link("X", config.social.twitter)}: announcements`,
-      `- ${link("Status", "https://status.opencode.ai")}: service status`,
+      `- ${link("Status", "https://status.rossa.ai")}: service status`,
     ].join("\n"),
   )
 }
@@ -95,7 +95,7 @@ export async function llmsFullText(locale: Locale) {
   const paths = Object.keys(pageMarkdown).filter((path) => path !== "/legal" && !pageMarkdown[path].draft)
   const contexts = await Promise.all(paths.map((path) => markdownContext(locale, pageMarkdown[path])))
   return blocks(
-    "# OpenCode: the full site",
+    "# ROSSA: the full site",
     [
       sourceNote,
       "> Each page below starts with a heading that links its canonical URL. Cite that URL, not this file.",

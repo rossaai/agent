@@ -1,12 +1,12 @@
-import { BlobStore } from "@opencode/core/blob-store"
-import { Session } from "@opencode/core/session"
+import { BlobStore } from "@rossa-agent/core/blob-store"
+import { Session } from "@rossa-agent/core/session"
 import {
   BlobNotFoundError,
   InvalidCursorError,
   InvalidRequestError,
   ServiceUnavailableError,
-} from "@opencode/protocol/errors"
-import type { CreateQuery, ListQuery, UpdatePayload } from "@opencode/protocol/groups/blob"
+} from "@rossa-agent/protocol/errors"
+import type { CreateQuery, ListQuery, UpdatePayload } from "@rossa-agent/protocol/groups/blob"
 import { Effect } from "effect"
 import { type HttpServerRequest, HttpServerResponse } from "effect/http"
 import { ContentHeaders } from "../content-headers"

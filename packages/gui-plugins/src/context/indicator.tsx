@@ -1,11 +1,11 @@
 import { Show, createMemo, type ComponentProps, type JSX } from "solid-js"
-import { ProgressCircle } from "@opencode/ui/progress-circle"
-import { Button } from "@opencode/ui/button"
-import { Menu } from "@opencode/ui/menu"
-import { Tooltip } from "@opencode/ui/tooltip"
-import { useI18n } from "@opencode/ui/context/i18n"
-import { lastAssistantWithUsage } from "@opencode/client/solid"
-import { usePlugin, type MountedSession } from "@opencode/plugin/gui"
+import { ProgressCircle } from "@rossa-agent/ui/progress-circle"
+import { Button } from "@rossa-agent/ui/button"
+import { Menu } from "@rossa-agent/ui/menu"
+import { Tooltip } from "@rossa-agent/ui/tooltip"
+import { useI18n } from "@rossa-agent/ui/context/i18n"
+import { lastAssistantWithUsage } from "@rossa-agent/client/solid"
+import { usePlugin, type MountedSession } from "@rossa-agent/plugin/gui"
 import { catalogModel, syncCatalog } from "./catalog"
 
 export function SessionContextUsage(props: {
@@ -79,7 +79,7 @@ export function SessionContextUsage(props: {
     if (spent() > 0) return true
     const ref = info()?.model ?? messages().findLast((item) => item.type === "assistant")?.model
 
-    if (ref?.providerID === "opencode-go") return false
+    if (ref?.providerID === "rossa-go") return false
     const model = ref ? catalogModel(props.session, ref)?.model : undefined
 
     if (!model) return true

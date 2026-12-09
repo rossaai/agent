@@ -1,57 +1,57 @@
-import { Database } from "@opencode/core/database/database"
-import { V1Migration } from "@opencode/core/database/v1-migration"
-import { App } from "@opencode/core/app"
-import { CodeModeApi } from "@opencode/core/codemode/api"
-import { ServerHandoff } from "@opencode/core/codemode/handoff-signal"
-import { CodeModeSnapshotFile } from "@opencode/core/codemode/snapshot-file"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Node } from "@opencode/util/effect/app-node"
-import { fetchLayer, httpClient, httpFetch } from "@opencode/util/effect/app-node-platform"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { Bus } from "@opencode/core/bus"
-import { EventLogger } from "@opencode/core/event-logger"
-import { FileSystemSearch } from "@opencode/core/filesystem/search"
-import { Credential } from "@opencode/core/credential"
-import { Config } from "@opencode/core/config"
-import { PermissionSaved } from "@opencode/core/permission/saved"
-import { BrowserTunnelGateway } from "@opencode/core/experimental/browser-tunnel"
-import { PtyTicket } from "@opencode/core/pty/ticket"
-import { PersistentPty } from "@opencode/core/persistent-pty"
-import { Project } from "@opencode/core/project"
-import { BlobStore } from "@opencode/core/blob-store"
-import { VideoGeneration } from "@opencode/core/video-generation"
-import { Worktree } from "@opencode/core/worktree"
-import { Session } from "@opencode/core/session"
-import { Instance } from "@opencode/core/instance/service"
-import { SessionTransfer } from "@opencode/core/session/transfer"
-import { InstructionEntry } from "@opencode/core/session/instruction-entry"
-import { ShellSelect } from "@opencode/core/shell/select"
-import { Shell } from "@opencode/core/shell"
-import { Job } from "@opencode/core/job"
-import { KV } from "@opencode/core/kv"
-import { Mcp } from "@opencode/core/mcp/index"
-import { Global } from "@opencode/util/global"
-import { FSUtil } from "@opencode/util/fs-util"
-import { InstructionDiscovery } from "@opencode/core/instruction-discovery"
-import { LocationServiceMap } from "@opencode/core/location-service-map"
-import { LocationActivity } from "@opencode/core/location-activity"
-import { Identity } from "@opencode/core/machine/identity"
-import { Machines } from "@opencode/core/machine/machines"
-import { SessionSearchBuild } from "@opencode/core/session/search-build"
-import { ModelsDev } from "@opencode/core/models-dev"
-import { SessionRestart } from "@opencode/core/session/execution/restart"
-import { Automation } from "@opencode/core/automation"
-import { PluginUpdate } from "@opencode/core/plugin/update"
-import { SdkPlugins } from "@opencode/core/plugin/sdk"
-import { WellKnown } from "@opencode/core/wellknown"
-import { PushList } from "@opencode/core/push/list"
-import { PushSender } from "@opencode/core/push/sender"
-import { PushWatcher } from "@opencode/core/push/watcher"
-import { Workspace } from "@opencode/core/workspace"
-import { Environments } from "@opencode/core/environments"
-import { WorkspaceConnector } from "@opencode/core/environment/workspace-connector"
-import { Watcher } from "@opencode/core/filesystem/watcher"
-import { FileWatch } from "@opencode/core/filesystem/file-watch"
+import { Database } from "@rossa-agent/core/database/database"
+import { V1Migration } from "@rossa-agent/core/database/v1-migration"
+import { App } from "@rossa-agent/core/app"
+import { CodeModeApi } from "@rossa-agent/core/codemode/api"
+import { ServerHandoff } from "@rossa-agent/core/codemode/handoff-signal"
+import { CodeModeSnapshotFile } from "@rossa-agent/core/codemode/snapshot-file"
+import { LayerNode } from "@rossa-agent/util/effect/layer-node"
+import { Node } from "@rossa-agent/util/effect/app-node"
+import { fetchLayer, httpClient, httpFetch } from "@rossa-agent/util/effect/app-node-platform"
+import { AppNodeBuilder } from "@rossa-agent/core/effect/app-node-builder"
+import { Bus } from "@rossa-agent/core/bus"
+import { EventLogger } from "@rossa-agent/core/event-logger"
+import { FileSystemSearch } from "@rossa-agent/core/filesystem/search"
+import { Credential } from "@rossa-agent/core/credential"
+import { Config } from "@rossa-agent/core/config"
+import { PermissionSaved } from "@rossa-agent/core/permission/saved"
+import { BrowserTunnelGateway } from "@rossa-agent/core/experimental/browser-tunnel"
+import { PtyTicket } from "@rossa-agent/core/pty/ticket"
+import { PersistentPty } from "@rossa-agent/core/persistent-pty"
+import { Project } from "@rossa-agent/core/project"
+import { BlobStore } from "@rossa-agent/core/blob-store"
+import { VideoGeneration } from "@rossa-agent/core/video-generation"
+import { Worktree } from "@rossa-agent/core/worktree"
+import { Session } from "@rossa-agent/core/session"
+import { Instance } from "@rossa-agent/core/instance/service"
+import { SessionTransfer } from "@rossa-agent/core/session/transfer"
+import { InstructionEntry } from "@rossa-agent/core/session/instruction-entry"
+import { ShellSelect } from "@rossa-agent/core/shell/select"
+import { Shell } from "@rossa-agent/core/shell"
+import { Job } from "@rossa-agent/core/job"
+import { KV } from "@rossa-agent/core/kv"
+import { Mcp } from "@rossa-agent/core/mcp/index"
+import { Global } from "@rossa-agent/util/global"
+import { FSUtil } from "@rossa-agent/util/fs-util"
+import { InstructionDiscovery } from "@rossa-agent/core/instruction-discovery"
+import { LocationServiceMap } from "@rossa-agent/core/location-service-map"
+import { LocationActivity } from "@rossa-agent/core/location-activity"
+import { Identity } from "@rossa-agent/core/machine/identity"
+import { Machines } from "@rossa-agent/core/machine/machines"
+import { SessionSearchBuild } from "@rossa-agent/core/session/search-build"
+import { ModelsDev } from "@rossa-agent/core/models-dev"
+import { SessionRestart } from "@rossa-agent/core/session/execution/restart"
+import { Automation } from "@rossa-agent/core/automation"
+import { PluginUpdate } from "@rossa-agent/core/plugin/update"
+import { SdkPlugins } from "@rossa-agent/core/plugin/sdk"
+import { WellKnown } from "@rossa-agent/core/wellknown"
+import { PushList } from "@rossa-agent/core/push/list"
+import { PushSender } from "@rossa-agent/core/push/sender"
+import { PushWatcher } from "@rossa-agent/core/push/watcher"
+import { Workspace } from "@rossa-agent/core/workspace"
+import { Environments } from "@rossa-agent/core/environments"
+import { WorkspaceConnector } from "@rossa-agent/core/environment/workspace-connector"
+import { Watcher } from "@rossa-agent/core/filesystem/watcher"
+import { FileWatch } from "@rossa-agent/core/filesystem/file-watch"
 import { HttpEffect, HttpRouter, UrlParams } from "effect/http"
 import { HttpApiBuilder } from "effect/http-api"
 import { Context, Effect, Layer, Option } from "effect"
@@ -169,9 +169,9 @@ function makeRoutes(
   overrides: LayerNode.Replacements,
 ) {
   const auth = ServerAuth.Config.configLayer({ password })
-  // Code Mode `opencode://` fetches go straight to this router, set once the router below is built. They carry the
+  // Code Mode `rossa://` fetches go straight to this router, set once the router below is built. They carry the
   // server's own credential, added here after the script handed the request over, so the script never sees it.
-  const credential = Option.map(password, (value) => `Basic ${Base64.encode(`opencode:${value}`)}`)
+  const credential = Option.map(password, (value) => `Basic ${Base64.encode(`rossa:${value}`)}`)
   let internal: ((request: Request) => Promise<Response>) | undefined
   const standard: LayerNode.Replacements = [
     CodeModeApi.node.replace(
@@ -181,7 +181,7 @@ function makeRoutes(
           fetch: (request) =>
             Effect.suspend(() => {
               const handle = internal
-              if (!handle) return Effect.fail(new Error("The OpenCode API is not ready yet."))
+              if (!handle) return Effect.fail(new Error("The ROSSA API is not ready yet."))
               if (Option.isSome(credential)) request.headers.set("authorization", credential.value)
               return Effect.tryPromise({
                 try: () => handle(request),
@@ -220,7 +220,7 @@ function makeRoutes(
     Mcp.node.replace(
       Mcp.configured({
         clientInfo: {
-          name: "opencode",
+          name: "rossa",
           version: options.app?.version ?? "unknown",
         },
       }),
@@ -231,7 +231,7 @@ function makeRoutes(
   const serviceLayer = options.simulation
     ? Layer.unwrap(
         Effect.gen(function* () {
-          const { simulationReplacements } = yield* Effect.promise(() => import("@opencode/simulation/backend"))
+          const { simulationReplacements } = yield* Effect.promise(() => import("@rossa-agent/simulation/backend"))
           const simulation = yield* simulationReplacements({ version: App.make(options.app).version })
           return build([...overrides, ...simulation])
         }),

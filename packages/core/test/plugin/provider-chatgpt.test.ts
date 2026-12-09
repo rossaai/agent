@@ -1,31 +1,31 @@
-import { Money } from "@opencode/schema/money"
-import { Agent } from "@opencode/schema/agent"
-import { Session } from "@opencode/core/session"
-import { ai, AIError, HttpContext, Message, RateLimitError } from "@opencode/ai/effect"
-import { classifyProviderFailure } from "@opencode/ai/internal"
-import { compileRequest } from "@opencode/ai/testing"
+import { Money } from "@rossa-agent/schema/money"
+import { Agent } from "@rossa-agent/schema/agent"
+import { Session } from "@rossa-agent/core/session"
+import { ai, AIError, HttpContext, Message, RateLimitError } from "@rossa-agent/ai/effect"
+import { classifyProviderFailure } from "@rossa-agent/ai/internal"
+import { compileRequest } from "@rossa-agent/ai/testing"
 import { describe, expect } from "bun:test"
 // import { DateTime, Deferred, Effect, Schedule } from "effect"
 import { Effect, Schedule } from "effect"
 import { HttpClient, HttpClientResponse } from "effect/http"
 import { TestClock } from "effect/testing"
 import { exportJWK, generateKeyPair, SignJWT } from "jose"
-import { App } from "@opencode/core/app"
-import { Credential } from "@opencode/core/credential"
-import { Integration } from "@opencode/core/integration"
-import { KV } from "@opencode/core/kv"
-import { Location } from "@opencode/core/location"
-import { Model } from "@opencode/core/model"
-import { ModelsDev } from "@opencode/core/models-dev"
-import { ModelResolver } from "@opencode/core/model-resolver"
-import { Plugin } from "@opencode/core/plugin"
-import { PluginHost } from "@opencode/core/plugin/host"
-import { PluginHooks } from "@opencode/core/plugin/hooks"
-import { ChatGPTPlugin, refresh, revoke, verifyIDToken } from "@opencode/core/plugin/provider/chatgpt"
-import { OpenAIPlugin } from "@opencode/core/plugin/provider/openai"
-import { Provider } from "@opencode/core/provider"
-import { SessionRunnerRetry } from "@opencode/core/session/runner/retry"
-import { toSessionError } from "@opencode/core/session/to-session-error"
+import { App } from "@rossa-agent/core/app"
+import { Credential } from "@rossa-agent/core/credential"
+import { Integration } from "@rossa-agent/core/integration"
+import { KV } from "@rossa-agent/core/kv"
+import { Location } from "@rossa-agent/core/location"
+import { Model } from "@rossa-agent/core/model"
+import { ModelsDev } from "@rossa-agent/core/models-dev"
+import { ModelResolver } from "@rossa-agent/core/model-resolver"
+import { Plugin } from "@rossa-agent/core/plugin"
+import { PluginHost } from "@rossa-agent/core/plugin/host"
+import { PluginHooks } from "@rossa-agent/core/plugin/hooks"
+import { ChatGPTPlugin, refresh, revoke, verifyIDToken } from "@rossa-agent/core/plugin/provider/chatgpt"
+import { OpenAIPlugin } from "@rossa-agent/core/plugin/provider/openai"
+import { Provider } from "@rossa-agent/core/provider"
+import { SessionRunnerRetry } from "@rossa-agent/core/session/runner/retry"
+import { toSessionError } from "@rossa-agent/core/session/to-session-error"
 import { testEffect } from "../lib/effect"
 import { PluginTestLayer } from "./fixture"
 
@@ -52,7 +52,7 @@ const subscriptionCatalog = (lists: { current: Record<string, readonly string[]>
             id: Provider.ID.openai,
             name: "OpenAI",
             activation: "auto",
-            package: "@opencode/ai/providers/openai",
+            package: "@rossa-agent/ai/providers/openai",
           },
           models: [],
           environment: [],
@@ -433,7 +433,7 @@ describe("ChatGPTPlugin", () => {
       expect(`${url.origin}${url.pathname}`).toBe("https://auth.openai.com/api/accounts/authorize")
       expect(Object.fromEntries(url.searchParams)).toMatchObject({
         client_id: "dynamic_agent_client",
-        agent_name_hint: "OpenCode",
+        agent_name_hint: "ROSSA",
         response_type: "code",
         scope: "openid profile email offline_access resource.invoke chatgpt.tokens.use.direct",
         resource: "https://api.openai.com/v1",
@@ -493,7 +493,7 @@ describe("ChatGPTPlugin", () => {
       yield* addPlugin()
       const adding = yield* authorize()
       expect(adding.searchParams.get("client_id")).toBe("dynamic_agent_client")
-      expect(adding.searchParams.get("agent_name_hint")).toBe("OpenCode")
+      expect(adding.searchParams.get("agent_name_hint")).toBe("ROSSA")
       expect(adding.searchParams.get("ext_agent_host_id")).toBe(hostID)
       expect(adding.searchParams.has("login_hint")).toBe(false)
 
@@ -599,7 +599,7 @@ describe("ChatGPTPlugin", () => {
   //     const kv = yield* KV.Service
   //     yield* catalog.transform((editor) => {
   //       editor.update(Provider.ID.openai, (provider) => {
-  //         provider.package = "@opencode/ai/providers/openai"
+  //         provider.package = "@rossa-agent/ai/providers/openai"
   //       })
   //       editor.models.update(Provider.ID.openai, Model.ID.make("gpt-5.6-sol"), (model) => {
   //         model.limit = { context: 1_050_000, input: 922_000, output: 128_000 }
@@ -661,7 +661,7 @@ describe("ChatGPTPlugin", () => {
   //     expect(sol.settings?.compaction).toEqual({ type: "summary" })
   //     const future = required(available.find((model) => model.id === "gpt-6-future"))
   //     expect(future.name).toBe("GPT-6-Future")
-  //     expect(future.package).toBe("@opencode/ai/providers/openai")
+  //     expect(future.package).toBe("@rossa-agent/ai/providers/openai")
   //     expect(future.limit).toEqual({ context: 272_000, output: 32_000 })
   //   }),
   // )
@@ -674,7 +674,7 @@ describe("ChatGPTPlugin", () => {
   //     const kv = yield* KV.Service
   //     yield* catalog.transform((editor) => {
   //       editor.update(Provider.ID.openai, (provider) => {
-  //         provider.package = "@opencode/ai/providers/openai"
+  //         provider.package = "@rossa-agent/ai/providers/openai"
   //       })
   //       for (const id of ["gpt-5.5", "gpt-6-astra", "gpt-6-sol"])
   //         editor.models.update(Provider.ID.openai, Model.ID.make(id), () => {})
@@ -742,7 +742,7 @@ describe("ChatGPTPlugin", () => {
       const credentials = yield* Credential.Service
       yield* catalog.transform((catalog) => {
         catalog.update(Provider.ID.openai, (draft) => {
-          draft.package = "@opencode/ai/providers/openai"
+          draft.package = "@rossa-agent/ai/providers/openai"
           draft.settings = { transport: "websocket" }
         })
         catalog.models.update(Provider.ID.openai, Model.ID.make("gpt-6.2-sol"), (model) => {
@@ -815,7 +815,7 @@ describe("ChatGPTPlugin", () => {
       const direct = yield* request(Provider.ID.openai, "https://api.openai.com/v1")
 
       const provider = required(yield* catalog.get(Provider.ID.openai))
-      expect(provider.package).toBe("@opencode/ai/providers/openai")
+      expect(provider.package).toBe("@rossa-agent/ai/providers/openai")
       expect(provider.settings?.transport).toBe("http")
       expect(provider.settings?.baseURL).toBe("https://api.openai.com/v1")
       expect(provider.headers).not.toHaveProperty("x-openai-chatpass-test")
@@ -836,7 +836,7 @@ describe("ChatGPTPlugin", () => {
         "x-client-request-id": child.id,
       })
       const eligible = required(yield* models.get(Provider.ID.openai, Model.ID.make("gpt-6.2-sol")))
-      expect(eligible.package).toBe("@opencode/ai/providers/openai")
+      expect(eligible.package).toBe("@rossa-agent/ai/providers/openai")
       expect(eligible.headers).not.toHaveProperty("x-openai-chatpass-test")
       expect(eligible.cost).toEqual([])
       expect(eligible.limit).toEqual({ context: 1_050_000, input: 922_000, output: 128_000 })
@@ -889,7 +889,7 @@ describe("ChatGPTPlugin", () => {
       const credentials = yield* Credential.Service
       yield* catalog.transform((catalog) => {
         catalog.update(Provider.ID.openai, (draft) => {
-          draft.package = "@opencode/ai/providers/openai"
+          draft.package = "@rossa-agent/ai/providers/openai"
         })
         for (const id of ["gpt-5.5", "gpt-6-sol", "gpt-7"])
           catalog.models.update(Provider.ID.openai, Model.ID.make(id), () => {})
@@ -926,7 +926,7 @@ describe("ChatGPTPlugin", () => {
       const credentials = yield* Credential.Service
       yield* catalog.transform((catalog) => {
         catalog.update(Provider.ID.openai, (draft) => {
-          draft.package = "@opencode/ai/providers/openai"
+          draft.package = "@rossa-agent/ai/providers/openai"
         })
         for (const id of ["gpt-6-sol", "gpt-6.2-sol"])
           catalog.models.update(Provider.ID.openai, Model.ID.make(id), () => {})
@@ -993,7 +993,7 @@ describe("ChatGPTPlugin", () => {
       const credentials = yield* Credential.Service
       yield* catalog.transform((catalog) => {
         catalog.update(Provider.ID.openai, (draft) => {
-          draft.package = "@opencode/ai/providers/openai"
+          draft.package = "@rossa-agent/ai/providers/openai"
         })
         catalog.models.update(Provider.ID.openai, Model.ID.make("gpt-6-astra"), () => {})
       })
@@ -1027,7 +1027,7 @@ describe("ChatGPTPlugin", () => {
       const credentials = yield* Credential.Service
       yield* catalog.transform((catalog) => {
         catalog.update(Provider.ID.openai, (draft) => {
-          draft.package = "@opencode/ai/providers/openai"
+          draft.package = "@rossa-agent/ai/providers/openai"
         })
         catalog.models.update(Provider.ID.openai, Model.ID.make("gpt-5.5"), (model) => {
           model.limit = { context: 1_050_000, input: 922_000, output: 128_000 }
@@ -1045,7 +1045,7 @@ describe("ChatGPTPlugin", () => {
 
       const provider = required(yield* catalog.get(Provider.ID.openai))
       const model = required(yield* models.get(Provider.ID.openai, Model.ID.make("gpt-5.5")))
-      expect(model.package).toBe("@opencode/ai/providers/openai")
+      expect(model.package).toBe("@rossa-agent/ai/providers/openai")
       expect(model.enabled).toBe(true)
       expect(model.limit).toEqual({ context: 1_050_000, input: 922_000, output: 128_000 })
       expect(provider.settings?.transport).toBe("websocket")
@@ -1065,7 +1065,7 @@ describe("ChatGPTPlugin", () => {
       const kv = yield* KV.Service
       yield* catalog.transform((editor) => {
         editor.update(Provider.ID.openai, (provider) => {
-          provider.package = "@opencode/ai/providers/openai"
+          provider.package = "@rossa-agent/ai/providers/openai"
         })
         editor.models.update(Provider.ID.openai, Model.ID.make("gpt-5.5"), () => {})
       })
@@ -1141,7 +1141,7 @@ describe("ChatGPTPlugin", () => {
         // const kv = yield* KV.Service
         yield* catalog.transform((editor) => {
           editor.update(providerID, (provider) => {
-            provider.package = "@opencode/ai/providers/openai/responses"
+            provider.package = "@rossa-agent/ai/providers/openai/responses"
           })
           for (const id of [baseID, modelID, variantID])
             editor.models.update(providerID, id, (model) => {
@@ -1226,7 +1226,7 @@ describe("ChatGPTPlugin", () => {
         const modelID = Model.ID.make("gpt-6.1-sol")
         yield* catalog.transform((editor) => {
           editor.update(Provider.ID.openai, (provider) => {
-            provider.package = "@opencode/ai/providers/openai"
+            provider.package = "@rossa-agent/ai/providers/openai"
           })
           editor.models.update(Provider.ID.openai, modelID, (model) => {
             model.variants = ["high", "max"].map((effort) => ({

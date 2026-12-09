@@ -6,7 +6,7 @@ run-name: "${{ format('release {0}{1}', inputs.bump, inputs.version) }}"
 # - sign-* and publish-* jobs run in the release environment, check out only .github/release/, and run those
 #   scripts on verified artifacts, which they treat as data. They never execute repository code.
 # - sign-* and publish-* jobs read their secrets from AWS Secrets Manager: they assume
-#   arn:aws:iam::604439173067:role/github/opencode-release over GitHub OIDC in the release environment. The Azure
+#   arn:aws:iam::604439173067:role/github/rossa-release over GitHub OIDC in the release environment. The Azure
 #   trusted signing ids are repository variables.
 # - publish-cli and publish-desktop upload to R2 with a 30-minute token minted by the token issuer from that role
 #   (.github/release/cloudflare-token.sh), not with a long-lived Cloudflare token from Secrets Manager.
@@ -50,7 +50,7 @@ defaults:
 
 jobs:
   plan:
-    if: github.repository == 'anomalyco/opencode'
+    if: github.repository == 'rossaai/agent'
     runs-on: ubuntu-24.04
     permissions:
       contents: read
@@ -110,10 +110,10 @@ jobs:
       contents: read
       id-token: write
     env: &env
-      OPENCODE_VERSION: ${{ needs.plan.outputs.version }}
-      OPENCODE_CHANNEL: ${{ needs.plan.outputs.channel }}
-      OPENCODE_NPM_TAG: ${{ needs.plan.outputs.npm_tag }}
-      OPENCODE_DRY_RUN: ${{ needs.plan.outputs.dry_run }}
+      ROSSA_AGENT_VERSION: ${{ needs.plan.outputs.version }}
+      ROSSA_AGENT_CHANNEL: ${{ needs.plan.outputs.channel }}
+      ROSSA_AGENT_NPM_TAG: ${{ needs.plan.outputs.npm_tag }}
+      ROSSA_AGENT_DRY_RUN: ${{ needs.plan.outputs.dry_run }}
     outputs:
       sha: ${{ steps.tag.outputs.sha || github.sha }}
     steps:
@@ -125,8 +125,8 @@ jobs:
         with: &release-role
           output-env-credentials: false
           output-credentials: true
-          role-to-assume: arn:aws:iam::604439173067:role/github/opencode-release
-          role-session-name: opencode-${{ github.run_id }}
+          role-to-assume: arn:aws:iam::604439173067:role/github/rossa-release
+          role-session-name: rossa-${{ github.run_id }}
           aws-region: us-east-1
 
       - name: Check out
@@ -137,12 +137,12 @@ jobs:
       - id: tag
         name: Tag
         if: needs.plan.outputs.channel == 'latest'
-        run: bash .github/release/with-secrets.sh RELEASE_TAG_KEY=opencode/release/RELEASE_TAG_KEY -- bash .github/release/tag-release.sh
+        run: bash .github/release/with-secrets.sh RELEASE_TAG_KEY=rossa/release/RELEASE_TAG_KEY -- bash .github/release/tag-release.sh
         env:
           AWS_ACCESS_KEY_ID: ${{ steps.aws.outputs.aws-access-key-id }}
           AWS_SECRET_ACCESS_KEY: ${{ steps.aws.outputs.aws-secret-access-key }}
           AWS_SESSION_TOKEN: ${{ steps.aws.outputs.aws-session-token }}
-          OPENCODE_RELEASE_NOTES: ${{ inputs.release_notes }}
+          ROSSA_AGENT_RELEASE_NOTES: ${{ inputs.release_notes }}
 
   # ---- Build: repository code; no environment, secrets or id-token --------------------------------------------
   # verify is skipped outside stable releases, and a skipped job skips every job below it whose condition has no
@@ -174,7 +174,7 @@ jobs:
           if-no-files-found: error
 
   # Stages the Windows helper executables (rg.exe, opencode-pty.exe) so sign-windows-helpers can
-  # Authenticode-sign them before build-cli and build-node embed them inside opencode.exe.
+  # Authenticode-sign them before build-cli and build-node embed them inside rossa.exe.
   build-windows-helpers:
     needs: [plan, tag]
     if: ${{ !cancelled() && needs.tag.result == 'success' }}
@@ -227,14 +227,14 @@ jobs:
         run: bun run build && rm -rf dist/.bun
         env:
           BUN_COMPILE_RELEASE: bun-v1.4.4
-          OPENCODE_MODELS_SNAPSHOT: ${{ github.workspace }}/.cache/models-catalog/api.json
-          OPENCODE_SIGNED_HELPERS_DIR: ${{ runner.temp }}/in/sign-windows-helpers
-          OPENCODE_RELEASE_NOTES: ${{ needs.plan.outputs.channel == 'latest' && inputs.release_notes || '' }}
+          ROSSA_AGENT_MODELS_SNAPSHOT: ${{ github.workspace }}/.cache/models-catalog/api.json
+          ROSSA_AGENT_SIGNED_HELPERS_DIR: ${{ runner.temp }}/in/sign-windows-helpers
+          ROSSA_AGENT_RELEASE_NOTES: ${{ needs.plan.outputs.channel == 'latest' && inputs.release_notes || '' }}
           GH_TOKEN: ${{ github.token }} # read-only; raises the rate limit for Bun release downloads
       - name: Verify bundled models catalog
-        run: bun packages/cli/script/catalog-smoke.ts packages/cli/dist/cli-linux-x64/bin/opencode
+        run: bun packages/cli/script/catalog-smoke.ts packages/cli/dist/cli-linux-x64/bin/rossa
         env:
-          OPENCODE_MODELS_SNAPSHOT: ${{ github.workspace }}/.cache/models-catalog/api.json
+          ROSSA_AGENT_MODELS_SNAPSHOT: ${{ github.workspace }}/.cache/models-catalog/api.json
       - name: Upload
         uses: ./.github/release/upload
         with:
@@ -275,20 +275,20 @@ jobs:
         working-directory: packages/cli
         run: bun run build:node
         env:
-          OPENCODE_TARGET: ${{ matrix.target }}
-          OPENCODE_MODELS_SNAPSHOT: ${{ github.workspace }}/.cache/models-catalog/api.json
-          OPENCODE_SIGNED_HELPERS_DIR: ${{ startsWith(matrix.target, 'windows') && format('{0}/in/sign-windows-helpers', runner.temp) || '' }}
+          ROSSA_AGENT_TARGET: ${{ matrix.target }}
+          ROSSA_AGENT_MODELS_SNAPSHOT: ${{ github.workspace }}/.cache/models-catalog/api.json
+          ROSSA_AGENT_SIGNED_HELPERS_DIR: ${{ startsWith(matrix.target, 'windows') && format('{0}/in/sign-windows-helpers', runner.temp) || '' }}
       - name: Test
         if: matrix.target != 'windows-arm64'
         working-directory: packages/cli
         run: bun run script/service-smoke.ts --node
       - name: Verify bundled models catalog
         if: matrix.target != 'windows-arm64'
-        run: bun packages/cli/script/catalog-smoke.ts "packages/cli/dist/node/cli-node-$OPENCODE_TARGET/bin/opencode2-node$EXE"
+        run: bun packages/cli/script/catalog-smoke.ts "packages/cli/dist/node/cli-node-$ROSSA_AGENT_TARGET/bin/rossa2-node$EXE"
         env:
-          OPENCODE_TARGET: ${{ matrix.target }}
+          ROSSA_AGENT_TARGET: ${{ matrix.target }}
           EXE: ${{ startsWith(matrix.target, 'windows') && '.exe' || '' }}
-          OPENCODE_MODELS_SNAPSHOT: ${{ github.workspace }}/.cache/models-catalog/api.json
+          ROSSA_AGENT_MODELS_SNAPSHOT: ${{ github.workspace }}/.cache/models-catalog/api.json
       - name: Upload
         uses: ./.github/release/upload
         with:
@@ -400,7 +400,7 @@ jobs:
         working-directory: packages/desktop
         run: bun run build
         env:
-          OPENCODE_TARGET: ${{ matrix.target }}
+          ROSSA_AGENT_TARGET: ${{ matrix.target }}
           NODE_OPTIONS: --max-old-space-size=4096
           VITE_SENTRY_DSN: ${{ vars.WEB_SENTRY_DSN }}
           VITE_SENTRY_ENVIRONMENT: ${{ needs.plan.outputs.channel == 'latest' && 'production' || needs.plan.outputs.channel }}
@@ -410,7 +410,7 @@ jobs:
         timeout-minutes: 60
         run: bun run pack
         env:
-          OPENCODE_TARGET: ${{ matrix.target }}
+          ROSSA_AGENT_TARGET: ${{ matrix.target }}
       - name: Upload
         uses: ./.github/release/upload
         with:
@@ -448,8 +448,8 @@ jobs:
         timeout-minutes: 30
         run: bun run pack
         env:
-          OPENCODE_TARGET: ${{ matrix.target }}
-          OPENCODE_DESKTOP_APP: ${{ runner.temp }}/app/app
+          ROSSA_AGENT_TARGET: ${{ matrix.target }}
+          ROSSA_AGENT_DESKTOP_APP: ${{ runner.temp }}/app/app
       - name: Upload
         uses: ./.github/release/upload
         with:
@@ -501,7 +501,7 @@ jobs:
         if: needs.plan.outputs.desktop == 'true'
         run: |
           bash .github/release/with-secrets.sh APPLE_NOTARY_KEY=shared/APPLE_NOTARY_KEY -- bash .github/release/sign-desktop-macos.sh "$RUNNER_TEMP/out" \
-            "$RUNNER_TEMP"/in/build-desktop-darwin-*/opencode-desktop-mac-*.app.tar
+            "$RUNNER_TEMP"/in/build-desktop-darwin-*/rossa-desktop-mac-*.app.tar
         env:
           AWS_ACCESS_KEY_ID: ${{ steps.aws.outputs.aws-access-key-id }}
           AWS_SECRET_ACCESS_KEY: ${{ steps.aws.outputs.aws-secret-access-key }}
@@ -678,7 +678,7 @@ jobs:
         with:
           subject-path: |
             ${{ runner.temp }}/in/build-npm/*.tgz
-            ${{ runner.temp }}/in/build-archives/opencode*
+            ${{ runner.temp }}/in/build-archives/rossa*
 
   publish-npm:
     needs: [plan, sign-macos, sign-windows, publish-attestations, verify]
@@ -858,7 +858,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          OPENCODE_RELEASE_NOTES: ${{ inputs.release_notes }}
+          ROSSA_AGENT_RELEASE_NOTES: ${{ inputs.release_notes }}
 
   publish-discord:
     needs: [plan, publish-github-release, verify]
@@ -873,12 +873,12 @@ jobs:
       - *checkout-release
       - *configure-release-role
       - name: Publish
-        run: bash .github/release/with-secrets.sh DISCORD_WEBHOOK=opencode/release/DISCORD_WEBHOOK -- bash .github/release/publish-discord.sh
+        run: bash .github/release/with-secrets.sh DISCORD_WEBHOOK=rossa/release/DISCORD_WEBHOOK -- bash .github/release/publish-discord.sh
         env:
           AWS_ACCESS_KEY_ID: ${{ steps.aws.outputs.aws-access-key-id }}
           AWS_SECRET_ACCESS_KEY: ${{ steps.aws.outputs.aws-secret-access-key }}
           AWS_SESSION_TOKEN: ${{ steps.aws.outputs.aws-session-token }}
-          OPENCODE_RELEASE_NOTES: ${{ inputs.release_notes }}
+          ROSSA_AGENT_RELEASE_NOTES: ${{ inputs.release_notes }}
 
   # Brings the release commit back to dev. Pushing to dev is blocked by rulesets, so it opens a PR.
   publish-version-pr:

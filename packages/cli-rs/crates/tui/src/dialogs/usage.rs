@@ -1,13 +1,13 @@
 //! Workspace usage limits and account status.
 
-use opencode_api::generated::{
+use rossa_api::generated::{
     ModelInfo, ProviderInfo, UsageLimitsBudget, UsageLimitsBudgetCoverage, UsageLimitsBudgetPer,
     UsageLimitsBudgetScope, UsageLimitsInfo,
 };
-use opencode_api::js::locale_compare;
-use opencode_ui::dialog::{DIALOG_LIST_INSET, DialogCx, layout};
-use opencode_ui::select::Select;
-use opencode_util::time::{self, Zone};
+use rossa_api::js::locale_compare;
+use rossa_ui::dialog::{DIALOG_LIST_INSET, DialogCx, layout};
+use rossa_ui::select::Select;
+use rossa_util::time::{self, Zone};
 
 use crate::local::Local;
 use crate::prelude::*;
@@ -40,7 +40,7 @@ pub enum Level {
 
 pub fn served_by_console(provider: Option<&ProviderInfo>) -> bool {
     provider.is_some_and(|provider| {
-        provider.integration_id.as_ref().is_some_and(|id| id.0 == "opencode") && provider.id.0 != "opencode-go"
+        provider.integration_id.as_ref().is_some_and(|id| id.0 == "rossa") && provider.id.0 != "rossa-go"
     })
 }
 
@@ -256,7 +256,7 @@ fn build(cx: &Rc<DialogCx>, local: &Rc<Local>) -> View {
         return message(
             cx,
             "Usage",
-            "Sign in to OpenCode Console with /connect to see your workspace's usage limits.",
+            "Sign in to ROSSA Console with /connect to see your workspace's usage limits.",
             true,
         );
     };
@@ -323,7 +323,7 @@ fn options(local: &Local, active: &Option<String>, error: Color) -> Vec<SelectOp
         [("5-hour", go.rolling), ("Weekly", go.weekly), ("Monthly", go.monthly)]
             .map(|(title, meter)| {
                 let mut option = SelectOption::new(title, format!("go:{title}"))
-                    .category("OpenCode Go")
+                    .category("ROSSA Go")
                     .description(format!("resets {}", format_reset(meter.resets_at)))
                     .footer(format!("{}% used", (meter.percent + 0.5).floor()));
                 option.footer_color = meter.limited.then_some(error);

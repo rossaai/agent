@@ -1,9 +1,9 @@
 import { Effect } from "effect"
 import { ChildProcess } from "effect/process"
-import { isRecord } from "@opencode/util/record"
-import { FSUtil } from "@opencode/util/fs-util"
-import { Npm } from "@opencode/util/npm"
-import { AppProcess } from "@opencode/util/process"
+import { isRecord } from "@rossa-agent/util/record"
+import { FSUtil } from "@rossa-agent/util/fs-util"
+import { Npm } from "@rossa-agent/util/npm"
+import { AppProcess } from "@rossa-agent/util/process"
 import { which } from "../util/which.js"
 
 export interface Info {

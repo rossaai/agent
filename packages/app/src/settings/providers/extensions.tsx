@@ -1,4 +1,4 @@
-import type { McpServer, PluginInfo } from "@opencode/client/promise"
+import type { McpServer, PluginInfo } from "@rossa-agent/client/promise"
 import {
   Component,
   For,
@@ -11,12 +11,12 @@ import {
   untrack,
   type JSX,
 } from "solid-js"
-import { useDialog } from "@opencode/ui/context/dialog"
-import { Icon } from "@opencode/ui/icon"
-import { Button } from "@opencode/ui/button"
-import { Switch } from "@opencode/ui/switch"
-import { Tabs } from "@opencode/ui/tabs"
-import { TruncatedText } from "@opencode/ui/truncated-text"
+import { useDialog } from "@rossa-agent/ui/context/dialog"
+import { Icon } from "@rossa-agent/ui/icon"
+import { Button } from "@rossa-agent/ui/button"
+import { Switch } from "@rossa-agent/ui/switch"
+import { Tabs } from "@rossa-agent/ui/tabs"
+import { TruncatedText } from "@rossa-agent/ui/truncated-text"
 import { useLanguage } from "@/runtime/i18n/language"
 import { useData } from "@/runtime/server/current"
 import { useServerSDK } from "@/runtime/server/client"
@@ -384,7 +384,7 @@ export const SettingsExtensions: Component<{
                 <span class="settings-extension-heading text-13-medium">
                   {language.t("settings.extensions.availableAll")}
                 </span>
-                <ExternalLink class="settings-extension-link text-13-regular" href="https://opencode.ai/docs/skills">
+                <ExternalLink class="settings-extension-link text-13-regular" href="https://rossa.ai/docs/skills">
                   {language.t("settings.extensions.addSkills")}
                 </ExternalLink>
               </div>

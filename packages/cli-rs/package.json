@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "name": "@opencode/cli-rs",
+  "name": "@rossa-agent/cli-rs",
   "private": true,
   "type": "module",
   "scripts": {
@@ -25,10 +25,10 @@
     "typecheck:tsc": "tsc --noEmit"
   },
   "devDependencies": {
-    "@opencode/httpapi-codegen": "workspace:*",
-    "@opencode/plugin": "workspace:*",
-    "@opencode/protocol": "workspace:*",
-    "@opencode/tui": "workspace:*",
+    "@rossa-agent/httpapi-codegen": "workspace:*",
+    "@rossa-agent/plugin": "workspace:*",
+    "@rossa-agent/protocol": "workspace:*",
+    "@rossa-agent/tui": "workspace:*",
     "@opentui/core": "catalog:",
     "@opentui/solid": "catalog:",
     "@tsconfig/bun": "catalog:",

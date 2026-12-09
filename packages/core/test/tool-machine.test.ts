@@ -4,24 +4,24 @@ import fs from "node:fs/promises"
 import { tmpdir } from "node:os"
 import path from "node:path"
 import { Deferred, Effect, Fiber, Layer, Option, Stream } from "effect"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { Environment } from "@opencode/core/environment/index"
-import { FileAccess } from "@opencode/core/file-access"
-import { FileWrite } from "@opencode/core/file-write"
-import { Flag } from "@opencode/core/flag"
-import { Machine } from "@opencode/core/machine/index"
-import { Join } from "@opencode/core/machine/join"
-import { Location } from "@opencode/core/location"
-import { Machines } from "@opencode/core/machine/machines"
-import { Permission } from "@opencode/core/permission"
-import { AbsolutePath } from "@opencode/core/schema"
-import { Session } from "@opencode/core/session"
-import { Tool } from "@opencode/core/tool"
-import { MachineTools } from "@opencode/core/tool/plugin/machine"
-import { Environments } from "@opencode/core/environments"
-import { Workspace } from "@opencode/core/workspace"
-import { WorkspaceDriver } from "@opencode/core/workspace/driver"
-import { LayerNode } from "@opencode/util/effect/layer-node"
+import { AppNodeBuilder } from "@rossa-agent/core/effect/app-node-builder"
+import { Environment } from "@rossa-agent/core/environment/index"
+import { FileAccess } from "@rossa-agent/core/file-access"
+import { FileWrite } from "@rossa-agent/core/file-write"
+import { Flag } from "@rossa-agent/core/flag"
+import { Machine } from "@rossa-agent/core/machine/index"
+import { Join } from "@rossa-agent/core/machine/join"
+import { Location } from "@rossa-agent/core/location"
+import { Machines } from "@rossa-agent/core/machine/machines"
+import { Permission } from "@rossa-agent/core/permission"
+import { AbsolutePath } from "@rossa-agent/core/schema"
+import { Session } from "@rossa-agent/core/session"
+import { Tool } from "@rossa-agent/core/tool"
+import { MachineTools } from "@rossa-agent/core/tool/plugin/machine"
+import { Environments } from "@rossa-agent/core/environments"
+import { Workspace } from "@rossa-agent/core/workspace"
+import { WorkspaceDriver } from "@rossa-agent/core/workspace/driver"
+import { LayerNode } from "@rossa-agent/util/effect/layer-node"
 import { location } from "./fixture/location"
 import { permissionLayer } from "./lib/permission"
 import { makePeers, makeWorker, type Peers } from "./fixture/machine-worker"
@@ -389,7 +389,7 @@ describe("MachineTools", () => {
   )
 
   on.effect("streams a machine file through this server in four-megabyte chunks and leaves no temporary file", () => {
-    const work = path.join(filesystemRoot, "opencode-machine-chunks")
+    const work = path.join(filesystemRoot, "rossa-machine-chunks")
     const base = Environment.make(Environment.localID, Environment.makeMemoryDriver(), { local: true })
     const writes: Array<{ readonly op: "write" | "append"; readonly bytes: number }> = []
     const environment = {
@@ -434,7 +434,7 @@ describe("MachineTools", () => {
         { op: "write", bytes: 0 },
       ])
       expect((yield* environment.files.stat(path.join(work, "empty.bin"))).size).toBe(0)
-      expect((yield* environment.files.list(work)).every((entry) => !entry.name.startsWith(".opencode-copy-"))).toBe(
+      expect((yield* environment.files.list(work)).every((entry) => !entry.name.startsWith(".rossa-agent-copy-"))).toBe(
         true,
       )
     }).pipe(Effect.provide(makeGraph({ environment, directory: work })))
@@ -586,7 +586,7 @@ describe("MachineTools", () => {
   )
 
   on.effect("leaves the destination and no temporary file behind when the stream fails", () => {
-    const work = path.join(filesystemRoot, "opencode-machine-failure")
+    const work = path.join(filesystemRoot, "rossa-machine-failure")
     const base = Environment.make(Environment.localID, Environment.makeMemoryDriver(), { local: true })
     const source = path.join(work, "big.bin")
     const environment = {
@@ -663,7 +663,7 @@ describe("MachineTools", () => {
   on.effect(
     "waits for an in-flight write or append to settle before removing the temporary file on interruption",
     () => {
-      const work = path.join(filesystemRoot, "opencode-machine-interrupt")
+      const work = path.join(filesystemRoot, "rossa-machine-interrupt")
       const base = Environment.make(Environment.localID, Environment.makeMemoryDriver(), { local: true })
       return Effect.gen(function* () {
         for (const stage of ["write", "append"] as const) {
@@ -675,7 +675,7 @@ describe("MachineTools", () => {
             files: {
               ...base.files,
               write: (file: string, chunk: Uint8Array) =>
-                stage === "write" && file.includes(".opencode-copy-")
+                stage === "write" && file.includes(".rossa-agent-copy-")
                   ? Deferred.succeed(entered, undefined).pipe(
                       Effect.andThen(Deferred.await(release)),
                       Effect.andThen(base.files.write(file, chunk)),
@@ -683,7 +683,7 @@ describe("MachineTools", () => {
                     )
                   : base.files.write(file, chunk),
               append: (file: string, chunk: Uint8Array) =>
-                stage === "append" && file.includes(".opencode-copy-")
+                stage === "append" && file.includes(".rossa-agent-copy-")
                   ? Deferred.succeed(entered, undefined).pipe(
                       Effect.andThen(Deferred.await(release)),
                       Effect.andThen(base.files.append(file, chunk)),
@@ -694,7 +694,7 @@ describe("MachineTools", () => {
                 base.files.remove(file).pipe(
                   Effect.tap(() =>
                     Effect.sync(() => {
-                      if (file.includes(".opencode-copy-")) order.push("remove")
+                      if (file.includes(".rossa-agent-copy-")) order.push("remove")
                     }),
                   ),
                 ),
@@ -721,7 +721,7 @@ describe("MachineTools", () => {
             expect(order).toEqual([`${stage}-done`, "remove"])
             expect(text((yield* environment.files.read(dest)).bytes)).toBe("keep")
             expect(
-              (yield* environment.files.list(work)).every((entry) => !entry.name.startsWith(".opencode-copy-")),
+              (yield* environment.files.list(work)).every((entry) => !entry.name.startsWith(".rossa-agent-copy-")),
             ).toBe(true)
           }).pipe(Effect.provide(makeGraph({ environment, directory: work })))
         }
@@ -818,7 +818,7 @@ describe("MachineTools", () => {
   }
 
   on.effect("uses 64 KiB chunks and home-global serialization when copying to relayed Iroh machines", () => {
-    const work = path.join(filesystemRoot, "opencode-machine-relay-governor")
+    const work = path.join(filesystemRoot, "rossa-machine-relay-governor")
     const base = Environment.make(Environment.localID, Environment.makeMemoryDriver(), { local: true })
     const source = path.join(work, "payload.bin")
     const proChunkRead = Deferred.makeUnsafe<void>()
@@ -887,7 +887,7 @@ describe("MachineTools", () => {
 
   on.effect("uses 256 KiB chunks and allows concurrent relayed uploads when custom relays are configured", () =>
     expectConcurrentUploads({
-      dir: "opencode-machine-custom-relay-copy",
+      dir: "rossa-machine-custom-relay-copy",
       payloadBytes: 300_000,
       customRelays: true,
       firstDescribe: relayedDescribe(40),
@@ -897,7 +897,7 @@ describe("MachineTools", () => {
   )
 
   on.effect("uses 64 KiB chunks when copying from a relayed Iroh source to this server", () => {
-    const work = path.join(filesystemRoot, "opencode-machine-relayed-source-copy")
+    const work = path.join(filesystemRoot, "rossa-machine-relayed-source-copy")
     const base = Environment.make(Environment.localID, Environment.makeMemoryDriver(), { local: true })
     const localWrites: number[] = []
     const environment = {
@@ -942,7 +942,7 @@ describe("MachineTools", () => {
 
   on.effect("keeps 4 MiB chunks and parallel copies untouched on direct Iroh and WebSocket links", () =>
     expectConcurrentUploads({
-      dir: "opencode-machine-direct-copy",
+      dir: "rossa-machine-direct-copy",
       payloadBytes: 150_000,
       firstDescribe: () => ({ type: "iroh", route: { path: "direct", rtt: 12 } }),
       secondDescribe: () => ({ type: "websocket" }),
@@ -951,7 +951,7 @@ describe("MachineTools", () => {
   )
 
   on.effect("re-evaluates chunkBytes per chunk when a link switches between relayed and direct mid-copy", () => {
-    const work = path.join(filesystemRoot, "opencode-machine-relay-failover-copy")
+    const work = path.join(filesystemRoot, "rossa-machine-relay-failover-copy")
     const base = Environment.make(Environment.localID, Environment.makeMemoryDriver(), { local: true })
     const source = path.join(work, "payload.bin")
     let pathMode: "relayed" | "direct" = "relayed"

@@ -43,7 +43,7 @@ describe("provider error classification", () => {
     expect(messages.every(isContextOverflowMessage)).toBe(true)
   })
 
-  test("classifies Tencent's 400003 passed through OpenCode Go as context overflow", () => {
+  test("classifies Tencent's 400003 passed through ROSSA Go as context overflow", () => {
     const go = {
       error: {
         type: "server_error",
@@ -391,7 +391,7 @@ describe("provider error classification", () => {
     ).toEqual(["ContentPolicy", "ContentPolicy"])
   })
 
-  test("recovers policy codes that OpenCode Zen preserves only in its message label", () => {
+  test("recovers policy codes that ROSSA Zen preserves only in its message label", () => {
     // Zen drops upstream codes outside its allow-list and replaces the type, but
     // `Protocol.errorMessage` keeps the original code as a `[code]` prefix.
     const zen = {
@@ -463,7 +463,7 @@ describe("provider error classification", () => {
     expect(classifyProviderFailure({ message: "Payment Required", status: 402 })._tag).toBe("QuotaExceeded")
   })
 
-  test("classifies OpenCode Zen account limits as quota rather than throttling", () => {
+  test("classifies ROSSA Zen account limits as quota rather than throttling", () => {
     const typed = (type: string, message: string) => ({ type: "error", error: { type, message } })
     const substituted = (message: string) => ({
       error: { type: "server_error", message: `Upstream request failed: ${message}` },
@@ -483,7 +483,7 @@ describe("provider error classification", () => {
               {
                 "@type": "type.googleapis.com/google.rpc.ErrorInfo",
                 reason: "BudgetLimitError",
-                domain: "opencode.ai",
+                domain: "rossa.ai",
                 metadata: { coverage: "models", resetsAt: "2026-11-01T00:00:00.000Z" },
               },
             ],

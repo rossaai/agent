@@ -1,8 +1,8 @@
-import type { SessionMessageUser } from "@opencode/client/promise"
+import type { SessionMessageUser } from "@rossa-agent/client/promise"
 import { Option, Schema } from "effect"
 import { Persistence } from "@/runtime/persistence/schema"
-import { getFilename } from "@opencode/util/path"
-import { uuid } from "@opencode/util/uuid"
+import { getFilename } from "@rossa-agent/util/path"
+import { uuid } from "@rossa-agent/util/uuid"
 import { FileSelection } from "@/workspaces/files/types"
 import { durableNote, LegacyBrowserNote, NoteComment, QuoteComment, type ContextItem } from "./schema"
 

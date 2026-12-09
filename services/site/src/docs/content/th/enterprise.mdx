@@ -1,9 +1,9 @@
 ---
 title: "Enterprise"
-description: "ควบคุมว่าโมเดล ผู้ให้บริการ และการเชื่อมต่อใดที่ผู้คนในองค์กรของคุณใช้ได้ใน OpenCode"
+description: "ควบคุมว่าโมเดล ผู้ให้บริการ และการเชื่อมต่อใดที่ผู้คนในองค์กรของคุณใช้ได้ใน ROSSA"
 ---
 
-ใช้ [นโยบาย](/policies) เพื่อควบคุมสิ่งที่ OpenCode ใช้ได้บนเครื่องขององค์กร กำหนดนโยบายผ่านการตั้งค่าที่ผู้ดูแลจัดการ เพื่อไม่ให้ผู้ใช้หรือโปรเจกต์เปลี่ยนนโยบายได้
+ใช้ [นโยบาย](/policies) เพื่อควบคุมสิ่งที่ ROSSA ใช้ได้บนเครื่องขององค์กร กำหนดนโยบายผ่านการตั้งค่าที่ผู้ดูแลจัดการ เพื่อไม่ให้ผู้ใช้หรือโปรเจกต์เปลี่ยนนโยบายได้
 
 ## การนำไปใช้
 
@@ -11,17 +11,17 @@ description: "ควบคุมว่าโมเดล ผู้ให้บ�
 
 | แพลตฟอร์ม | ไฟล์                                                  |
 | -------- | ----------------------------------------------------- |
-| macOS    | `/Library/Application Support/opencode/opencode.json` |
-| Linux    | `/etc/opencode/opencode.json`                         |
-| Windows  | `%ProgramData%\opencode\opencode.json`                |
+| macOS    | `/Library/Application Support/rossa-agent/agent.json` |
+| Linux    | `/etc/rossa-agent/agent.json`                         |
+| Windows  | `%ProgramData%\rossa\agent.json`                |
 
-บน macOS คุณยังเผยแพร่ผ่าน MDM เป็นค่ากำหนดแบบมีการจัดการสำหรับโดเมน `ai.opencode.managed` ได้ ดู
+บน macOS คุณยังเผยแพร่ผ่าน MDM เป็นค่ากำหนดแบบมีการจัดการสำหรับโดเมน `ai.rossa.managed` ได้ ดู
 [ตำแหน่งการกำหนดค่า](/config#locations)
 
-```jsonc title="/etc/opencode/opencode.json"
+```jsonc title="/etc/rossa-agent/agent.json"
 {
-  "$schema": "https://opencode.ai/config.json",
-  "policies": [{ "action": "integration.use", "resource": "opencode", "effect": "deny" }],
+  "$schema": "https://rossa.ai/config.json",
+  "policies": [{ "action": "integration.use", "resource": "rossa", "effect": "deny" }],
 }
 ```
 
@@ -34,17 +34,17 @@ description: "ควบคุมว่าโมเดล ผู้ให้บ�
 
 ```jsonc
 {
-  "policies": [{ "action": "integration.use", "resource": "opencode", "effect": "deny" }],
+  "policies": [{ "action": "integration.use", "resource": "rossa", "effect": "deny" }],
 }
 ```
 
-ระดับฟรีคือการเชื่อมต่อ `opencode` ที่ไม่มีบัญชี บัญชี Console ที่ลงชื่อเข้าใช้คือ `opencode#<account>` ข้อกำหนดนี้
+ระดับฟรีคือการเชื่อมต่อ `agent` ที่ไม่มีบัญชี บัญชี Console ที่ลงชื่อเข้าใช้คือ `rossa#<account>` ข้อกำหนดนี้
 จึงไม่มีผลกับบัญชีเหล่านั้น
 
 เวิร์กสเปซของ Console ยังเสนอโมเดลฟรีได้ หากต้องการบล็อก
 
-- ในเวิร์กสเปซของคุณเอง ให้ปิด **Free models** ในแท็บ Models ของ Console ดู [OpenCode Models](/console/providers#opencode-models)
-- หากต้องการซ่อนโมเดลฟรีในทุกบัญชี ให้ตั้ง `OPENCODE_DISABLE_FREE_MODELS=1` ในบริการ OpenCode ดู
+- ในเวิร์กสเปซของคุณเอง ให้ปิด **Free models** ในแท็บ Models ของ Console ดู [ROSSA Models](/console/providers#rossa-models)
+- หากต้องการซ่อนโมเดลฟรีในทุกบัญชี ให้ตั้ง `ROSSA_AGENT_DISABLE_FREE_MODELS=1` ในบริการ ROSSA ดู
   [โมเดลฟรี](/models#free-models)
 
 ## กำหนดให้ใช้เวิร์กสเปซ Console ของคุณ
@@ -55,16 +55,16 @@ description: "ควบคุมว่าโมเดล ผู้ให้บ�
 {
   "policies": [
     { "action": "integration.connect", "resource": "*", "effect": "deny" },
-    { "action": "integration.connect", "resource": "opencode", "effect": "allow" },
+    { "action": "integration.connect", "resource": "rossa", "effect": "allow" },
     { "action": "integration.use", "resource": "*", "effect": "deny" },
-    { "action": "integration.use", "resource": "opencode#org_01M3CAP8H43Z49CER6NT0Y3ZF1", "effect": "allow" },
+    { "action": "integration.use", "resource": "rossa#org_01M3CAP8H43Z49CER6NT0Y3ZF1", "effect": "allow" },
   ],
 }
 ```
 
-- `/connect` แสดงเฉพาะ OpenCode Console ผู้คนจึงลงชื่อเข้าใช้ได้
+- `/connect` แสดงเฉพาะ ROSSA Console ผู้คนจึงลงชื่อเข้าใช้ได้
 - เฉพาะเวิร์กสเปซของคุณเท่านั้นที่ใช้ได้ ระดับฟรี บัญชี Console ส่วนตัว องค์กรอื่น คีย์ API จากตัวแปร
-  สภาพแวดล้อม และผู้ให้บริการจาก `opencode.json` จะถูกบล็อก
+  สภาพแวดล้อม และผู้ให้บริการจาก `agent.json` จะถูกบล็อก
 - โมเดล เซิร์ฟเวอร์ MCP และการค้นหาเว็บของเวิร์กสเปซคุณทำงานได้ เปลี่ยนได้ใน Console โดยไม่ต้องเผยแพร่นโยบายใหม่
 
 แทนที่ `org_01M3CAP8H43Z49CER6NT0Y3ZF1` ด้วย ID องค์กรของเวิร์กสเปซคุณ หากต้องการบล็อกโมเดลฟรีในเวิร์กสเปซ
@@ -79,7 +79,7 @@ description: "ควบคุมว่าโมเดล ผู้ให้บ�
 {
   "providers": {
     "company-ai": {
-      "package": "@opencode/ai/providers/openai-compatible",
+      "package": "@rossa-agent/ai/providers/openai-compatible",
       "settings": { "baseURL": "https://ai.company.example/v1" },
     },
   },

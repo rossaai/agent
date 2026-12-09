@@ -1,20 +1,20 @@
 import { describe, expect, spyOn } from "bun:test"
-import { SessionContextUsage as SessionContextUsageSchema } from "@opencode/schema/session-context-usage"
-import { Agent } from "@opencode/core/agent"
-import { Database } from "@opencode/core/database/database"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { Instructions } from "@opencode/core/instructions/index"
-import { Location } from "@opencode/core/location"
-import { Project } from "@opencode/core/project"
-import { ProjectTable } from "@opencode/core/project/sql"
-import { AbsolutePath } from "@opencode/core/schema"
-import { SessionBlob } from "@opencode/core/session/blob"
-import { SessionCompaction } from "@opencode/core/session/compaction"
-import { SessionContext } from "@opencode/core/session/context"
-import { SessionContextUsage } from "@opencode/core/session/context-usage"
-import { routeSystemUpdate } from "@opencode/core/session/context-usage-classify"
-import { SessionMessage } from "@opencode/core/session/message"
-import { SessionSchema } from "@opencode/core/session/schema"
+import { SessionContextUsage as SessionContextUsageSchema } from "@rossa-agent/schema/session-context-usage"
+import { Agent } from "@rossa-agent/core/agent"
+import { Database } from "@rossa-agent/core/database/database"
+import { AppNodeBuilder } from "@rossa-agent/core/effect/app-node-builder"
+import { Instructions } from "@rossa-agent/core/instructions/index"
+import { Location } from "@rossa-agent/core/location"
+import { Project } from "@rossa-agent/core/project"
+import { ProjectTable } from "@rossa-agent/core/project/sql"
+import { AbsolutePath } from "@rossa-agent/core/schema"
+import { SessionBlob } from "@rossa-agent/core/session/blob"
+import { SessionCompaction } from "@rossa-agent/core/session/compaction"
+import { SessionContext } from "@rossa-agent/core/session/context"
+import { SessionContextUsage } from "@rossa-agent/core/session/context-usage"
+import { routeSystemUpdate } from "@rossa-agent/core/session/context-usage-classify"
+import { SessionMessage } from "@rossa-agent/core/session/message"
+import { SessionSchema } from "@rossa-agent/core/session/schema"
 import {
   BlobRefTable,
   BlobTable,
@@ -22,11 +22,11 @@ import {
   InstructionStateTable,
   SessionMessageTable,
   SessionTable,
-} from "@opencode/core/session/sql"
-import { SessionStored } from "@opencode/core/session/stored"
-import type { Tool } from "@opencode/core/tool"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Global } from "@opencode/util/global"
+} from "@rossa-agent/core/session/sql"
+import { SessionStored } from "@rossa-agent/core/session/stored"
+import type { Tool } from "@rossa-agent/core/tool"
+import { LayerNode } from "@rossa-agent/util/effect/layer-node"
+import { Global } from "@rossa-agent/util/global"
 import { DateTime, Effect, Layer, Schema } from "effect"
 import { testEffect } from "./lib/effect"
 
@@ -40,7 +40,7 @@ const t0 = 1_700_000_000_000
 const claudeRef = { providerID: "anthropic", id: "claude-sonnet-4" }
 const mockGlobal = Layer.succeed(Global.Service, {
   home: "/home/dev",
-  config: "/home/dev/.config/opencode",
+  config: "/home/dev/.config/rossa-agent",
 } as Global.Interface)
 
 const seedSession = (db: Database.Interface["db"], id: SessionSchema.ID) =>
@@ -114,7 +114,7 @@ describe("SessionContextUsage", () => {
 
         // Cold persisted instruction baseline with global + local AGENTS.md files + codemode catalog
         const instFiles = [
-          { path: "/home/dev/.config/opencode/AGENTS.md", content: "Global rules: be concise." },
+          { path: "/home/dev/.config/rossa-agent/AGENTS.md", content: "Global rules: be concise." },
           { path: "/project/AGENTS.md", content: "Local rules: keep PRs small." },
         ]
         const hInst = Instructions.hash(instFiles)
@@ -382,7 +382,7 @@ describe("SessionContextUsage", () => {
           key: Instructions.Key.make("core/instructions"),
           codec: Schema.toCodecJson(Schema.String),
           read: Effect.succeed(
-            "Instructions from: /home/dev/.config/opencode/AGENTS.md\nGlobal\n\nInstructions from: /project/AGENTS.md\nLocal",
+            "Instructions from: /home/dev/.config/rossa-agent/AGENTS.md\nGlobal\n\nInstructions from: /project/AGENTS.md\nLocal",
           ),
           render: { initial: (v) => v, changed: (_p, v) => v },
         })

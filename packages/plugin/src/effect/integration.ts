@@ -1,8 +1,8 @@
-import type { ConnectionInfo } from "@opencode/client"
-import type { IntegrationApi } from "@opencode/client/effect/api"
-import { Connection } from "@opencode/schema/connection"
-import { Credential } from "@opencode/schema/credential"
-import { Form } from "@opencode/schema/form"
+import type { ConnectionInfo } from "@rossa-agent/client"
+import type { IntegrationApi } from "@rossa-agent/client/effect/api"
+import { Connection } from "@rossa-agent/schema/connection"
+import { Credential } from "@rossa-agent/schema/credential"
+import { Form } from "@rossa-agent/schema/form"
 import type { Effect, Scope } from "effect"
 import type { Transform } from "./registration.js"
 

@@ -1,8 +1,8 @@
 export * as Environments from "./environments.js"
 
-import type { Availability } from "@opencode/schema/environment"
-import { CrossSpawnSpawner } from "@opencode/util/cross-spawn-spawner"
-import { makeGlobalNode } from "@opencode/util/effect/app-node"
+import type { Availability } from "@rossa-agent/schema/environment"
+import { CrossSpawnSpawner } from "@rossa-agent/util/cross-spawn-spawner"
+import { makeGlobalNode } from "@rossa-agent/util/effect/app-node"
 import { Context, Effect, Layer } from "effect"
 import { ChildProcessSpawner } from "effect/process/ChildProcessSpawner"
 import { EnvironmentHost } from "./environment/host.js"
@@ -33,7 +33,7 @@ export type { Availability }
 const ready: Availability = { _tag: "Ready" }
 const cold: Availability = { _tag: "Cold" }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/Environments") {}
+export class Service extends Context.Service<Service, Interface>()("@rossa-agent/Environments") {}
 
 const layer = Layer.effect(
   Service,

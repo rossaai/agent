@@ -19,7 +19,7 @@ const slugs = {
     "nb/config",
   ],
 }
-const route = (path: string, accept = "text/html") => docsRoute(new URL(path, "https://opencode.ai"), accept, slugs)
+const route = (path: string, accept = "text/html") => docsRoute(new URL(path, "https://rossa.ai"), accept, slugs)
 const page = (slug: string, markdown = false, locale: "en" | "zh" | "ar" | "ja" = "en") => ({
   type: "page" as const,
   set: latestDocs,
@@ -163,13 +163,13 @@ describe("V1 docs routes", () => {
       expect(route(path)).toEqual({ type: "missing" })
   })
 
-  test("send docs.opencode.ai's addresses to the same path under /docs", () => {
+  test("send docs.rossa.ai's addresses to the same path under /docs", () => {
     const host = (url: string) => docsHostRedirect(new URL(url))
-    expect(host("https://docs.opencode.ai/")).toBe("https://opencode.ai/docs/")
-    expect(host("https://docs.opencode.ai/docs")).toBe("https://opencode.ai/docs/")
-    expect(host("https://docs.opencode.ai/docs/ide/?x=1")).toBe("https://opencode.ai/docs/ide/?x=1")
-    expect(host("https://docs.opencode.ai/s/abc")).toBe("https://opencode.ai/docs/s/abc")
-    expect(host("https://docs.dev.opencode.ai/docs/ja/")).toBe("https://dev.opencode.ai/docs/ja/")
-    expect(host("https://opencode.ai/docs/")).toBeUndefined()
+    expect(host("https://docs.rossa.ai/")).toBe("https://rossa.ai/docs/")
+    expect(host("https://docs.rossa.ai/docs")).toBe("https://rossa.ai/docs/")
+    expect(host("https://docs.rossa.ai/docs/ide/?x=1")).toBe("https://rossa.ai/docs/ide/?x=1")
+    expect(host("https://docs.rossa.ai/s/abc")).toBe("https://rossa.ai/docs/s/abc")
+    expect(host("https://docs.dev.rossa.ai/docs/ja/")).toBe("https://dev.rossa.ai/docs/ja/")
+    expect(host("https://rossa.ai/docs/")).toBeUndefined()
   })
 })

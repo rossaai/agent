@@ -1,5 +1,5 @@
-import { checksum } from "@opencode/util/encode"
-import type { SessionMessage } from "@opencode/schema/session-message"
+import { checksum } from "@rossa-agent/util/encode"
+import type { SessionMessage } from "@rossa-agent/schema/session-message"
 import type { ComposerDelivery, ComposerSelection } from "./adapter"
 import { buildPromptRequest } from "./request"
 import type { ContextItem, Prompt } from "./schema"

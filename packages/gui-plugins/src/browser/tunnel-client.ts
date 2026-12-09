@@ -1,16 +1,16 @@
 import { WebSocket as NodeWebSocket } from "@effect/platform-node/NodeWS"
-import type { ServerEndpoint } from "@opencode/plugin/gui/main"
-import type { Session } from "@opencode/schema/session"
-import { BrowserTunnelHost, StreamWire } from "@opencode/plugin-browser/experimental/stream"
+import type { ServerEndpoint } from "@rossa-agent/plugin/gui/main"
+import type { Session } from "@rossa-agent/schema/session"
+import { BrowserTunnelHost, StreamWire } from "@rossa-agent/plugin-browser/experimental/stream"
 import { Predicate } from "effect"
 
-export const TUNNEL_TICKET_HEADER = "x-opencode-browser-ticket"
+export const TUNNEL_TICKET_HEADER = "x-rossa-browser-ticket"
 
-export const TUNNEL_SESSION_HEADER = "x-opencode-browser-session"
+export const TUNNEL_SESSION_HEADER = "x-rossa-browser-session"
 
-export const TUNNEL_CONNECTION_HEADER = "x-opencode-browser-connection"
+export const TUNNEL_CONNECTION_HEADER = "x-rossa-browser-connection"
 
-export const TUNNEL_PROTOCOL_HEADER = "x-opencode-browser-protocol"
+export const TUNNEL_PROTOCOL_HEADER = "x-rossa-browser-protocol"
 
 export const TUNNEL_PROTOCOL_VERSION = 1 as const
 
@@ -205,7 +205,7 @@ export function resolveBrowserTunnelUrl(input: {
 
 /**
  * Opens one authenticated binary WebSocket in Electron main using a short-lived single-use ticket
- * in the `x-opencode-browser-ticket` header. Verified TLS is strictly enforced and redirects are rejected.
+ * in the `x-rossa-browser-ticket` header. Verified TLS is strictly enforced and redirects are rejected.
  */
 export async function openAuthenticatedWebSocket(input: {
   readonly server: ServerEndpoint

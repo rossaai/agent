@@ -1,5 +1,5 @@
-import type { OpenCodeEvent } from "@opencode/client/promise"
-import { createClientConnection, type ClientConnectionStatus } from "@opencode/client/solid"
+import type { ROSSAEvent } from "@rossa-agent/client/promise"
+import { createClientConnection, type ClientConnectionStatus } from "@rossa-agent/client/solid"
 import { createGlobalEmitter } from "@solid-primitives/event-bus"
 import { type Accessor, createEffect, on, onCleanup } from "solid-js"
 import { createApiForServer, type ServerApi } from "@/runtime/server/api"
@@ -14,21 +14,21 @@ import { ServerScope } from "@/runtime/server/scope"
 import { useServer } from "./current"
 import { createEndpointSyncState, transitionEndpointSync, type EndpointSyncEvent } from "./server-sync/endpoint-machine"
 
-type OpenCodeEventMap = { [Type in OpenCodeEvent["type"]]: Extract<OpenCodeEvent, { type: Type }> }
+type ROSSAEventMap = { [Type in ROSSAEvent["type"]]: Extract<ROSSAEvent, { type: Type }> }
 
-export type OpenCodeEventStream = {
-  on<Type extends OpenCodeEvent["type"]>(type: Type, handler: (event: OpenCodeEventMap[Type]) => void): VoidFunction
-  listen(handler: (event: OpenCodeEvent) => void): VoidFunction
+export type ROSSAEventStream = {
+  on<Type extends ROSSAEvent["type"]>(type: Type, handler: (event: ROSSAEventMap[Type]) => void): VoidFunction
+  listen(handler: (event: ROSSAEvent) => void): VoidFunction
 }
 
-type OpenCodeEventSource = OpenCodeEventStream & {
-  location(directory: string): OpenCodeEventStream
+type ROSSAEventSource = ROSSAEventStream & {
+  location(directory: string): ROSSAEventStream
 }
 
-export function createOpenCodeEventSource() {
-  const emitter = createGlobalEmitter<OpenCodeEventMap>()
+export function createROSSAEventSource() {
+  const emitter = createGlobalEmitter<ROSSAEventMap>()
 
-  function stream(directory?: string): OpenCodeEventStream {
+  function stream(directory?: string): ROSSAEventStream {
     return {
       on(type, handler) {
         return emitter.on(type, (event) => {
@@ -45,7 +45,7 @@ export function createOpenCodeEventSource() {
     }
   }
 
-  const event: OpenCodeEventSource = {
+  const event: ROSSAEventSource = {
     ...stream(),
     location: (directory) => stream(directory),
   }
@@ -54,7 +54,7 @@ export function createOpenCodeEventSource() {
 
   return {
     event,
-    publish(event: OpenCodeEvent) {
+    publish(event: ROSSAEvent) {
       emitter.emit(event.type, event)
     },
   }
@@ -76,7 +76,7 @@ type ServerSDKBase = {
     attempt: Accessor<number>
     error: Accessor<string | undefined>
   }
-  event: OpenCodeEventSource
+  event: ROSSAEventSource
 }
 
 // Where a plugin server's transport points until the plugin reports the server ready; it never answers. The server has
@@ -96,7 +96,7 @@ function createServerSdkContextBase(server: ServerConnection.Any, scope: ServerS
     media.dispose()
   })
 
-  const events = createOpenCodeEventSource()
+  const events = createROSSAEventSource()
   const reconnect = resolveEndpoint(server)
   // Read only by `dispatchEndpoint`, the transport's only writer.
   let endpoint = createEndpointSyncState(transport.http)
@@ -295,7 +295,7 @@ export const useServerSDK = () => {
 
 export type LocationContext = {
   directory: string
-  event: OpenCodeEventStream
+  event: ROSSAEventStream
 }
 
 function createDirSdkContext(directory: string, serverSDK: ServerSDKBase): LocationContext {
@@ -305,7 +305,7 @@ function createDirSdkContext(directory: string, serverSDK: ServerSDKBase): Locat
   }
 }
 
-/** The path a server URL sits under, such as `/opencode` for `https://host/opencode/`; empty at the root. */
+/** The path a server URL sits under, such as `/rossa` for `https://host/rossa/`; empty at the root. */
 function serverPathPrefix(url: string) {
   if (!URL.canParse(url)) return ""
 

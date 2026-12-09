@@ -1057,8 +1057,8 @@ pub fn experimental_mcp_client_token(
         call.query("location", value);
     }
     call.query("name", &input.name);
-    if let Some(value) = &input.x_opencode_ticket {
-        call.header("x-opencode-ticket", value);
+    if let Some(value) = &input.x_rossa_ticket {
+        call.header("x-rossa-ticket", value);
     }
     call
 }
@@ -1438,8 +1438,8 @@ pub fn pty_connect_token(input: &PtyConnectTokenInput) -> Call<PtyConnectTokenOu
     if let Some(value) = &input.location {
         call.query("location", value);
     }
-    if let Some(value) = &input.x_opencode_ticket {
-        call.header("x-opencode-ticket", value);
+    if let Some(value) = &input.x_rossa_ticket {
+        call.header("x-rossa-ticket", value);
     }
     call
 }
@@ -1547,8 +1547,8 @@ pub fn experimental_persistent_pty_connect_token(
 ) -> Call<ExperimentalPersistentPtyConnectTokenOutput> {
     let mut call = Call::new("POST", String::new(), Reply::Data, 200, &[400, 401, 403, 404, 503]);
     call.path = format!("/api/experimental/persistent-pty/{}/connect-token", call.param(&input.pty_id));
-    if let Some(value) = &input.x_opencode_ticket {
-        call.header("x-opencode-ticket", value);
+    if let Some(value) = &input.x_rossa_ticket {
+        call.header("x-rossa-ticket", value);
     }
     call
 }
@@ -2921,7 +2921,7 @@ pub fn probe(name: &str, input: &serde_json::Value) -> Option<Result<Call<serde_
             Ok(experimental_mcp_client_token(&ExperimentalMcpClientTokenInput {
                 location: field(input, "location")?,
                 name: field(input, "name")?,
-                x_opencode_ticket: field(input, "x-opencode-ticket")?,
+                x_rossa_ticket: field(input, "x-rossa-ticket")?,
             })
             .cast())
         })()),
@@ -3098,7 +3098,7 @@ pub fn probe(name: &str, input: &serde_json::Value) -> Option<Result<Call<serde_
             Ok(pty_connect_token(&PtyConnectTokenInput {
                 pty_id: field(input, "ptyID")?,
                 location: field(input, "location")?,
-                x_opencode_ticket: field(input, "x-opencode-ticket")?,
+                x_rossa_ticket: field(input, "x-rossa-ticket")?,
             })
             .cast())
         })()),
@@ -3157,7 +3157,7 @@ pub fn probe(name: &str, input: &serde_json::Value) -> Option<Result<Call<serde_
         "experimental.persistentPty.connectToken" => Some((|| {
             Ok(experimental_persistent_pty_connect_token(&ExperimentalPersistentPtyConnectTokenInput {
                 pty_id: field(input, "ptyID")?,
-                x_opencode_ticket: field(input, "x-opencode-ticket")?,
+                x_rossa_ticket: field(input, "x-rossa-ticket")?,
             })
             .cast())
         })()),

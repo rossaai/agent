@@ -13,14 +13,14 @@ import {
   type ComponentProps,
   type JSX,
 } from "solid-js"
-import { FileIcon } from "@opencode/ui/file-icon"
+import { FileIcon } from "@rossa-agent/ui/file-icon"
 import { useI18n } from "../../context/i18n"
-import { Button } from "@opencode/ui/button"
-import { Icon } from "@opencode/ui/icon"
-import { IconButton } from "@opencode/ui/icon-button"
-import { Keybind } from "@opencode/ui/keybind"
-import { Tooltip } from "@opencode/ui/tooltip"
-import { Loader } from "@opencode/ui/loader"
+import { Button } from "@rossa-agent/ui/button"
+import { Icon } from "@rossa-agent/ui/icon"
+import { IconButton } from "@rossa-agent/ui/icon-button"
+import { Keybind } from "@rossa-agent/ui/keybind"
+import { Tooltip } from "@rossa-agent/ui/tooltip"
+import { Loader } from "@rossa-agent/ui/loader"
 import { makeEventListener } from "@solid-primitives/event-listener"
 import {
   createLineCommentEditorState,

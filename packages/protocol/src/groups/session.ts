@@ -1,16 +1,16 @@
-import { SessionMessage } from "@opencode/schema/session-message"
-import { SessionInbox } from "@opencode/schema/session-inbox"
-import { PromptInput } from "@opencode/schema/prompt-input"
-import { Session } from "@opencode/schema/session"
-import { SessionContextUsage } from "@opencode/schema/session-context-usage"
-import { SessionStats } from "@opencode/schema/session-stats"
-import { TokenUsage } from "@opencode/schema/token-usage"
-import { Money } from "@opencode/schema/money"
-import { InstructionEntry } from "@opencode/schema/instruction-entry"
-import { Project } from "@opencode/schema/project"
-import { DateTimeUtcFromMillis, NonNegativeInt, optional, PositiveInt } from "@opencode/schema/schema"
-import { Event } from "@opencode/schema/event"
-import { SessionLegacy } from "@opencode/schema/session-legacy"
+import { SessionMessage } from "@rossa-agent/schema/session-message"
+import { SessionInbox } from "@rossa-agent/schema/session-inbox"
+import { PromptInput } from "@rossa-agent/schema/prompt-input"
+import { Session } from "@rossa-agent/schema/session"
+import { SessionContextUsage } from "@rossa-agent/schema/session-context-usage"
+import { SessionStats } from "@rossa-agent/schema/session-stats"
+import { TokenUsage } from "@rossa-agent/schema/token-usage"
+import { Money } from "@rossa-agent/schema/money"
+import { InstructionEntry } from "@rossa-agent/schema/instruction-entry"
+import { Project } from "@rossa-agent/schema/project"
+import { DateTimeUtcFromMillis, NonNegativeInt, optional, PositiveInt } from "@rossa-agent/schema/schema"
+import { Event } from "@rossa-agent/schema/event"
+import { SessionLegacy } from "@rossa-agent/schema/session-legacy"
 import { Context, Schema, SchemaGetter, Struct } from "effect"
 import { HttpApiEndpoint, HttpApiGroup, HttpApiMiddleware, HttpApiSchema, OpenApi } from "effect/http-api"
 import {
@@ -31,15 +31,15 @@ import {
   SkillNotFoundError,
   UnknownError,
 } from "../errors.js"
-import { Agent } from "@opencode/schema/agent"
-import { Skill } from "@opencode/schema/skill"
-import { Model } from "@opencode/schema/model"
-import { Permission } from "@opencode/schema/permission"
-import { Location } from "@opencode/schema/location"
-import { SessionEvent } from "@opencode/schema/session-event"
-import { EventLog } from "@opencode/schema/event-log"
-import { FileDiff } from "@opencode/schema/file-diff"
-import { Form } from "@opencode/schema/form"
+import { Agent } from "@rossa-agent/schema/agent"
+import { Skill } from "@rossa-agent/schema/skill"
+import { Model } from "@rossa-agent/schema/model"
+import { Permission } from "@rossa-agent/schema/permission"
+import { Location } from "@rossa-agent/schema/location"
+import { SessionEvent } from "@rossa-agent/schema/session-event"
+import { EventLog } from "@rossa-agent/schema/event-log"
+import { FileDiff } from "@rossa-agent/schema/file-diff"
+import { Form } from "@rossa-agent/schema/form"
 import { PublicSessionMessage } from "./message.js"
 
 const SessionActive = Schema.Struct({
@@ -208,7 +208,7 @@ export const makeSessionGroup = <I extends HttpApiMiddleware.AnyId, S, FormI ext
             description: "Defaults to the server's working directory. Ignored when parentID is set.",
           }),
           metadata: Session.Metadata.pipe(Schema.optional).annotate({
-            description: "Opaque to OpenCode. Child sessions inherit the parent's metadata unless you pass your own.",
+            description: "Opaque to ROSSA. Child sessions inherit the parent's metadata unless you pass your own.",
           }),
           permissions: Permission.Ruleset.pipe(Schema.optional).annotate({
             description:
@@ -809,7 +809,7 @@ export const makeSessionGroup = <I extends HttpApiMiddleware.AnyId, S, FormI ext
         },
         success: Schema.Struct({
           interrupted: Schema.Boolean.annotate({
-            description: "Whether an active execution owned by this OpenCode process was interrupted.",
+            description: "Whether an active execution owned by this ROSSA process was interrupted.",
           }),
         }).annotate({ identifier: "SessionInterruptResponse" }),
         error: SessionNotFoundError,

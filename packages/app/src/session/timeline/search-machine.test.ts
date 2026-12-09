@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test"
-import type { SessionMessageInfo } from "@opencode/client/promise"
+import type { SessionMessageInfo } from "@rossa-agent/client/promise"
 import {
   createTimelineSearchState,
   extractSearchableParts,

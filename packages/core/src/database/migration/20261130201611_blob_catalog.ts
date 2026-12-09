@@ -2,9 +2,9 @@ import { open, readdir, stat } from "node:fs/promises"
 import path from "node:path"
 import { sql } from "drizzle-orm"
 import { Effect, Schema } from "effect"
-import { Media } from "@opencode/ai/effect"
-import { BlobStore } from "@opencode/schema/blob-store"
-import { Global } from "@opencode/util/global"
+import { Media } from "@rossa-agent/ai/effect"
+import { BlobStore } from "@rossa-agent/schema/blob-store"
+import { Global } from "@rossa-agent/util/global"
 import type { DatabaseMigration } from "../migration.js"
 
 const isID = Schema.is(BlobStore.ID)

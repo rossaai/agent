@@ -1,22 +1,22 @@
 ---
 title: "API-oversigt"
-description: "Autentificér med OpenCode Console-API'et ved hjælp af personlige API-nøgler eller nøgler til tjenestekonti, og afgræns, hvad hver nøgle kan gøre."
+description: "Autentificér med ROSSA Console-API'et ved hjælp af personlige API-nøgler eller nøgler til tjenestekonti, og afgræns, hvad hver nøgle kan gøre."
 ---
 
 Console-API'et lader dine scripts og integrationer kalde modeller og eksportere forbrug. Hver anmodning autentificeres med en
 API-nøgle.
 
 ```bash
-curl --fail-with-body "https://opencode.ai/inference/v1/models" \
+curl --fail-with-body "https://rossa.ai/inference/v1/models" \
   --header "Authorization: Bearer oc_sk_..."
 ```
 
 | API                                       | Endpoints                                         |
 | ----------------------------------------- | ------------------------------------------------- |
-| [Modeller](/console/api/models)           | `https://opencode.ai/console/api/v1/models`       |
-| [Inferens](/console/api/inference)        | `https://opencode.ai/inference/...`               |
-| [Udbydere](/console/api/providers)        | `https://opencode.ai/inference/custom/...`        |
-| [Forbrugseksport](/console/api/usage-export) | `https://opencode.ai/console/api/v2/usage/export` |
+| [Modeller](/console/api/models)           | `https://rossa.ai/console/api/v1/models`       |
+| [Inferens](/console/api/inference)        | `https://rossa.ai/inference/...`               |
+| [Udbydere](/console/api/providers)        | `https://rossa.ai/inference/custom/...`        |
+| [Forbrugseksport](/console/api/usage-export) | `https://rossa.ai/console/api/v2/usage/export` |
 
 ## API-nøgler
 

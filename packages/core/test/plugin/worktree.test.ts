@@ -1,9 +1,9 @@
 import { expect } from "bun:test"
 import { Cause, Deferred, Effect, Exit, Fiber } from "effect"
-import { Plugin } from "@opencode/plugin"
-import type { WorktreeDefinition } from "@opencode/plugin/effect/worktree"
-import { PluginPromise } from "@opencode/core/plugin/promise"
-import { State } from "@opencode/core/state"
+import { Plugin } from "@rossa-agent/plugin"
+import type { WorktreeDefinition } from "@rossa-agent/plugin/effect/worktree"
+import { PluginPromise } from "@rossa-agent/core/plugin/promise"
+import { State } from "@rossa-agent/core/state"
 import { it } from "../lib/effect"
 import { host } from "./host"
 

@@ -2,45 +2,45 @@ import { describe, expect, test } from "bun:test"
 import fs from "fs/promises"
 import path from "path"
 import { DateTime, Effect, Layer } from "effect"
-import { Agent } from "@opencode/core/agent"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Config } from "@opencode/core/config"
-import { Flag } from "@opencode/core/flag"
-import { Database } from "@opencode/core/database/database"
-import { Bus } from "@opencode/core/bus"
-import { FSUtil } from "@opencode/util/fs-util"
-import { Global } from "@opencode/util/global"
-import { Image } from "@opencode/core/image"
-import { Location } from "@opencode/core/location"
-import { FileAccess } from "@opencode/core/file-access"
-import { InstructionDiscovery } from "@opencode/core/instruction-discovery"
-import { Environment } from "@opencode/core/environment/index"
-import { Machines } from "@opencode/core/machine/machines"
-import { Model } from "@opencode/core/model"
-import { AbsolutePath } from "@opencode/core/schema"
-import { Workspace } from "@opencode/core/workspace"
-import { Permission } from "@opencode/core/permission"
-import { Project } from "@opencode/core/project"
-import { Provider } from "@opencode/core/provider"
-import { ReadTool } from "@opencode/core/tool/plugin/read"
-import { ReadToolFileSystem } from "@opencode/core/tool/read-filesystem"
-import { SessionEvent } from "@opencode/core/session/event"
-import { SessionExecution } from "@opencode/core/session/execution"
-import { SessionHistory } from "@opencode/core/session/history"
-import { SessionInstructions } from "@opencode/core/session/instructions"
-import { SessionMessage } from "@opencode/core/session/message"
-import { SessionProjector } from "@opencode/core/session/projector"
-import { SessionStore } from "@opencode/core/session/store"
-import { Session } from "@opencode/core/session"
-import { Skill } from "@opencode/core/skill"
-import { toLLMMessages } from "@opencode/core/session/runner/to-llm-message"
-import { PluginHooks } from "@opencode/core/plugin/hooks"
-import { Tool } from "@opencode/core/tool"
+import { Agent } from "@rossa-agent/core/agent"
+import { AppNodeBuilder } from "@rossa-agent/core/effect/app-node-builder"
+import { LayerNode } from "@rossa-agent/util/effect/layer-node"
+import { Config } from "@rossa-agent/core/config"
+import { Flag } from "@rossa-agent/core/flag"
+import { Database } from "@rossa-agent/core/database/database"
+import { Bus } from "@rossa-agent/core/bus"
+import { FSUtil } from "@rossa-agent/util/fs-util"
+import { Global } from "@rossa-agent/util/global"
+import { Image } from "@rossa-agent/core/image"
+import { Location } from "@rossa-agent/core/location"
+import { FileAccess } from "@rossa-agent/core/file-access"
+import { InstructionDiscovery } from "@rossa-agent/core/instruction-discovery"
+import { Environment } from "@rossa-agent/core/environment/index"
+import { Machines } from "@rossa-agent/core/machine/machines"
+import { Model } from "@rossa-agent/core/model"
+import { AbsolutePath } from "@rossa-agent/core/schema"
+import { Workspace } from "@rossa-agent/core/workspace"
+import { Permission } from "@rossa-agent/core/permission"
+import { Project } from "@rossa-agent/core/project"
+import { Provider } from "@rossa-agent/core/provider"
+import { ReadTool } from "@rossa-agent/core/tool/plugin/read"
+import { ReadToolFileSystem } from "@rossa-agent/core/tool/read-filesystem"
+import { SessionEvent } from "@rossa-agent/core/session/event"
+import { SessionExecution } from "@rossa-agent/core/session/execution"
+import { SessionHistory } from "@rossa-agent/core/session/history"
+import { SessionInstructions } from "@rossa-agent/core/session/instructions"
+import { SessionMessage } from "@rossa-agent/core/session/message"
+import { SessionProjector } from "@rossa-agent/core/session/projector"
+import { SessionStore } from "@rossa-agent/core/session/store"
+import { Session } from "@rossa-agent/core/session"
+import { Skill } from "@rossa-agent/core/skill"
+import { toLLMMessages } from "@rossa-agent/core/session/runner/to-llm-message"
+import { PluginHooks } from "@rossa-agent/core/plugin/hooks"
+import { Tool } from "@rossa-agent/core/tool"
 import { location, tempLocationLayer } from "./fixture/location"
 import { makeWorker } from "./fixture/machine-worker"
 import { withTempDir } from "./fixture/tmpdir"
-import { makeLocationNode } from "@opencode/util/effect/app-node"
+import { makeLocationNode } from "@rossa-agent/util/effect/app-node"
 import { testEffect } from "./lib/effect"
 import { permissionLayer } from "./lib/permission"
 import { globalProjectNode } from "./lib/project"
@@ -562,37 +562,37 @@ describe("SessionInstructions", () => {
       })
       yield* worker.restore
       const machine = yield* machines.get(id)
-      yield* machine.files.write("/home/worker/code/opencode/AGENTS.md", bytes("opencode-root"))
-      yield* machine.files.write("/home/worker/code/opencode/packages/app/CLAUDE.md", bytes("app-claude"))
-      yield* machine.files.write("/home/worker/code/opencode/packages/app/src/foo.tsx", bytes("export const x = 1\n"))
+      yield* machine.files.write("/home/worker/code/rossa/AGENTS.md", bytes("rossa-root"))
+      yield* machine.files.write("/home/worker/code/rossa/packages/app/CLAUDE.md", bytes("app-claude"))
+      yield* machine.files.write("/home/worker/code/rossa/packages/app/src/foo.tsx", bytes("export const x = 1\n"))
 
       const session = yield* Session.Service
       const registry = yield* Tool.Service
 
-      // Without a cwd on pro, walks all ancestors on pro and injects both app/CLAUDE.md and opencode/AGENTS.md.
+      // Without a cwd on pro, walks all ancestors on pro and injects both app/CLAUDE.md and rossa/AGENTS.md.
       const s1 = (yield* session.create({ location: Location.Ref.make({ directory: locationService.directory }) })).id
-      yield* executeTool(registry, readCall(s1, "call-pro", "pro:~/code/opencode/packages/app/src/foo.tsx"))
+      yield* executeTool(registry, readCall(s1, "call-pro", "pro:~/code/rossa/packages/app/src/foo.tsx"))
       const injected1 = yield* synthetics(s1)
       expect(injected1).toHaveLength(1)
       expect(injected1[0]!.text).toBe(
         [
-          "Instructions from: pro:/home/worker/code/opencode/packages/app/CLAUDE.md\napp-claude",
-          "Instructions from: pro:/home/worker/code/opencode/AGENTS.md\nopencode-root",
+          "Instructions from: pro:/home/worker/code/rossa/packages/app/CLAUDE.md\napp-claude",
+          "Instructions from: pro:/home/worker/code/rossa/AGENTS.md\nrossa-root",
         ].join("\n\n"),
       )
 
-      // With CurrentWorkingDirectory set to pro:/home/worker/code/opencode, stops exclusive of that cwd.
+      // With CurrentWorkingDirectory set to pro:/home/worker/code/rossa, stops exclusive of that cwd.
       const s2 = (yield* session.create({ location: Location.Ref.make({ directory: locationService.directory }) })).id
       yield* executeTool(registry, readCall(s2, "call-pro-cwd", "packages/app/src/foo.tsx")).pipe(
         Effect.provideService(Environment.CurrentWorkingDirectory, {
-          absolute: AbsolutePath.make("/home/worker/code/opencode"),
+          absolute: AbsolutePath.make("/home/worker/code/rossa"),
           environment: machine,
         }),
       )
       const injected2 = yield* synthetics(s2)
       expect(injected2).toHaveLength(1)
       expect(injected2[0]!.text).toBe(
-        "Instructions from: pro:/home/worker/code/opencode/packages/app/CLAUDE.md\napp-claude",
+        "Instructions from: pro:/home/worker/code/rossa/packages/app/CLAUDE.md\napp-claude",
       )
     }),
   )

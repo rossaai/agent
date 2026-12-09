@@ -21,7 +21,7 @@ const names = [
   "server",
   "sdk",
 ]
-const temporary = await mkdtemp(join(tmpdir(), "opencode-sdk-package-"))
+const temporary = await mkdtemp(join(tmpdir(), "rossa-sdk-package-"))
 const archives = new Map<string, string>()
 
 try {
@@ -85,30 +85,30 @@ try {
   const consumer = join(temporary, "consumer")
   await Bun.write(
     join(consumer, "package.json"),
-    JSON.stringify({ name: "opencode-sdk-consumer", private: true, type: "module" }),
+    JSON.stringify({ name: "rossa-sdk-consumer", private: true, type: "module" }),
   )
   await Promise.all([
     Bun.write(
       join(consumer, "wrangler.jsonc"),
       JSON.stringify({
-        name: "opencode-sdk-packed-consumer",
+        name: "rossa-sdk-packed-consumer",
         main: "worker.js",
         compatibility_date: "2026-07-15",
         compatibility_flags: ["nodejs_compat"],
-        durable_objects: { bindings: [{ name: "OPENCODE", class_name: "OpenCodeDO" }] },
-        migrations: [{ tag: "v1", new_sqlite_classes: ["OpenCodeDO"] }],
+        durable_objects: { bindings: [{ name: "ROSSA", class_name: "ROSSADO" }] },
+        migrations: [{ tag: "v1", new_sqlite_classes: ["ROSSADO"] }],
       }),
     ),
     Bun.write(
       join(consumer, "worker.js"),
-      `import { bodyDigest } from "@opencode/core/models-dev"
-import { EnvironmentDriver, WorkspaceProvider } from "@opencode/sdk/environment"
-import { OpenCodeWorkerd } from "@opencode/sdk/workerd"
+      `import { bodyDigest } from "@rossa-agent/core/models-dev"
+import { EnvironmentDriver, WorkspaceProvider } from "@rossa-agent/sdk/environment"
+import { ROSSAWorkerd } from "@rossa-agent/sdk/workerd"
 
-export class OpenCodeDO {
+export class ROSSADO {
   constructor(state) {
     this.configurations = 0
-    this.opencode = state.blockConcurrencyWhile(() => OpenCodeWorkerd.create({
+    this.rossa = state.blockConcurrencyWhile(() => ROSSAWorkerd.create({
       storage: state.storage,
       app: { version: "packed-workerd" },
       password: "packed-secret",
@@ -137,17 +137,17 @@ export class OpenCodeDO {
 
   async fetch() {
     if (typeof WorkspaceProvider.define !== "function" || typeof EnvironmentDriver.memory !== "function") {
-      throw new Error("Packed @opencode/sdk/environment exports missing")
+      throw new Error("Packed @rossa-agent/sdk/environment exports missing")
     }
     if (bodyDigest("packed-workerd") !== "5fc174bf63e8dd108ebb6c53d85e7bbc4525b2f4c1c43280364cdbfd9b37aaf5") {
       throw new Error("Packed workerd SHA-256 mismatch")
     }
-    const opencode = await this.opencode
-    const sessions = await Promise.all([1, 2].map(() => opencode.sessions.create({
+    const rossa = await this.rossa
+    const sessions = await Promise.all([1, 2].map(() => rossa.sessions.create({
       location: { directory: "/workspace" },
       metadata: { thread: "packed-thread" },
     })))
-    const admitted = await Promise.all(sessions.map(session => opencode.sessions.prompt({
+    const admitted = await Promise.all(sessions.map(session => rossa.sessions.prompt({
       sessionID: session.id,
       text: "Packed prompt",
       resume: false,
@@ -155,22 +155,22 @@ export class OpenCodeDO {
     if (this.configurations !== 1 || admitted.some(item => item.payload.text !== "Packed prompt:packed-thread")) {
       throw new Error("Packed instance configuration did not share or prepare prompts correctly")
     }
-    await opencode.alarm()
+    await rossa.alarm()
     // Outside requests need the password; the in-process client below carries it itself.
-    const served = await opencode.fetch(new Request("http://opencode.local/api/info"))
+    const served = await rossa.fetch(new Request("http://rossa.local/api/info"))
     if (served.status !== 401) throw new Error("Packed workerd fetch without a password returned " + served.status)
-    return Response.json(await opencode.server.info())
+    return Response.json(await rossa.server.info())
   }
 
   async alarm() {
-    const opencode = await this.opencode
-    await opencode.alarm()
+    const rossa = await this.rossa
+    await rossa.alarm()
   }
 }
 
 export default {
   fetch(request, env) {
-    return env.OPENCODE.get(env.OPENCODE.idFromName("packed-consumer")).fetch(request)
+    return env.ROSSA.get(env.ROSSA.idFromName("packed-consumer")).fetch(request)
   },
 }
 `,
@@ -185,11 +185,11 @@ const miniflare = new Miniflare({
   compatibilityFlags: ["nodejs_compat"],
   modules: true,
   scriptPath: fileURLToPath(new URL("./dist/worker.js", import.meta.url)),
-  durableObjects: { OPENCODE: { className: "OpenCodeDO", useSQLite: true } },
+  durableObjects: { ROSSA: { className: "ROSSADO", useSQLite: true } },
 })
 
 try {
-  const response = await miniflare.dispatchFetch("http://opencode.local/health")
+  const response = await miniflare.dispatchFetch("http://rossa.local/health")
   if (response.status !== 200) throw new Error(
     "Packed workerd health returned " + response.status + ": " + await response.text(),
   )
@@ -205,20 +205,20 @@ try {
     Bun.write(
       join(consumer, "imports.mjs"),
       `const modules = await Promise.all([
-  import("@opencode/sdk"),
-  import("@opencode/sdk/effect"),
-  import("@opencode/sdk/workerd"),
-  import("@opencode/sdk/workerd/effect"),
+  import("@rossa-agent/sdk"),
+  import("@rossa-agent/sdk/effect"),
+  import("@rossa-agent/sdk/workerd"),
+  import("@rossa-agent/sdk/workerd/effect"),
 ])
 
 for (const module of modules) {
-  const api = module.OpenCode ?? module.OpenCodeWorkerd
+  const api = module.ROSSA ?? module.ROSSAWorkerd
   if (typeof api?.create !== "function") throw new Error("Packed SDK entrypoint is missing create()")
 }
 
 const envModules = await Promise.all([
-  import("@opencode/sdk/environment"),
-  import("@opencode/sdk/environment/effect"),
+  import("@rossa-agent/sdk/environment"),
+  import("@rossa-agent/sdk/environment/effect"),
 ])
 
 for (const module of envModules) {
@@ -230,7 +230,7 @@ for (const module of envModules) {
     ),
   ])
 
-  const sdk = archives.get("@opencode/sdk")
+  const sdk = archives.get("@rossa-agent/sdk")
   if (!sdk) throw new Error("Packed SDK archive was not created")
   await $`npm install --ignore-scripts --no-audit --no-fund --package-lock=false ${sdk} wrangler@4.110.0`.cwd(consumer)
   const runtimes = (await $`npm ls effect --all --parseable`.cwd(consumer).text()).trim().split("\n")
@@ -261,7 +261,7 @@ for (const module of envModules) {
   ].filter((specifier) => specifier === "bun" || specifier.startsWith("bun:"))
   if (leaked.length > 0) throw new Error(`Packed workerd bundle statically imports Bun builtins: ${leaked.join(", ")}`)
 
-  // Verify @opencode/sdk/environment public declarations never leak @opencode/core/* imports.
+  // Verify @rossa-agent/sdk/environment public declarations never leak @rossa-agent/core/* imports.
   const sdkDist = join(root, "packages", "sdk", "dist")
   const queue = [join(sdkDist, "environment", "index.d.ts")]
   const seenDts = new Set<string>()
@@ -270,8 +270,8 @@ for (const module of envModules) {
     if (!file || seenDts.has(file)) continue
     seenDts.add(file)
     const dts = await Bun.file(file).text()
-    if (dts.includes("@opencode/core")) {
-      throw new Error(`Public @opencode/sdk/environment declaration leaks @opencode/core: ${file}`)
+    if (dts.includes("@rossa-agent/core")) {
+      throw new Error(`Public @rossa-agent/sdk/environment declaration leaks @rossa-agent/core: ${file}`)
     }
     for (const match of dts.matchAll(/(?:from\s+|import\()["'](\.\.?\/[^"']+)["']/g)) {
       const base = join(file, "..", match[1])

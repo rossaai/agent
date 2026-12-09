@@ -1,8 +1,8 @@
 export * as OptimizePlugin from "./optimize.js"
 
-import { define, type Context } from "@opencode/plugin/effect/plugin"
-import type { SessionHooks } from "@opencode/plugin/effect/session"
-import { Model } from "@opencode/schema/model"
+import { define, type Context } from "@rossa-agent/plugin/effect/plugin"
+import type { SessionHooks } from "@rossa-agent/plugin/effect/session"
+import { Model } from "@rossa-agent/schema/model"
 import { Effect } from "effect"
 import { SessionSystemPrompt } from "../session/system-prompt.js"
 
@@ -19,7 +19,7 @@ const rules: Array<{
   readonly optimize: (model: { readonly id: string }) => string | undefined
   readonly mode: "override" | "append"
 }> = []
-export const OpenAIPlugin = make("opencode.prompt.openai", (model) => {
+export const OpenAIPlugin = make("rossa.prompt.openai", (model) => {
   const id = model.id.toLowerCase()
   // Derived from Codex's prompts, where GPT-6.2 Sol and Astra share the same core instructions.
   if (GPT_6_2.some((prefix) => id.includes(prefix))) return PROMPT_GPT_6_2
@@ -28,7 +28,7 @@ export const OpenAIPlugin = make("opencode.prompt.openai", (model) => {
 })
 
 export const AnthropicPlugin = make(
-  "opencode.prompt.anthropic",
+  "rossa.prompt.anthropic",
   (model) => {
     const id = model.id.toLowerCase()
     if (!id.includes("claude")) return undefined
@@ -37,11 +37,11 @@ export const AnthropicPlugin = make(
   "append",
 )
 
-export const ArceePlugin = make("opencode.prompt.arcee", (model) =>
+export const ArceePlugin = make("rossa.prompt.arcee", (model) =>
   model.id.toLowerCase().includes("trinity") ? PROMPT_TRINITY : undefined,
 )
 export const MetaPlugin = make(
-  "opencode.prompt.meta",
+  "rossa.prompt.meta",
   (model) => (model.id.toLowerCase().includes("muse") ? PROMPT_META : undefined),
   "append",
 )

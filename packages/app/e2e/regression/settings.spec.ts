@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test"
-import type { ConfigEntry, OpenCodeEvent, SessionMessageInfo, WorktreeDirectory } from "@opencode/client/promise"
+import type { ConfigEntry, ROSSAEvent, SessionMessageInfo, WorktreeDirectory } from "@rossa-agent/client/promise"
 import { NO_PROVIDER, REMOTE_SERVER, SERVER, holdRoute, project, seed, session } from "../utils/app"
-import { mockMissingLocation, mockOpenCodeServer } from "../utils/mock-server"
+import { mockMissingLocation, mockROSSAServer } from "../utils/mock-server"
 import { mockRemoteServer, mockWorkspace, openSession, openSettings, type WorkspaceInput } from "../utils/workspace"
 import { CONSOLE_URL, consoleGateway, consoleSignIn } from "../utils/console"
 import { recordNotifications } from "../utils/notifications"
@@ -19,7 +19,7 @@ const sandboxes = Array.from({ length: 12 }, (_, index) => `${directory}/workspa
 const override =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Crect width='16' height='16' fill='red'/%3E%3C/svg%3E"
 
-const contributors = "https://api.github.com/repos/anomalyco/opencode/contributors?anon=1&per_page=1"
+const contributors = "https://api.github.com/repos/rossaai/agent/contributors?anon=1&per_page=1"
 
 test.use({ serviceWorkers: "block" })
 
@@ -31,8 +31,8 @@ function open(page: Page, input: Partial<WorkspaceInput> = {}) {
     project: { icon: { color: "orange", override }, commands: { start: "echo setup" }, sandboxes },
     provider: NO_PROVIDER,
     configEntries: [
-      { type: "document", path: "/home/test/.config/opencode/opencode.jsonc", info: { shell: "/bin/zsh" } },
-      { type: "directory", path: "/home/test/.config/opencode" },
+      { type: "document", path: "/home/test/.config/rossa-agent/agent.jsonc", info: { shell: "/bin/zsh" } },
+      { type: "directory", path: "/home/test/.config/rossa-agent" },
     ],
     shells: [
       { path: "/bin/zsh", name: "zsh", acceptable: true },
@@ -243,7 +243,7 @@ test("request events use real Questions settings without disabling Permissions a
   const event = (
     kind: "question" | "mcp-elicitation" | "websearch.provider" | "permission",
     index: number,
-  ): OpenCodeEvent => {
+  ): ROSSAEvent => {
     const base = {
       id: `evt_request_${index}`,
       created: 1700000001000 + index,
@@ -379,7 +379,7 @@ for (const [locale, dict] of [
           id: "shell_activity_settings",
           status: "running",
           command: "sleep 120",
-          cwd: "C:/OpenCode/Activity settings",
+          cwd: "C:/ROSSA/Activity settings",
           shell: "bash",
           file: "/tmp/activity.out",
           metadata: { sessionID: id },
@@ -584,7 +584,7 @@ for (const server of [
 }
 
 test("project list menus rename, edit, add, and stay inside the scrollport", async ({ page }) => {
-  const projects = ["rebase", "dinocms", "opencode", "Playground"].map((name, index) =>
+  const projects = ["rebase", "dinocms", "rossa", "Playground"].map((name, index) =>
     project({ id: `project-${index}`, directory: `/projects/${name}`, name }),
   )
 
@@ -830,7 +830,7 @@ test("project extensions link Console MCPs and skills and offer sign-in as the s
   context,
 }) => {
   const consoleUrl = CONSOLE_URL
-  await context.route("https://opencode.ai/console/**", (route) => route.fulfill({ body: "Console" }))
+  await context.route("https://rossa.ai/console/**", (route) => route.fulfill({ body: "Console" }))
 
   const { settings } = await open(page, {
     configEntries: [
@@ -861,7 +861,7 @@ test("project extensions link Console MCPs and skills and offer sign-in as the s
       },
     ],
     skills: [
-      { id: "review", name: "Code review", path: "/home/test/.config/opencode/skills/review/SKILL.md", content: "x" },
+      { id: "review", name: "Code review", path: "/home/test/.config/rossa-agent/skills/review/SKILL.md", content: "x" },
       { id: "funnel", name: "Funnel analytics", path: "skill://funnel/SKILL.md", content: "x" },
     ],
   })
@@ -1207,7 +1207,7 @@ test.describe("pages open before slow data", () => {
     const { settings } = await open(page, {
       mcp: [{ name: "demo-mcp", status: { status: "connected" } }],
       skills: [
-        { id: "opencode", name: "OpenCode", path: "skill://opencode/SKILL.md", content: "OpenCode help" },
+        { id: "rossa", name: "ROSSA", path: "skill://rossa/SKILL.md", content: "ROSSA help" },
         { id: "plugin-skill", name: "Plugin skill", path: "skill://plugin-skill/SKILL.md", content: "Plugin help" },
       ],
     })
@@ -1222,7 +1222,7 @@ test.describe("pages open before slow data", () => {
     await expect(settings.getByRole("switch", { name: "demo-mcp" })).toBeChecked()
     // Without a Console sign-in, a virtual skill is never linked to Console.
     await settings.getByRole("tab", { name: "Skills", exact: true }).click()
-    await expect(settings.getByText("OpenCode", { exact: true })).toBeVisible()
+    await expect(settings.getByText("ROSSA", { exact: true })).toBeVisible()
     await expect(settings.getByText("Plugin skill", { exact: true })).toBeVisible()
     await expect(settings.getByRole("button", { name: /in Console$/ })).toHaveCount(0)
   })
@@ -1282,7 +1282,7 @@ test.describe("pages open before slow data", () => {
   })
 
   test("extensions list Console MCPs and skills with local ones", async ({ page, context }) => {
-    await context.route("https://opencode.ai/console/**", (route) => route.fulfill({ body: "Console" }))
+    await context.route("https://rossa.ai/console/**", (route) => route.fulfill({ body: "Console" }))
     const consoleUrl = CONSOLE_URL
 
     const actions: string[] = []
@@ -1303,7 +1303,7 @@ test.describe("pages open before slow data", () => {
         },
         {
           type: "document",
-          path: "/home/test/.config/opencode/opencode.json",
+          path: "/home/test/.config/rossa-agent/agent.json",
           info: { mcp: { servers: { linear: { type: "remote", url: "https://mcp.linear.app/mcp" } } } },
         },
       ],
@@ -1313,10 +1313,10 @@ test.describe("pages open before slow data", () => {
         {
           id: "review",
           name: "Code review",
-          path: "/home/test/.config/opencode/skills/review/SKILL.md",
+          path: "/home/test/.config/rossa-agent/skills/review/SKILL.md",
           content: "Review code",
         },
-        { id: "opencode", name: "OpenCode", path: "skill://opencode/SKILL.md", content: "OpenCode help" },
+        { id: "rossa", name: "ROSSA", path: "skill://rossa/SKILL.md", content: "ROSSA help" },
         { id: "report", name: "Report", path: "skill://report/SKILL.md", content: "Report bugs" },
         { id: "browser", name: "Browser", path: "skill://browser/SKILL.md", content: "Browser help" },
         { id: "funnel", name: "Funnel analytics", path: "skill://funnel/SKILL.md", content: "Analyze the funnel" },
@@ -1335,11 +1335,11 @@ test.describe("pages open before slow data", () => {
     await expect(settings.getByRole("switch", { name: "figma", exact: true })).toBeChecked()
     await expect(settings.getByRole("switch", { name: "github", exact: true })).toHaveCount(0)
     await expect(settings.getByRole("button", { name: "Manage linear in Console" })).toHaveText(
-      "Replaces OpenCode Console",
+      "Replaces ROSSA Console",
     )
     await expect(settings.getByRole("button", { name: "Manage github in Console" })).toHaveText("github")
     await expect(settings.getByRole("button", { name: "Manage clickhouse in Console" })).toHaveText("clickhouse")
-    await expect(settings.getByText("OpenCode Console", { exact: true })).toHaveCount(0)
+    await expect(settings.getByText("ROSSA Console", { exact: true })).toHaveCount(0)
     await expect(settings.getByRole("button", { name: "Manage figma in Console" })).toHaveCount(0)
 
     const connection = page.waitForEvent("popup")
@@ -1365,7 +1365,7 @@ test.describe("pages open before slow data", () => {
       "Browser",
       "Code review",
       "Funnel analytics",
-      "OpenCode",
+      "ROSSA",
       "Report",
     ])
     await expect(settings.getByRole("button", { name: /in Console$/ })).toHaveCount(1)
@@ -1401,7 +1401,7 @@ test.describe("pages open before slow data", () => {
       await expect(settings.getByRole("link", { name: "935 others", exact: true })).toBeVisible()
       await expect(settings.getByRole("button", { name: "Back to app" })).toBeVisible()
 
-      const website = settings.getByRole("link", { name: "www.opencode.ai", exact: true })
+      const website = settings.getByRole("link", { name: "www.rossa.ai", exact: true })
       await website.focus()
 
       const settled = fails
@@ -1483,7 +1483,7 @@ test("worktrees follow inventory events, wait for session counts, and delete by 
   // SAFETY: a worktree.updated event carries only the project ID, which is all the app reads from it.
   await view.push([
     { id: "evt_settings_worktree_updated", created: Date.now(), type: "worktree.updated", data: { projectID } },
-  ] as OpenCodeEvent[])
+  ] as ROSSAEvent[])
   expect((await listed).ok()).toBe(true)
   await expect(settings.getByText(discovered, { exact: true })).toBeVisible()
   expect((await read).ok()).toBe(true)
@@ -1757,12 +1757,12 @@ test.describe("worktrees prefetch", () => {
 const lsp: ConfigEntry[] = [
   {
     type: "document",
-    path: "/config/opencode.json",
+    path: "/config/agent.json",
     info: { lsp: { typescript: { command: ["typescript-language-server", "--stdio"], extensions: [".ts", ".tsx"] } } },
   },
   {
     type: "document",
-    path: `${directory}/opencode.jsonc`,
+    path: `${directory}/agent.jsonc`,
     info: { lsp: { typescript: { disabled: true }, rust: { command: ["rust-analyzer"], extensions: [".rs"] } } },
   },
 ]
@@ -1811,7 +1811,7 @@ for (const row of ["configured", "disabled", "failure"] as const) {
   })
 }
 
-// Zen and the Console account share the id `opencode`: the provider comes from models.dev, the
+// Zen and the Console account share the id `agent`: the provider comes from models.dev, the
 // integration carries the account sign-in.
 for (const row of [
   { name: "a fresh install offers the Console sign-in", paid: false, connections: [], console: true },
@@ -1833,8 +1833,8 @@ for (const row of [
       provider: {
         all: [
           {
-            id: "opencode",
-            name: "OpenCode Zen",
+            id: "rossa",
+            name: "ROSSA Zen",
             models: {
               "claude-sonnet-4-6": {
                 id: "claude-sonnet-4-6",
@@ -1844,20 +1844,20 @@ for (const row of [
             },
           },
         ],
-        connected: ["opencode"],
+        connected: ["rossa"],
         default: {},
       },
       integrations: [
         {
-          id: "opencode",
-          name: "OpenCode Console",
+          id: "rossa",
+          name: "ROSSA Console",
           methods: [
-            { id: "device", type: "oauth", label: "OpenCode Console account" },
+            { id: "device", type: "oauth", label: "ROSSA Console account" },
             { type: "key", label: "API key (service account)" },
           ],
           connections: row.connections,
         },
-        { id: "opencode-go", name: "OpenCode Go", methods: [{ type: "key" }], connections: [] },
+        { id: "rossa-go", name: "ROSSA Go", methods: [{ type: "key" }], connections: [] },
         { id: "anthropic", name: "Anthropic", methods: [{ type: "key" }], connections: [] },
       ],
     })
@@ -1866,14 +1866,14 @@ for (const row of [
     await expect(settings.getByRole("heading", { name: "Popular providers" })).toBeVisible()
     const connected = settings.locator('[data-component="connected-providers-section"]')
 
-    if (row.paid) await expect(connected.getByText("OpenCode Zen", { exact: true })).toBeVisible()
+    if (row.paid) await expect(connected.getByText("ROSSA Zen", { exact: true })).toBeVisible()
 
     if (!row.paid) await expect(settings.getByText("No connected providers")).toBeVisible()
     // Anthropic only exists in the integration fixture, so its row proves the integration list has loaded.
     await expect(settings.getByText("Anthropic", { exact: true })).toBeVisible()
-    await expect(settings.getByText("OpenCode Console", { exact: true })).toHaveCount(row.console ? 1 : 0)
-    // OpenCode Go connects through OpenCode, so it isn't offered without a saved Go key.
-    await expect(settings.getByText("OpenCode Go", { exact: true })).toHaveCount(0)
+    await expect(settings.getByText("ROSSA Console", { exact: true })).toHaveCount(row.console ? 1 : 0)
+    // ROSSA Go connects through ROSSA, so it isn't offered without a saved Go key.
+    await expect(settings.getByText("ROSSA Go", { exact: true })).toHaveCount(0)
   })
 }
 
@@ -1882,18 +1882,18 @@ const connectDialog = (page: Page) =>
 
 const consoleIntegrations = [
   {
-    id: "opencode",
-    name: "OpenCode",
+    id: "rossa",
+    name: "ROSSA",
     methods: [
-      { id: "device", type: "oauth", label: "OpenCode account" },
+      { id: "device", type: "oauth", label: "ROSSA account" },
       { type: "key", label: "API key (service account)" },
     ],
     connections: [],
   },
-  { id: "opencode-go", name: "OpenCode Go", methods: [{ type: "key" }], connections: [] },
+  { id: "rossa-go", name: "ROSSA Go", methods: [{ type: "key" }], connections: [] },
 ]
 
-test("providers: OpenCode Console signs in from its method list", async ({ page, context }) => {
+test("providers: ROSSA Console signs in from its method list", async ({ page, context }) => {
   const url = "https://auth.example.test/device?user_code=ABCD-EFGH"
   await context.route("https://auth.example.test/**", (route) => route.fulfill({ body: "Sign in" }))
   const { settings } = await open(page, { integrations: consoleIntegrations, onIntegrationOAuth: () => ({ url }) })
@@ -1901,33 +1901,33 @@ test("providers: OpenCode Console signs in from its method list", async ({ page,
   await settings.getByRole("tab", { name: "Providers", exact: true }).click()
   await settings
     .locator(".settings-provider-row")
-    .filter({ has: page.locator(".settings-provider-name", { hasText: /^OpenCode$/ }) })
+    .filter({ has: page.locator(".settings-provider-name", { hasText: /^ROSSA$/ }) })
     .getByRole("button", { name: "Connect", exact: true })
     .click()
-  const methods = page.getByRole("dialog", { name: "Connect OpenCode", exact: true })
+  const methods = page.getByRole("dialog", { name: "Connect ROSSA", exact: true })
   // The account sign-in leads, with the API key as the way out.
-  await expect(methods.locator('[data-action="console-sign-in"]')).toHaveText("Sign in with OpenCode")
+  await expect(methods.locator('[data-action="console-sign-in"]')).toHaveText("Sign in with ROSSA")
   await expect(methods.locator('[data-action="console-api-key"]')).toHaveText("Use an API key instead")
 
   const popup = page.waitForEvent("popup")
-  await methods.getByRole("button", { name: "Sign in with OpenCode", exact: true }).click()
+  await methods.getByRole("button", { name: "Sign in with ROSSA", exact: true }).click()
   await expect(await popup).toHaveURL(url)
 
-  const signIn = page.getByRole("dialog", { name: "Connect OpenCode", exact: true })
+  const signIn = page.getByRole("dialog", { name: "Connect ROSSA", exact: true })
   await expect(signIn.getByRole("group", { name: "Device code: ABCD-EFGH", exact: true })).toBeVisible()
   await expect(signIn.getByRole("button", { name: "Copy sign-in link", exact: true })).toBeVisible()
 })
 
-test("providers: OpenCode Go connects with its own methods, not the Console sign-in", async ({ page }) => {
+test("providers: ROSSA Go connects with its own methods, not the Console sign-in", async ({ page }) => {
   const attempts: string[] = []
 
   const { settings } = await open(page, {
-    // Settings lists OpenCode Go only for people who already saved a Go key.
+    // Settings lists ROSSA Go only for people who already saved a Go key.
     integrations: [
-      ...consoleIntegrations.filter((integration) => integration.id !== "opencode-go"),
+      ...consoleIntegrations.filter((integration) => integration.id !== "rossa-go"),
       {
-        id: "opencode-go",
-        name: "OpenCode Go",
+        id: "rossa-go",
+        name: "ROSSA Go",
         methods: [{ type: "key" }],
         connections: [{ type: "credential", id: "cred_go", label: "Go key", method: "key" }],
       },
@@ -1941,10 +1941,10 @@ test("providers: OpenCode Go connects with its own methods, not the Console sign
 
   await settings.getByRole("tab", { name: "Providers", exact: true }).click()
   await settings
-    .locator(".settings-provider-row", { hasText: "OpenCode Go" })
+    .locator(".settings-provider-row", { hasText: "ROSSA Go" })
     .getByRole("button", { name: "Connect", exact: true })
     .click()
-  const dialog = page.getByRole("dialog", { name: "Connect OpenCode Go", exact: true })
+  const dialog = page.getByRole("dialog", { name: "Connect ROSSA Go", exact: true })
   await expect(dialog.getByPlaceholder("API key")).toBeVisible()
 
   const connect = dialog.getByRole("navigation").getByRole("button", { name: "Connect", exact: true })
@@ -2029,7 +2029,7 @@ test("providers: Back during a pending API key request does not report the provi
   await expect(dialog.getByPlaceholder("API key")).toHaveValue("")
 })
 
-test("providers: the free tier upsell opens OpenCode on its own, sized to its content", async ({ page }) => {
+test("providers: the free tier upsell opens ROSSA on its own, sized to its content", async ({ page }) => {
   const view = await openSession(page, { name: "FreeTier", integrations: consoleIntegrations })
   await view.push([
     {
@@ -2050,12 +2050,12 @@ test("providers: the free tier upsell opens OpenCode on its own, sized to its co
     .getByRole("button", { name: "Subscribe", exact: true })
     .click()
 
-  // Go connects through the OpenCode connection, so the upsell opens its sign-in.
-  const dialog = page.getByRole("dialog", { name: "Connect OpenCode", exact: true })
+  // Go connects through the ROSSA connection, so the upsell opens its sign-in.
+  const dialog = page.getByRole("dialog", { name: "Connect ROSSA", exact: true })
   const container = page.locator('[data-slot="dialog-container"]')
-  await expect(dialog.locator('[data-action="console-sign-in"]')).toHaveText("Sign in with OpenCode")
+  await expect(dialog.locator('[data-action="console-sign-in"]')).toHaveText("Sign in with ROSSA")
   await expect(dialog.locator('[data-action="console-api-key"]')).toHaveText("Use an API key instead")
-  // Nothing to go back to: the upsell opened the dialog straight on OpenCode.
+  // Nothing to go back to: the upsell opened the dialog straight on ROSSA.
   await expect(dialog.getByRole("navigation").getByRole("button")).toHaveCount(0)
   await expect.poll(async () => (await container.boundingBox())?.height).toBeLessThan(368)
 })
@@ -2167,10 +2167,10 @@ test("providers: adding an account starts a lone method once", async ({ page, co
 
   const { settings } = await open(page, {
     integrations: [
-      ...consoleIntegrations.filter((integration) => integration.id !== "opencode-go"),
+      ...consoleIntegrations.filter((integration) => integration.id !== "rossa-go"),
       {
-        id: "opencode-go",
-        name: "OpenCode Go",
+        id: "rossa-go",
+        name: "ROSSA Go",
         methods: [{ type: "key" }],
         connections: [{ type: "credential", id: "cred_go", label: "Go key", method: "key" }],
       },
@@ -2191,12 +2191,12 @@ test("providers: adding an account starts a lone method once", async ({ page, co
   await settings.getByRole("tab", { name: "Providers", exact: true }).click()
   await settings.getByRole("button", { name: "Show more providers", exact: true }).click()
   const dialog = page.getByRole("dialog")
-  await dialog.locator('[data-provider-id="opencode-go"]').click()
+  await dialog.locator('[data-provider-id="rossa-go"]').click()
   await dialog.getByRole("button", { name: "Add account", exact: true }).click()
   await expect(dialog.getByPlaceholder("API key")).toBeVisible()
   expect(attempts).toEqual([])
 
-  await dialog.getByRole("navigation").getByRole("button", { name: "OpenCode Go", exact: true }).click()
+  await dialog.getByRole("navigation").getByRole("button", { name: "ROSSA Go", exact: true }).click()
   await expect(dialog.getByRole("radio", { name: "Go key", exact: true })).toBeVisible()
   await dialog.getByRole("navigation").getByRole("button", { name: "Connect", exact: true }).click()
   await dialog.locator('[data-provider-id="github-copilot"]').click()
@@ -2284,10 +2284,10 @@ test("providers: Back from a Console connection without models returns to its si
       state.authorized
         ? {
             all: [
-              { id: "opencode", integrationID: "opencode", name: "xyz", models: {} },
-              { id: "console-google", integrationID: "opencode", name: "Foo", models: {} },
+              { id: "rossa", integrationID: "rossa", name: "xyz", models: {} },
+              { id: "console-google", integrationID: "rossa", name: "Foo", models: {} },
             ],
-            connected: ["opencode", "console-google"],
+            connected: ["rossa", "console-google"],
             default: {},
           }
         : NO_PROVIDER,
@@ -2303,17 +2303,17 @@ test("providers: Back from a Console connection without models returns to its si
   await settings.getByRole("tab", { name: "Providers", exact: true }).click()
   await settings
     .locator(".settings-provider-row")
-    .filter({ has: page.locator(".settings-provider-name", { hasText: /^OpenCode$/ }) })
+    .filter({ has: page.locator(".settings-provider-name", { hasText: /^ROSSA$/ }) })
     .getByRole("button", { name: "Connect", exact: true })
     .click()
   const dialog = connectDialog(page)
   const popup = page.waitForEvent("popup")
-  await dialog.getByRole("button", { name: "Sign in with OpenCode", exact: true }).click()
+  await dialog.getByRole("button", { name: "Sign in with ROSSA", exact: true }).click()
   await popup
-  await expect(page.getByRole("dialog").getByText("OpenCode connected", { exact: true })).toBeVisible()
+  await expect(page.getByRole("dialog").getByText("ROSSA connected", { exact: true })).toBeVisible()
 
-  await dialog.getByRole("navigation").getByRole("button", { name: "OpenCode", exact: true }).click()
-  await expect(dialog.locator('[data-action="console-sign-in"]')).toHaveText("Sign in with OpenCode")
+  await dialog.getByRole("navigation").getByRole("button", { name: "ROSSA", exact: true }).click()
+  await expect(dialog.locator('[data-action="console-sign-in"]')).toHaveText("Sign in with ROSSA")
 })
 
 test("providers: the account options rename and remove the active account", async ({ page }) => {
@@ -2413,7 +2413,7 @@ test("providers: a disconnect that finds no stored credentials keeps the provide
   await expect(disconnect).toBeVisible()
 })
 
-// Console sends a workspace without balance or invoicing its priced `opencode` models disabled, so only free ones list.
+// Console sends a workspace without balance or invoicing its priced `agent` models disabled, so only free ones list.
 for (const models of [
   { paid: { id: "paid", name: "Paid Model", cost: { input: 3 }, limit: { context: 200_000 } } },
 ]) {
@@ -2427,19 +2427,19 @@ for (const models of [
     const state = { authorized: false }
 
     const { settings } = await open(page, {
-      // Only the workspace's own `opencode` provider, under a name that says nothing about the workspace.
+      // Only the workspace's own `agent` provider, under a name that says nothing about the workspace.
       provider: () =>
         state.authorized
           ? {
               all: [
                 {
-                  id: "opencode",
-                  integrationID: "opencode",
+                  id: "rossa",
+                  integrationID: "rossa",
                   name: "xyz",
                   models,
                 },
               ],
-              connected: ["opencode"],
+              connected: ["rossa"],
               default: {},
             }
           : NO_PROVIDER,
@@ -2455,12 +2455,12 @@ for (const models of [
     await settings.getByRole("tab", { name: "Providers", exact: true }).click()
     await settings
       .locator(".settings-provider-row")
-      .filter({ has: page.locator(".settings-provider-name", { hasText: /^OpenCode$/ }) })
+      .filter({ has: page.locator(".settings-provider-name", { hasText: /^ROSSA$/ }) })
       .getByRole("button", { name: "Connect", exact: true })
       .click()
     const dialog = connectDialog(page)
     const popup = page.waitForEvent("popup")
-    await dialog.getByRole("button", { name: "Sign in with OpenCode", exact: true }).click()
+    await dialog.getByRole("button", { name: "Sign in with ROSSA", exact: true }).click()
     await popup
 
     // It used to wait 10 seconds for a workspace it recognized by name, then say the models were still loading.
@@ -2469,7 +2469,7 @@ for (const models of [
   })
 }
 
-test("providers: switching OpenCode accounts reads the catalog once", async ({ page }) => {
+test("providers: switching ROSSA accounts reads the catalog once", async ({ page }) => {
   const accounts = [
     { type: "credential", id: "cred_console", label: "Anomaly", method: "oauth" },
     { type: "credential", id: "cred_zen", label: "Zen key", method: "key" },
@@ -2482,28 +2482,28 @@ test("providers: switching OpenCode accounts reads the catalog once", async ({ p
       state.active === "cred_console"
         ? {
             all: [
-              { id: "opencode", integrationID: "opencode", name: "xyz", models: {} },
-              { id: "console-google", integrationID: "opencode", name: "Foo", models: {} },
+              { id: "rossa", integrationID: "rossa", name: "xyz", models: {} },
+              { id: "console-google", integrationID: "rossa", name: "Foo", models: {} },
             ],
-            connected: ["opencode", "console-google"],
+            connected: ["rossa", "console-google"],
             default: {},
           }
         : {
             all: [
               {
-                id: "opencode",
-                name: "OpenCode Zen",
+                id: "rossa",
+                name: "ROSSA Zen",
                 models: { paid: { id: "paid", name: "Paid", cost: { input: 3 } } },
               },
             ],
-            connected: ["opencode"],
+            connected: ["rossa"],
             default: {},
           },
     integrations: () => [
       {
-        id: "opencode",
-        name: "OpenCode",
-        methods: [{ id: "device", type: "oauth", label: "OpenCode account" }],
+        id: "rossa",
+        name: "ROSSA",
+        methods: [{ id: "device", type: "oauth", label: "ROSSA account" }],
         connections: accounts.toSorted((a, b) => Number(b.id === state.active) - Number(a.id === state.active)),
       },
     ],
@@ -2513,7 +2513,7 @@ test("providers: switching OpenCode accounts reads the catalog once", async ({ p
   })
 
   await settings.getByRole("tab", { name: "Providers", exact: true }).click()
-  const trigger = settings.getByRole("button", { name: "Manage OpenCode accounts", exact: true })
+  const trigger = settings.getByRole("button", { name: "Manage ROSSA accounts", exact: true })
   await expect(trigger).toHaveText("Anomaly")
   await trigger.click()
 
@@ -2524,7 +2524,7 @@ test("providers: switching OpenCode accounts reads the catalog once", async ({ p
       catalogReads.push(request.url())
   })
   await page.getByRole("menuitemradio", { name: "Zen key", exact: true }).click()
-  await expect(page.getByText("OpenCode account switched")).toBeVisible()
+  await expect(page.getByText("ROSSA account switched")).toBeVisible()
   // One refresh after the switch: the server's update events bring the new account's providers.
   expect(catalogReads).toHaveLength(1)
 })
@@ -2537,10 +2537,10 @@ test("providers: adding a Console account keeps the Console row in place", async
 
   const workspace = {
     all: [
-      { id: "opencode", integrationID: "opencode", name: "xyz", models: {} },
-      { id: "console-google", integrationID: "opencode", name: "Foo", models: {} },
+      { id: "rossa", integrationID: "rossa", name: "xyz", models: {} },
+      { id: "console-google", integrationID: "rossa", name: "Foo", models: {} },
     ],
-    connected: ["opencode", "console-google"],
+    connected: ["rossa", "console-google"],
     default: {},
   }
 
@@ -2548,7 +2548,7 @@ test("providers: adding a Console account keeps the Console row in place", async
     if (state.pendingReads > 0) {
       state.pendingReads--
 
-      return { all: [{ id: "opencode", name: "OpenCode", models: {} }], connected: ["opencode"], default: {} }
+      return { all: [{ id: "rossa", name: "ROSSA", models: {} }], connected: ["rossa"], default: {} }
     }
 
     return workspace
@@ -2558,15 +2558,15 @@ test("providers: adding a Console account keeps the Console row in place", async
     provider: catalog,
     integrations: () => [
       {
-        id: "opencode",
-        name: "OpenCode",
-        methods: [{ id: "device", type: "oauth", label: "OpenCode account" }],
+        id: "rossa",
+        name: "ROSSA",
+        methods: [{ id: "device", type: "oauth", label: "ROSSA account" }],
         connections: [
           { type: "credential", id: "cred_console", label: "Anomaly", method: "oauth" },
           ...(state.authorized ? [{ type: "credential", id: "cred_clara", label: "Clara", method: "oauth" }] : []),
         ],
       },
-      { id: "opencode-go", name: "OpenCode Go", methods: [{ type: "key" }], connections: [] },
+      { id: "rossa-go", name: "ROSSA Go", methods: [{ type: "key" }], connections: [] },
     ],
     onIntegrationOAuth: () => ({ url: "https://auth.example.test/device?user_code=GOGO-1234" }),
     onIntegrationOAuthStatus: () => {
@@ -2592,12 +2592,12 @@ test("providers: adding a Console account keeps the Console row in place", async
 
   await settings.getByRole("button", { name: "Show more providers", exact: true }).click()
   const dialog = page.getByRole("dialog")
-  await dialog.locator('[data-provider-id="opencode"]').click()
+  await dialog.locator('[data-provider-id="rossa"]').click()
   const popup = page.waitForEvent("popup")
   await dialog.getByRole("button", { name: "Add account", exact: true }).click()
   await popup
   await expect(
-    page.getByRole("region", { name: /^Notifications/ }).getByText("OpenCode connected", { exact: true }),
+    page.getByRole("region", { name: /^Notifications/ }).getByText("ROSSA connected", { exact: true }),
   ).toBeVisible()
 
   await expect(accounts).toHaveCount(1)
@@ -2618,18 +2618,18 @@ test("providers: switching Console accounts reads the catalog once and keeps the
       state.pendingReads--
 
       return {
-        all: [{ id: "opencode", name: "OpenCode", models: { free: { id: "free", name: "Free", cost: { input: 0 } } } }],
-        connected: ["opencode"],
+        all: [{ id: "rossa", name: "ROSSA", models: { free: { id: "free", name: "Free", cost: { input: 0 } } } }],
+        connected: ["rossa"],
         default: {},
       }
     }
 
     return {
       all: [
-        { id: "opencode", integrationID: "opencode", name: "xyz", models: {} },
-        { id: "console-google", integrationID: "opencode", name: "Foo", models: {} },
+        { id: "rossa", integrationID: "rossa", name: "xyz", models: {} },
+        { id: "console-google", integrationID: "rossa", name: "Foo", models: {} },
       ],
-      connected: ["opencode", "console-google"],
+      connected: ["rossa", "console-google"],
       default: {},
     }
   }
@@ -2638,9 +2638,9 @@ test("providers: switching Console accounts reads the catalog once and keeps the
     provider: catalog,
     integrations: () => [
       {
-        id: "opencode",
-        name: "OpenCode",
-        methods: [{ id: "device", type: "oauth", label: "OpenCode account" }],
+        id: "rossa",
+        name: "ROSSA",
+        methods: [{ id: "device", type: "oauth", label: "ROSSA account" }],
         connections: accounts.toSorted((a, b) => Number(b.id === state.active) - Number(a.id === state.active)),
       },
     ],
@@ -2652,7 +2652,7 @@ test("providers: switching Console accounts reads the catalog once and keeps the
 
   await settings.getByRole("tab", { name: "Providers", exact: true }).click()
   const connected = settings.locator('[data-component="connected-providers-section"]')
-  const trigger = connected.getByRole("button", { name: "Manage OpenCode accounts", exact: true })
+  const trigger = connected.getByRole("button", { name: "Manage ROSSA accounts", exact: true })
   await expect(trigger).toHaveText("Clara")
   await connected.evaluate((element) => {
     new MutationObserver(() => {
@@ -2668,7 +2668,7 @@ test("providers: switching Console accounts reads the catalog once and keeps the
   })
   await trigger.click()
   await page.getByRole("menuitemradio", { name: "Anomaly", exact: true }).click()
-  await expect(page.getByText("OpenCode account switched")).toBeVisible()
+  await expect(page.getByText("ROSSA account switched")).toBeVisible()
   await expect(trigger).toHaveText("Anomaly")
   await expect(connected).not.toHaveAttribute("data-flashed")
   // Like the TUI, the switch reads the catalog once; the server's update events bring the new workspace's providers.
@@ -2681,23 +2681,23 @@ test("models: a Console workspace's provider picked on Providers opens its colla
   const { settings } = await open(page, {
     provider: {
       all: [
-        { id: "opencode", integrationID: "opencode", name: "xyz", models: model("console-model", "Console Model") },
+        { id: "rossa", integrationID: "rossa", name: "xyz", models: model("console-model", "Console Model") },
         {
           id: "console-google",
           canonical: "google",
-          integrationID: "opencode",
+          integrationID: "rossa",
           name: "Foo",
           models: model("managed-gemini", "Managed Gemini"),
         },
       ],
-      connected: ["opencode", "console-google"],
+      connected: ["rossa", "console-google"],
       default: {},
     },
     integrations: [
       {
-        id: "opencode",
-        name: "OpenCode",
-        methods: [{ id: "device", type: "oauth", label: "OpenCode account" }],
+        id: "rossa",
+        name: "ROSSA",
+        methods: [{ id: "device", type: "oauth", label: "ROSSA account" }],
         connections: [{ type: "credential", id: "cred_anomaly", label: "Anomaly", method: "oauth" }],
       },
     ],
@@ -2712,7 +2712,7 @@ test("models: a Console workspace's provider picked on Providers opens its colla
 
   await settings.getByRole("tab", { name: "Providers", exact: true }).click()
   const connected = settings.locator('[data-component="connected-providers-section"]')
-  // The workspace's own provider is listed by its name, and the OpenCode row manages the sign-in.
+  // The workspace's own provider is listed by its name, and the ROSSA row manages the sign-in.
   const row = connected.locator(".settings-provider-row").filter({ hasText: "Foo" })
   await expect(row.getByRole("button", { name: "Disconnect", exact: true })).toHaveCount(0)
   await row.getByRole("button", { name: "Models", exact: true }).click()
@@ -2751,7 +2751,7 @@ test("the add server dialog keeps focus above fullscreen settings", async ({ pag
 test("the add server dialog pairs from a one-time link and explains a spent one", async ({ page }) => {
   const paired = "http://127.0.0.1:4098"
   await mockRemoteServer(page, { directory: "/remote/settings-demo" })
-  await mockOpenCodeServer(page, {
+  await mockROSSAServer(page, {
     server: paired,
     directory: "/remote/paired",
     project: project({ id: "proj_paired", directory: "/remote/paired" }),
@@ -2780,7 +2780,7 @@ test("the add server dialog pairs from a one-time link and explains a spent one"
 
   const spent = await addServer()
   await expect(spent.getByRole("alert")).toHaveText(
-    "This pairing link expired or was already used. Run opencode pair to get a new one.",
+    "This pairing link expired or was already used. Run agent pair to get a new one.",
   )
 })
 
@@ -2789,7 +2789,7 @@ test("a server check that answers after its dialog closed saves nothing and leav
 }) => {
   const late = "http://127.0.0.1:4098"
   await mockRemoteServer(page, { directory: "/remote/settings-demo" })
-  await mockOpenCodeServer(page, {
+  await mockROSSAServer(page, {
     server: late,
     directory: "/remote/late",
     project: project({ id: "proj_late", directory: "/remote/late" }),
@@ -2833,7 +2833,7 @@ test("a pairing code with several addresses keeps the first one that works with 
     [first, { code: "spent-by-the-other-address", token: "session-token" }],
     [second, { code: "one-time-code", token: "session-token" }],
   ] as const) {
-    await mockOpenCodeServer(page, {
+    await mockROSSAServer(page, {
       server,
       directory: "/remote/paired",
       project: project({ id: "proj_paired", directory: "/remote/paired" }),
@@ -2909,7 +2909,7 @@ for (const viewport of [
   { name: "mobile", width: 390, height: 844, bottom: true },
 ]) {
   test(`settings layout (${viewport.name}): every page scrolls inside settings with room below`, async ({ page }) => {
-    await page.route("https://api.github.com/repos/anomalyco/opencode/contributors?*", (route) =>
+    await page.route("https://api.github.com/repos/rossaai/agent/contributors?*", (route) =>
       route.fulfill({ json: [] }),
     )
     const { settings } = await open(page)

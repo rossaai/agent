@@ -1,11 +1,11 @@
-import { Button } from "@opencode/ui/button"
-import { Dialog, DialogBody, DialogFooter, DialogHeader, DialogTitleGroup } from "@opencode/ui/dialog"
-import { ErrorDetails } from "@opencode/ui/error-details"
-import { Icon } from "@opencode/ui/icon"
-import { Loader } from "@opencode/ui/loader"
-import { Menu } from "@opencode/ui/menu"
-import { MenuScroll } from "@opencode/ui/menu-scroll"
-import { getFilename } from "@opencode/util/path"
+import { Button } from "@rossa-agent/ui/button"
+import { Dialog, DialogBody, DialogFooter, DialogHeader, DialogTitleGroup } from "@rossa-agent/ui/dialog"
+import { ErrorDetails } from "@rossa-agent/ui/error-details"
+import { Icon } from "@rossa-agent/ui/icon"
+import { Loader } from "@rossa-agent/ui/loader"
+import { Menu } from "@rossa-agent/ui/menu"
+import { MenuScroll } from "@rossa-agent/ui/menu-scroll"
+import { getFilename } from "@rossa-agent/util/path"
 import {
   createMemo,
   createRoot,
@@ -24,7 +24,7 @@ import {
   type MountedSession,
   type Project,
   type ServerRef,
-} from "@opencode/plugin/gui"
+} from "@rossa-agent/plugin/gui"
 import {
   createWorkspaceMoveState,
   transitionWorkspaceMove,

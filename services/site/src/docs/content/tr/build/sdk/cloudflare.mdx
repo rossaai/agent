@@ -1,27 +1,27 @@
 ---
 title: "Cloudflare"
-description: "OpenCode'u nesnenin SQLite depolamasıyla desteklenen @opencode/sdk/workerd ile bir Cloudflare Durable Object içinde çalıştırın."
+description: "ROSSA'u nesnenin SQLite depolamasıyla desteklenen @rossa-agent/sdk/workerd ile bir Cloudflare Durable Object içinde çalıştırın."
 ---
 
-Cloudflare Durable Object içinde `@opencode/sdk/workerd` kullanın. Bu profil nesnenin SQLite depolamasını kullanır,
+Cloudflare Durable Object içinde `@rossa-agent/sdk/workerd` kullanın. Bu profil nesnenin SQLite depolamasını kullanır,
 tahliye kurtarması için kalıcı olayları saklar ve kullanılamayan yerel dosya sistemi ve süreç hizmetlerinin yerini alır.
 
 ```sh
-bun add @opencode/sdk
+bun add @rossa-agent/sdk
 ```
 
 Her istek için yeni bir gömülü sunucu oluşturmak yerine Durable Object örneğinin ömrü boyunca aynı sunucuyu kullanın.
 
 ```ts
-import { OpenCodeWorkerd } from "@opencode/sdk/workerd"
+import { ROSSAWorkerd } from "@rossa-agent/sdk/workerd"
 import myPlugin from "./my-plugin"
 
-export class OpenCodeDO {
-  private readonly opencode: Promise<OpenCodeWorkerd.Interface>
+export class ROSSADO {
+  private readonly rossa: Promise<ROSSAWorkerd.Interface>
 
   constructor(state: DurableObjectState) {
-    this.opencode = state.blockConcurrencyWhile(() =>
-      OpenCodeWorkerd.create({
+    this.rossa = state.blockConcurrencyWhile(() =>
+      ROSSAWorkerd.create({
         storage: state.storage,
         config: { default_agent: "build" },
         plugins: [myPlugin],
@@ -30,8 +30,8 @@ export class OpenCodeDO {
   }
 
   async fetch() {
-    const opencode = await this.opencode
-    return Response.json(await opencode.server.info())
+    const rossa = await this.rossa
+    return Response.json(await rossa.server.info())
   }
 }
 ```
@@ -40,13 +40,13 @@ export class OpenCodeDO {
 
 ```ts
 constructor(state: DurableObjectState) {
-  this.opencode = state.blockConcurrencyWhile(() =>
-    OpenCodeWorkerd.create({ storage: state.storage }),
+  this.rossa = state.blockConcurrencyWhile(() =>
+    ROSSAWorkerd.create({ storage: state.storage }),
   )
 }
 ```
 
-Wrangler, OpenCode'un Workerd'de güvenli uygulamalarını `workerd` paket koşulu üzerinden seçer. Cloudflare bir Durable
+Wrangler, ROSSA'un Workerd'de güvenli uygulamalarını `workerd` paket koşulu üzerinden seçer. Cloudflare bir Durable
 Object'i temizlik çalıştırmadan tahliye edebilir; bu nedenle doğruluk `close()` çağrılmasına bağlı değildir.
 
 ```jsonc title="wrangler.jsonc"
@@ -57,12 +57,12 @@ Object'i temizlik çalıştırmadan tahliye edebilir; bu nedenle doğruluk `clos
 
 ## Giden istekleri yönlendirme
 
-OpenCode'un giden HTTP isteklerini (OpenCode Console yapılandırması, model istekleri, web getirme ve arama, well-known
+ROSSA'un giden HTTP isteklerini (ROSSA Console yapılandırması, model istekleri, web getirme ve arama, well-known
 yapılandırma ve uzak MCP sunucuları) Service Binding gibi özel bir işleyici üzerinden yönlendirmek için `fetch` iletin.
 Code Mode'daki agent kodu `globalThis.fetch` kullanmaya devam eder.
 
 ```ts
-OpenCodeWorkerd.create({
+ROSSAWorkerd.create({
   storage: state.storage,
   fetch: (input, init) => {
     const request = new Request(input, init)
@@ -73,12 +73,12 @@ OpenCodeWorkerd.create({
 
 ## Özelleştirme
 
-OpenCode örneğinizi Worker'ınızla paketlenen eklentileri kaydederek özelleştirin. Agent'ları, modelleri, araçları ve diğer
-davranışları özelleştirmek için eklentileri `OpenCodeWorkerd.create()` istemcisine iletin:
+ROSSA örneğinizi Worker'ınızla paketlenen eklentileri kaydederek özelleştirin. Agent'ları, modelleri, araçları ve diğer
+davranışları özelleştirmek için eklentileri `ROSSAWorkerd.create()` istemcisine iletin:
 
 ```ts
-import { Plugin } from "@opencode/plugin"
-import { OpenCodeWorkerd } from "@opencode/sdk/workerd"
+import { Plugin } from "@rossa-agent/plugin"
+import { ROSSAWorkerd } from "@rossa-agent/sdk/workerd"
 
 const plugin = Plugin.define({
   id: "customize-agent",
@@ -91,7 +91,7 @@ const plugin = Plugin.define({
   },
 })
 
-await OpenCodeWorkerd.create({
+await ROSSAWorkerd.create({
   storage: state.storage,
   config: { default_agent: "build" },
   plugins: [plugin],

@@ -1,21 +1,21 @@
 ---
 title: "Обзор API"
-description: "Аутентифицируйтесь в API OpenCode Console с помощью личных API-ключей или ключей сервисных аккаунтов и ограничивайте права каждого ключа."
+description: "Аутентифицируйтесь в API ROSSA Console с помощью личных API-ключей или ключей сервисных аккаунтов и ограничивайте права каждого ключа."
 ---
 
 Через API Console скрипты и интеграции могут обращаться к моделям и экспортировать статистику использования. В каждом запросе передавайте API-ключ для аутентификации.
 
 ```bash
-curl --fail-with-body "https://opencode.ai/inference/v1/models" \
+curl --fail-with-body "https://rossa.ai/inference/v1/models" \
   --header "Authorization: Bearer oc_sk_..."
 ```
 
 | API                                       | Эндпоинты                                         |
 | ----------------------------------------- | ------------------------------------------------- |
-| [Модели](/console/api/models)             | `https://opencode.ai/console/api/v1/models`       |
-| [Инференс](/console/api/inference)        | `https://opencode.ai/inference/...`               |
-| [Провайдеры](/console/api/providers)      | `https://opencode.ai/inference/custom/...`        |
-| [Экспорт использования](/console/api/usage-export) | `https://opencode.ai/console/api/v2/usage/export` |
+| [Модели](/console/api/models)             | `https://rossa.ai/console/api/v1/models`       |
+| [Инференс](/console/api/inference)        | `https://rossa.ai/inference/...`               |
+| [Провайдеры](/console/api/providers)      | `https://rossa.ai/inference/custom/...`        |
+| [Экспорт использования](/console/api/usage-export) | `https://rossa.ai/console/api/v2/usage/export` |
 
 ## API-ключи
 

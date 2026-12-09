@@ -2,10 +2,10 @@ import { readFile } from "node:fs/promises"
 import path from "node:path"
 import { sql } from "drizzle-orm"
 import { Effect, Option, Schema } from "effect"
-import { Credential } from "@opencode/schema/credential"
-import { Integration } from "@opencode/schema/integration"
-import { NonNegativeInt } from "@opencode/schema/schema"
-import { Global } from "@opencode/util/global"
+import { Credential } from "@rossa-agent/schema/credential"
+import { Integration } from "@rossa-agent/schema/integration"
+import { NonNegativeInt } from "@rossa-agent/schema/schema"
+import { Global } from "@rossa-agent/util/global"
 import type { DatabaseMigration } from "../migration.js"
 
 const LegacyOAuth = Schema.Struct({
@@ -104,6 +104,6 @@ export function importLegacyCredentials(tx: Parameters<DatabaseMigration.Imperat
 
 function methodID(integrationID: string) {
   if (integrationID === "openai") return "chatgpt-browser"
-  if (["github-copilot", "opencode", "xai"].includes(integrationID)) return "device"
+  if (["github-copilot", "rossa", "xai"].includes(integrationID)) return "device"
   return "oauth"
 }

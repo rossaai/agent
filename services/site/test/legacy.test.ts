@@ -15,14 +15,14 @@ describe("legacy redirects", () => {
       const response = get("/download/latest/windows-x64-nsis", { method })
       expect(response?.status).toBe(302)
       expect(response?.headers.get("Location")).toBe(
-        "https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-win-x64.exe",
+        "https://rossa.ai/update/api/latest/desktop/rossa/rossa-desktop-win-x64.exe",
       )
     }
     expect(get("/download/stable/linux-x64-deb")?.headers.get("Location")).toBe(
-      "https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-linux-amd64.deb",
+      "https://rossa.ai/update/api/latest/desktop/rossa/rossa-desktop-linux-amd64.deb",
     )
     expect(get("/download/beta/darwin-aarch64-dmg")?.headers.get("Location")).toBe(
-      "https://opencode.ai/update/api/beta/desktop/opencode/opencode-desktop-mac-arm64.dmg",
+      "https://rossa.ai/update/api/beta/desktop/rossa/rossa-desktop-mac-arm64.dmg",
     )
     expect(get("/download/latest/not-a-platform")?.status).toBe(404)
     expect(get("/download/latest/toString")?.status).toBe(404)
@@ -53,7 +53,7 @@ describe("legacy redirects", () => {
   test("the old dashboard, Black, stats, share and IDE links", () => {
     const auth = get("/workspace/wrk_123/go", { method: "POST", locale: "de" })
     expect(auth?.status).toBe(302)
-    expect(auth?.headers.get("Location")).toBe("https://opencode.ai/console/login")
+    expect(auth?.headers.get("Location")).toBe("https://rossa.ai/console/login")
     expect(auth?.headers.get("Cache-Control")).toBe("no-store")
     expect(get("/authorize")).toBeUndefined()
     expect(get("/black/plans")?.status).toBe(301)

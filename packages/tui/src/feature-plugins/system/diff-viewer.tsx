@@ -1,8 +1,8 @@
 /** @jsxImportSource @opentui/solid */
-import type { FileDiffInfo, LocationRef } from "@opencode/client"
-import type { Vcs } from "@opencode/schema/vcs"
-import { Plugin } from "@opencode/plugin/tui"
-import type { KeymapCommand, PanelInput, Route } from "@opencode/plugin/tui/context"
+import type { FileDiffInfo, LocationRef } from "@rossa-agent/client"
+import type { Vcs } from "@rossa-agent/schema/vcs"
+import { Plugin } from "@rossa-agent/plugin/tui"
+import type { KeymapCommand, PanelInput, Route } from "@rossa-agent/plugin/tui/context"
 import {
   MouseButton,
   TextAttributes,
@@ -1361,7 +1361,7 @@ function Commands(props: { context: Plugin.Context }) {
 }
 
 export default Plugin.define({
-  id: "opencode.diffs",
+  id: "rossa.diffs",
   setup(context) {
     context.ui.slot({
       append: "session.panel",

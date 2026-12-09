@@ -1,6 +1,6 @@
 import { Show } from "solid-js"
-import { Icon } from "@opencode/ui/icon"
-import { Keybind } from "@opencode/ui/keybind"
+import { Icon } from "@rossa-agent/ui/icon"
+import { Keybind } from "@rossa-agent/ui/keybind"
 import { useLanguage } from "@/runtime/i18n/language"
 import { useSettings } from "@/settings/model"
 

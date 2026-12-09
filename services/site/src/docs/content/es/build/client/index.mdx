@@ -1,16 +1,16 @@
 ---
 title: "JavaScript"
-description: "Conecta tu aplicación a un servidor de OpenCode con @opencode/client, el cliente de TypeScript para la API HTTP de OpenCode."
+description: "Conecta tu aplicación a un servidor de ROSSA con @rossa-agent/client, el cliente de TypeScript para la API HTTP de ROSSA."
 ---
 
-`@opencode/client` es el cliente de TypeScript para la API HTTP de OpenCode. Úsalo cuando tu aplicación se conecte a un servidor de OpenCode
+`@rossa-agent/client` es el cliente de TypeScript para la API HTTP de ROSSA. Úsalo cuando tu aplicación se conecte a un servidor de ROSSA
 a través de la red. Sus tipos y métodos nativos se generan a partir del mismo contrato que la
 [referencia de la API](/build/api). Los tipos RPC de los plugins vienen de las definiciones RPC importadas.
 
 ## Instalar
 
 ```sh
-bun add @opencode/client
+bun add @rossa-agent/client
 ```
 
 ## Crear un cliente
@@ -18,9 +18,9 @@ bun add @opencode/client
 Crea un cliente con la URL del servidor y luego llama a los métodos agrupados por recurso de la API:
 
 ```ts
-import { OpenCode } from "@opencode/client"
+import { ROSSA } from "@rossa-agent/client"
 
-const client = OpenCode.make({
+const client = ROSSA.make({
   baseUrl: "http://localhost:4096",
 })
 
@@ -36,17 +36,17 @@ await client.session.prompt({
 
 ## Encabezados y solicitudes
 
-Pasa encabezados de autenticación o de aplicación predeterminados a `OpenCode.make` con
+Pasa encabezados de autenticación o de aplicación predeterminados a `ROSSA.make` con
 `headers`. También puedes proporcionar una implementación de `fetch` personalizada. Cada operación
 acepta opciones de solicitud como último argumento para un `AbortSignal` o
 encabezados por solicitud. Las suscripciones a eventos son la excepción: solo aceptan
 cancelación local del suscriptor y usan los encabezados del cliente base.
 
 ```ts
-const client = OpenCode.make({
-  baseUrl: "https://opencode.example.com",
+const client = ROSSA.make({
+  baseUrl: "https://rossa.example.com",
   headers: {
-    authorization: `Bearer ${process.env.OPENCODE_TOKEN}`,
+    authorization: `Bearer ${process.env.ROSSA_AGENT_TOKEN}`,
   },
 })
 
@@ -90,8 +90,8 @@ for await (const event of client.event.subscribe({ types: ["config.updated"] }))
 Importa el contrato compartido de un plugin y pásalo a `client.rpc`:
 
 ```ts
-import { OpenCode } from "@opencode/client"
-import { Acme } from "opencode-acme-plugin/rpc"
+import { ROSSA } from "@rossa-agent/client"
+import { Acme } from "rossa-acme-plugin/rpc"
 
 const acme = client.rpc(Acme)
 const result = await acme.search(
@@ -144,7 +144,7 @@ API de definición y registro. Cualquier cliente HTTP también puede invocar la 
 ## Servicio local en segundo plano
 
 Los puntos de entrada principales del cliente son compatibles con el navegador y no incluyen la gestión de procesos
-locales. En una aplicación Node, importa la API de servicio Promise nativa de `@opencode/client/service`.
+locales. En una aplicación Node, importa la API de servicio Promise nativa de `@rossa-agent/client/service`.
 
 - `Service.discover()` devuelve un endpoint registrado y operativo sin iniciar
   un proceso.
@@ -153,11 +153,11 @@ locales. En una aplicación Node, importa la API de servicio Promise nativa de `
 - `Service.headers(endpoint)` crea los encabezados de autenticación de un cliente.
 
 ```ts
-import { OpenCode } from "@opencode/client"
-import { Service } from "@opencode/client/service"
+import { ROSSA } from "@rossa-agent/client"
+import { Service } from "@rossa-agent/client/service"
 
 const endpoint = await Service.ensure()
-const client = OpenCode.make({
+const client = ROSSA.make({
   baseUrl: endpoint.url,
   headers: Service.headers(endpoint),
 })
@@ -170,9 +170,9 @@ const info = await client.server.info()
 
 ```ts
 const endpoint = await Service.ensure({
-  file: "/var/run/opencode/service.json",
+  file: "/var/run/rossa/service.json",
   version: (version) => version.startsWith("2."),
-  command: ["opencode", "serve", "--service"],
+  command: ["rossa", "serve", "--service"],
   onStart(reason, previousVersion) {
     console.log(reason, previousVersion)
   },
@@ -180,4 +180,4 @@ const endpoint = await Service.ensure({
 ```
 
 Omite estas opciones para usar la ruta de registro estándar y
-el comando `opencode serve --service`.
+el comando `agent serve --service`.

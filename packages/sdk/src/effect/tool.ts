@@ -1,2 +1,2 @@
-export { Error, RegistrationError } from "@opencode/schema/tool"
-export type { Context, Info } from "@opencode/schema/tool"
+export { Error, RegistrationError } from "@rossa-agent/schema/tool"
+export type { Context, Info } from "@rossa-agent/schema/tool"
