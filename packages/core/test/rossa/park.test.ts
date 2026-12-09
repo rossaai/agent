@@ -86,3 +86,42 @@ describe("RossaPark.send", () => {
     expect(answer.status).toBe(404)
   })
 })
+
+describe("RossaPark.coalesce", () => {
+  const event = (type: string, data: object) => `event: ${type}\ndata: ${JSON.stringify({ type, ...data })}\n\n`
+  const delta = (index: number, value: object) => event("content_block_delta", { index, delta: value })
+
+  test("joins each run of one block's deltas and keeps every other event", () => {
+    const sse = [
+      event("message_start", { message: { id: "m" } }),
+      event("content_block_start", { index: 0, content_block: { type: "text", text: "" } }),
+      delta(0, { type: "text_delta", text: "Hello " }),
+      delta(0, { type: "text_delta", text: "there " }),
+      delta(0, { type: "text_delta", text: "world" }),
+      event("content_block_stop", { index: 0 }),
+      event("content_block_start", { index: 1, content_block: { type: "tool_use", id: "t", name: "shell" } }),
+      delta(1, { type: "input_json_delta", partial_json: '{"command":' }),
+      delta(1, { type: "input_json_delta", partial_json: '"true"}' }),
+      event("content_block_stop", { index: 1 }),
+      event("message_stop", {}),
+    ].join("")
+    expect(RossaPark.coalesce(sse)).toBe(
+      [
+        event("message_start", { message: { id: "m" } }),
+        event("content_block_start", { index: 0, content_block: { type: "text", text: "" } }),
+        delta(0, { type: "text_delta", text: "Hello there world" }),
+        event("content_block_stop", { index: 0 }),
+        event("content_block_start", { index: 1, content_block: { type: "tool_use", id: "t", name: "shell" } }),
+        delta(1, { type: "input_json_delta", partial_json: '{"command":"true"}' }),
+        event("content_block_stop", { index: 1 }),
+        event("message_stop", {}),
+      ].join(""),
+    )
+  })
+
+  test("leaves deltas it does not know and a body that is not event data as they are", () => {
+    const signature = delta(0, { type: "signature_delta", signature: "abc" })
+    expect(RossaPark.coalesce(signature + signature)).toBe(signature + signature)
+    expect(RossaPark.coalesce('{"type":"message"}')).toBe('{"type":"message"}')
+  })
+})

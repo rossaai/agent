@@ -39,7 +39,7 @@ export function listen(port: number, wake: () => Promise<void> = () => Promise.r
       const body = await request.text()
       resolve(
         status >= 200 && status < 300
-          ? new Response(body, { status: 200, headers: { "content-type": "text/event-stream" } })
+          ? new Response(coalesce(body), { status: 200, headers: { "content-type": "text/event-stream" } })
           : new Response(body, { status, headers: { "content-type": "application/json" } }),
       )
       return Response.json({ ok: true })
@@ -60,6 +60,55 @@ export function listen(port: number, wake: () => Promise<void> = () => Promise.r
       return { response: promise, forget: () => waiters.delete(id) }
     },
     stop: () => server.stop(true),
+  }
+}
+
+// The fields that carry a content block's streamed piece, by delta type.
+const PIECES: Record<string, string> = { text_delta: "text", input_json_delta: "partial_json", thinking_delta: "thinking" }
+
+/**
+ * Joins each run of consecutive deltas of one content block into one delta. A parked answer arrives whole, so
+ * hundreds of per-word events would each cross the stream pipeline for nothing.
+ */
+export function coalesce(sse: string) {
+  if (!/^event:/m.test(sse)) return sse
+  const out: string[] = []
+  let open: { index: number; type: string; delta: Record<string, unknown>; data: Record<string, unknown> } | undefined
+  const close = () => {
+    if (open) out.push(`event: content_block_delta\ndata: ${JSON.stringify(open.data)}\n\n`)
+    open = undefined
+  }
+  for (const event of sse.split(/\r?\n\r?\n/)) {
+    if (!event.trim()) continue
+    const data = /^data: ?(.*)$/m.exec(event)?.[1]
+    const parsed = data && /^event: ?content_block_delta\r?$/m.test(event) ? parse(data) : undefined
+    const delta = parsed?.delta
+    const field = isRecord(delta) && typeof delta.type === "string" ? PIECES[delta.type] : undefined
+    if (!parsed || !isRecord(delta) || !field || typeof parsed.index !== "number" || typeof delta[field] !== "string") {
+      close()
+      out.push(`${event}\n\n`)
+      continue
+    }
+    if (open && open.index === parsed.index && open.type === delta.type) {
+      open.delta[field] = `${open.delta[field]}${delta[field]}`
+      continue
+    }
+    close()
+    open = { index: parsed.index, type: delta.type as string, delta, data: parsed }
+  }
+  close()
+  return out.join("")
+}
+
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === "object" && value !== null && !Array.isArray(value)
+
+const parse = (text: string) => {
+  try {
+    const value: unknown = JSON.parse(text)
+    return isRecord(value) ? value : undefined
+  } catch {
+    return undefined
   }
 }
 
