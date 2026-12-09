@@ -13,6 +13,7 @@ import { AbsolutePath, RelativePath } from "./schema.js"
 import { ID } from "@rossa-agent/schema/snapshot"
 import { Hash } from "@rossa-agent/util/hash"
 import { State } from "./state.js"
+import { RossaEnv } from "./rossa/env.js"
 
 export { ID }
 
@@ -91,7 +92,8 @@ const layer = Layer.effect(
     const lifetime = yield* Scope.Scope
     const state = State.create<{ enabled: boolean }, Editor>({
       name: "snapshot",
-      initial: () => ({ enabled: true }),
+      // ROSSA: a headless session has no undo, so snapshots start off.
+      initial: () => ({ enabled: RossaEnv.snapshots() }),
       editor: (editor) => ({
         configure: (enabled) => {
           editor.enabled = enabled

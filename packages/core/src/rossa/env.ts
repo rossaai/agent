@@ -10,3 +10,6 @@ export const parkPort = () => {
 }
 
 export const parkCallbackBase = () => process.env.ROSSA_AGENT_PARK_CALLBACK_BASE || undefined
+
+/** Per-step git snapshots (undo and revert) are off unless `ROSSA_AGENT_SNAPSHOTS=1` or config `snapshots: true`. */
+export const snapshots = () => process.env.ROSSA_AGENT_SNAPSHOTS === "1"

@@ -6,6 +6,7 @@ process.env.ROSSA_AGENT_DB = ":memory:"
 process.env.NPM_CONFIG_AUDIT = "false"
 // ROSSA: upstream tests expect upstream request shapes; test/rossa turns the compact profile on itself.
 process.env.ROSSA_AGENT_COMPACT ??= "0"
+process.env.ROSSA_AGENT_SNAPSHOTS ??= "1"
 // Git Bash exports SHELL=/usr/bin/bash. Windows tests expect the platform default shell, PowerShell.
 if (process.platform === "win32") delete process.env.SHELL
 
