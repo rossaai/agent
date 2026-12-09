@@ -22,8 +22,8 @@ function api(parks: boolean) {
 const cleanup: Array<() => void> = []
 afterEach(() => cleanup.splice(0).forEach((stop) => stop()))
 
-function setup(parks: boolean) {
-  const listener = RossaPark.listen(0)
+function setup(parks: boolean, wake?: () => Promise<void>) {
+  const listener = RossaPark.listen(0, wake)
   const model = api(parks)
   cleanup.push(listener.stop, model.stop)
   const request = new Request(model.url, { method: "POST", body: '{"stream":true}' })
@@ -35,8 +35,11 @@ const callback = (listener: RossaPark.Listener, id: string, body: string, header
 
 describe("RossaPark.send", () => {
   test("waits for a 202 answer's callback and streams its body", async () => {
-    const { listener, model, request } = setup(true)
     const parked: string[] = []
+    // The Sprite task must be held before the callback is answered, or the Sprite pauses again.
+    const { listener, model, request } = setup(true, async () => {
+      parked.push("wake")
+    })
     const response = RossaPark.send(listener, request, {
       callbackBase: "https://env.example/",
       onParked: () => {
@@ -55,7 +58,7 @@ describe("RossaPark.send", () => {
     expect(result?.status).toBe(200)
     expect(result?.headers.get("content-type")).toBe("text/event-stream")
     expect(await result?.text()).toBe(SSE)
-    expect(parked).toEqual(["start", "end"])
+    expect(parked).toEqual(["start", "wake", "end"])
   })
 
   test("passes any other answer through untouched", async () => {

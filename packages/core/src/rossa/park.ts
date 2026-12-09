@@ -12,12 +12,18 @@ import { RossaEnv } from "./env.js"
 const SPRITE_SOCKET = "/.sprite/api.sock"
 const SPRITE_TASK = "http://sprite/v1/tasks/rossa-agent"
 const TASK_REFRESH_MS = 60_000
-const TASK_RELEASE_MS = 150
+// After a park the Sprite may freeze soon; after the last execution ends ROSSA's server needs time to store and send
+// its last events before it takes its own task.
+const RELEASE_AFTER_PARK_MS = 150
+const RELEASE_AFTER_END_MS = 1_000
+// A Sprite pauses again about 100 ms after the response that woke it, so the task must exist before the callback is
+// answered; the cap keeps a broken socket from hanging the callback.
+const WAKE_CAP_MS = 1_000
 
 export type Listener = ReturnType<typeof listen>
 
 /** The loopback listener that receives parked responses at `POST /park/<id>`. */
-export function listen(port: number) {
+export function listen(port: number, wake: () => Promise<void> = () => Promise.resolve()) {
   const waiters = new Map<string, (response: Response) => void>()
   const server = Bun.serve({
     hostname: "127.0.0.1",
@@ -27,6 +33,7 @@ export function listen(port: number) {
       const resolve = id === undefined || request.method !== "POST" ? undefined : waiters.get(id)
       if (id === undefined || resolve === undefined) return Response.json({ ok: false }, { status: 404 })
       waiters.delete(id)
+      await wake()
       const status = Number(request.headers.get("x-rossa-park-status") ?? 200)
       const body = await request.text()
       resolve(
@@ -108,16 +115,20 @@ export function work(input: { readonly socket: string; readonly log: (message: s
         input.log("failed to update the Sprite task", cause)
       })
 
-  const update = () => {
+  const hold = () => {
+    clearTimeout(state.release)
+    state.release = undefined
+    if (state.held) return Promise.resolve()
+    state.held = true
+    state.refresh = setInterval(() => void call("PUT"), TASK_REFRESH_MS)
+    return call("PUT")
+  }
+
+  const update = (delay: number) => {
     if (!existsSync(input.socket)) return
     const busy = Array.from(running).some((sessionID) => !parked.get(sessionID))
     if (busy) {
-      clearTimeout(state.release)
-      state.release = undefined
-      if (state.held) return
-      state.held = true
-      void call("PUT")
-      state.refresh = setInterval(() => void call("PUT"), TASK_REFRESH_MS)
+      void hold()
       return
     }
     if (!state.held || state.release) return
@@ -127,27 +138,32 @@ export function work(input: { readonly socket: string; readonly log: (message: s
       state.held = false
       clearInterval(state.refresh)
       void call("DELETE")
-    }, TASK_RELEASE_MS)
+    }, delay)
   }
 
   return {
+    /** Holds the task until the PUT returns (at most a second), before a parked response is answered. */
+    wake: () => {
+      if (!existsSync(input.socket)) return Promise.resolve()
+      return Promise.race([hold(), Bun.sleep(WAKE_CAP_MS)])
+    },
     started: (sessionID: string) => {
       running.add(sessionID)
-      update()
+      update(RELEASE_AFTER_PARK_MS)
     },
     ended: (sessionID: string) => {
       running.delete(sessionID)
-      update()
+      update(RELEASE_AFTER_END_MS)
     },
     /** Marks `sessionID` as waiting on a parked response; the returned function ends the wait. */
     park: (sessionID: string) => {
       parked.set(sessionID, (parked.get(sessionID) ?? 0) + 1)
-      update()
+      update(RELEASE_AFTER_PARK_MS)
       return () => {
         const count = (parked.get(sessionID) ?? 1) - 1
         if (count > 0) parked.set(sessionID, count)
         else parked.delete(sessionID)
-        update()
+        update(RELEASE_AFTER_PARK_MS)
       }
     },
   }
@@ -162,13 +178,13 @@ export const Plugin = define({
     const port = RossaEnv.parkPort()
     if (port === undefined) return
     const runFork = Effect.runForkWith(yield* Effect.context())
-    shared ??= {
-      listener: listen(port),
-      work: work({
+    shared ??= (() => {
+      const task = work({
         socket: SPRITE_SOCKET,
         log: (message, cause) => runFork(Effect.logWarning(message, { cause })),
-      }),
-    }
+      })
+      return { listener: listen(port, task.wake), work: task }
+    })()
     const park = shared
     yield* ctx.session.hook(
       "http.request",
