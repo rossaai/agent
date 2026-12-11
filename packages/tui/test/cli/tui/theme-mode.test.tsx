@@ -8,14 +8,9 @@ import rossaSource from "../../../src/theme/assets/agent.json" with { type: "jso
 import type { ThemeV1Json } from "@rossa-agent/theme/tui/v1"
 import { ConfigProvider } from "../../../src/config"
 import { ThemeContextProvider, ThemeProvider, type ThemeError, useTheme, useThemes } from "../../../src/context/theme"
+import { until } from "../../fixture/turn"
 
-async function wait(fn: () => boolean) {
-  const started = Date.now()
-  while (!fn()) {
-    if (Date.now() - started > 2000) throw new Error("timed out waiting for theme mode")
-    await Bun.sleep(10)
-  }
-}
+const wait = until
 
 test("uses an available mode while retaining the pinned preference", async () => {
   const rossaV1 = rossaSource as ThemeV1Json

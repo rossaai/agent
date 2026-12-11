@@ -4,8 +4,7 @@ import { Context, Effect, Layer, Option, Schema, Stream, Struct } from "effect"
 import { Provider } from "@rossa-agent/schema/provider"
 import { Model } from "@rossa-agent/schema/model"
 import { makeLocationNode } from "@rossa-agent/util/effect/app-node"
-import { HttpTimeout } from "@rossa-agent/ai/effect"
-import type { ProviderPackage } from "@rossa-agent/ai/internal"
+import { HttpTimeout, type LanguageModel } from "@rossa-agent/ai/effect"
 import { Npm } from "@rossa-agent/util/npm"
 import type { DeepMutable } from "./schema.js"
 import { importModule, resolveModule } from "@rossa-agent/util/runtime-import"
@@ -80,6 +79,7 @@ const builtins = new Map<string, () => Promise<unknown>>([
   ["@rossa-agent/ai/providers/cohere", () => import("@rossa-agent/ai/providers/cohere")],
   ["@rossa-agent/ai/providers/cohere/chat", () => import("@rossa-agent/ai/providers/cohere/chat")],
   ["@rossa-agent/ai/providers/cohere/embeddings", () => import("@rossa-agent/ai/providers/cohere/embeddings")],
+  ["@rossa-agent/ai/providers/deepgram/transcriptions", () => import("@rossa-agent/ai/providers/deepgram/transcriptions")],
   ["@rossa-agent/ai/providers/deepinfra", () => import("@rossa-agent/ai/providers/deepinfra")],
   ["@rossa-agent/ai/providers/deepinfra/embeddings", () => import("@rossa-agent/ai/providers/deepinfra/embeddings")],
   ["@rossa-agent/ai/providers/deepseek", () => import("@rossa-agent/ai/providers/deepseek")],
@@ -95,6 +95,8 @@ const builtins = new Map<string, () => Promise<unknown>>([
   ["@rossa-agent/ai/providers/google/interactions", () => import("@rossa-agent/ai/providers/google/interactions")],
   ["@rossa-agent/ai/providers/google/embeddings", () => import("@rossa-agent/ai/providers/google/embeddings")],
   ["@rossa-agent/ai/providers/google/images", () => import("@rossa-agent/ai/providers/google/images")],
+  ["@rossa-agent/ai/providers/google/speech", () => import("@rossa-agent/ai/providers/google/speech")],
+  ["@rossa-agent/ai/providers/google/transcriptions", () => import("@rossa-agent/ai/providers/google/transcriptions")],
   ["@rossa-agent/ai/providers/google/videos", () => import("@rossa-agent/ai/providers/google/videos")],
   ["@rossa-agent/ai/providers/google-vertex", () => import("@rossa-agent/ai/providers/google-vertex")],
   ["@rossa-agent/ai/providers/google-vertex/chat", () => import("@rossa-agent/ai/providers/google-vertex/chat")],
@@ -108,6 +110,11 @@ const builtins = new Map<string, () => Promise<unknown>>([
   ["@rossa-agent/ai/providers/google-vertex/responses", () => import("@rossa-agent/ai/providers/google-vertex/responses")],
   ["@rossa-agent/ai/providers/google-vertex/embeddings", () => import("@rossa-agent/ai/providers/google-vertex/embeddings")],
   ["@rossa-agent/ai/providers/google-vertex/images", () => import("@rossa-agent/ai/providers/google-vertex/images")],
+  ["@rossa-agent/ai/providers/google-vertex/speech", () => import("@rossa-agent/ai/providers/google-vertex/speech")],
+  [
+    "@rossa-agent/ai/providers/google-vertex/transcriptions",
+    () => import("@rossa-agent/ai/providers/google-vertex/transcriptions"),
+  ],
   ["@rossa-agent/ai/providers/google-vertex-messages", () => import("@rossa-agent/ai/providers/google-vertex-messages")],
   ["@rossa-agent/ai/providers/groq", () => import("@rossa-agent/ai/providers/groq")],
   ["@rossa-agent/ai/providers/meta", () => import("@rossa-agent/ai/providers/meta")],
@@ -128,7 +135,10 @@ const builtins = new Map<string, () => Promise<unknown>>([
   ["@rossa-agent/ai/providers/moonshot/responses", () => import("@rossa-agent/ai/providers/moonshot/responses")],
   ["@rossa-agent/ai/providers/openai", () => import("@rossa-agent/ai/providers/openai")],
   ["@rossa-agent/ai/providers/openai/chat", () => import("@rossa-agent/ai/providers/openai/chat")],
+  ["@rossa-agent/ai/providers/openai/decisions", () => import("@rossa-agent/ai/providers/openai/decisions")],
   ["@rossa-agent/ai/providers/openai/responses", () => import("@rossa-agent/ai/providers/openai/responses")],
+  ["@rossa-agent/ai/providers/openai/speech", () => import("@rossa-agent/ai/providers/openai/speech")],
+  ["@rossa-agent/ai/providers/openai/transcriptions", () => import("@rossa-agent/ai/providers/openai/transcriptions")],
   ["@rossa-agent/ai/providers/openai/images", () => import("@rossa-agent/ai/providers/openai/images")],
   ["@rossa-agent/ai/providers/openai/embeddings", () => import("@rossa-agent/ai/providers/openai/embeddings")],
   ["@rossa-agent/ai/providers/openai-compatible", () => import("@rossa-agent/ai/providers/openai-compatible")],
@@ -145,11 +155,17 @@ const builtins = new Map<string, () => Promise<unknown>>([
     "@rossa-agent/ai/providers/openai-compatible/embeddings",
     () => import("@rossa-agent/ai/providers/openai-compatible/embeddings"),
   ],
+  ["@rossa-agent/ai/providers/openai-compatible/speech", () => import("@rossa-agent/ai/providers/openai-compatible/speech")],
+  [
+    "@rossa-agent/ai/providers/openai-compatible/transcriptions",
+    () => import("@rossa-agent/ai/providers/openai-compatible/transcriptions"),
+  ],
   [
     "@rossa-agent/ai/providers/openai-compatible-responses",
     () => import("@rossa-agent/ai/providers/openai-compatible-responses"),
   ],
   ["@rossa-agent/ai/providers/rossa/decisions", () => import("@rossa-agent/ai/providers/rossa/decisions")],
+  ["@rossa-agent/ai/providers/rossa/transcriptions", () => import("@rossa-agent/ai/providers/rossa/transcriptions")],
   ["@rossa-agent/ai/providers/openrouter", () => import("@rossa-agent/ai/providers/openrouter")],
   ["@rossa-agent/ai/providers/openrouter/decisions", () => import("@rossa-agent/ai/providers/openrouter/decisions")],
   ["@rossa-agent/ai/providers/openrouter/embeddings", () => import("@rossa-agent/ai/providers/openrouter/embeddings")],
@@ -197,6 +213,11 @@ const builtins = new Map<string, () => Promise<unknown>>([
 
 /** Native `@rossa-agent/ai/providers/*` entrypoints bundled with Core and loadable by name from config. */
 export const builtinPackages: ReadonlySet<string> = new Set(builtins.keys())
+
+/** What a provider package path exports: `model(modelID, settings)`. */
+export interface Package {
+  readonly model: (modelID: string, settings: Readonly<Record<string, unknown>>) => LanguageModel
+}
 
 export const loadPackage = Effect.fn("Provider.loadPackage")(function* (input: string, npm?: Npm.Interface) {
   const specifier = AISDKNative.packageName(input)
@@ -565,5 +586,5 @@ const importPackage = Effect.fn("Provider.importPackage")(function* (
       cause: new Error(`Provider package ${specifier} does not export model(modelID, settings)`),
     })
   }
-  return module as ProviderPackage.Definition
+  return module as Package
 })

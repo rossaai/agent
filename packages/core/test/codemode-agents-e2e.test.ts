@@ -2,7 +2,7 @@ import { describe, expect } from "bun:test"
 import path from "path"
 import { AI, AIError, InvalidRequestError, LanguageModel } from "@rossa-agent/ai/effect"
 import type { LLMRequest } from "@rossa-agent/ai/effect"
-import { OpenAIChat } from "@rossa-agent/ai/internal/protocols"
+import { ChatCompletions } from "@rossa-agent/ai/apis"
 import { TestLLM } from "@rossa-agent/ai/testing"
 import { Agent } from "@rossa-agent/core/agent"
 import { Bus } from "@rossa-agent/core/bus"
@@ -107,7 +107,7 @@ const modelLayer = Layer.succeed(
           LanguageModel.make({
             id: request.agent,
             provider: "test",
-            api: OpenAIChat.api.with({ baseURL: "https://api.openai.com/v1", metadataKey: "openai" }),
+            api: ChatCompletions.with({ baseURL: "https://api.openai.com/v1", metadataKey: "openai" }),
           }),
           {
             capabilities: { tools: true, input: ["text"], output: ["text"] },
@@ -329,6 +329,23 @@ describe("agent()", () => {
         },
       )
       expect(JSON.parse(result)).toEqual({ bugs: ["off by one"] })
+    }),
+  )
+
+  e2e.live("fails with the reminder turn's error and the child session", () =>
+    Effect.gen(function* () {
+      const h = yield* harness()
+      const message = yield* h.run(
+        `return await agent("Find bugs", { agent: "reviewer", schema: { type: "object", properties: { bugs: { type: "array", items: { type: "string" } } }, required: ["bugs"], additionalProperties: false } }).then(() => "no error", (error) => error.message)`,
+        {
+          reviewer: [
+            TestLLM.text("I forgot", "miss-1"),
+            TestLLM.failAfter(new AIError({ reason: new InvalidRequestError({ message: "provider exploded" }) })),
+          ],
+        },
+      )
+      const [child] = (yield* h.sessions.list({ parentID: h.parent.id })).data
+      expect(message).toBe(`provider exploded (session ${child!.id})`)
     }),
   )
 

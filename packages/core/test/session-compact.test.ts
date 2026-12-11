@@ -2,7 +2,7 @@ import { TestAI } from "@rossa-agent/ai/testing"
 import type { FileSystem } from "@rossa-agent/core/filesystem"
 import { describe, expect } from "bun:test"
 import { StreamEvent, LanguageModel, type LLMRequest } from "@rossa-agent/ai/effect"
-import { OpenAIChat } from "@rossa-agent/ai/internal/protocols"
+import { ChatCompletions } from "@rossa-agent/ai/apis"
 import { Config } from "@rossa-agent/core/config"
 import { Database } from "@rossa-agent/core/database/database"
 import { AppNodeBuilder } from "@rossa-agent/core/effect/app-node-builder"
@@ -30,7 +30,7 @@ const location = Location.Ref.make({ directory: AbsolutePath.make("/project") })
 const model = LanguageModel.make({
   id: "summary-model",
   provider: "test",
-  api: OpenAIChat.api.with({ baseURL: "https://api.openai.com/v1", metadataKey: "openai" }),
+  api: ChatCompletions.with({ baseURL: "https://api.openai.com/v1", metadataKey: "openai" }),
 })
 let requests: LLMRequest[] = []
 const client = TestAI.layer({

@@ -46,7 +46,7 @@ ROSSA's logic lives in new files under `packages/*/src/rossa/` and `packages/cor
 
 ## Merging a new upstream release
 
-Each upstream release is rebranded on its own commit, whose parents are the previous rebrand commit and the upstream tag. Merging that commit into `rossa` then only carries upstream's real changes, already renamed. The last rebrand commit is `b183ace10a` (OpenCode v2.4.6).
+Each upstream release is rebranded on its own commit, whose parents are the previous rebrand commit and the upstream tag. Merging that commit into `rossa` then only carries upstream's real changes, already renamed. The last rebrand commit is `3ad193f468` (OpenCode v2.5.1).
 
 ```sh
 git fetch upstream --tags

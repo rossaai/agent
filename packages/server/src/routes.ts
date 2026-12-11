@@ -12,6 +12,7 @@ import { Bus } from "@rossa-agent/core/bus"
 import { EventLogger } from "@rossa-agent/core/event-logger"
 import { FileSystemSearch } from "@rossa-agent/core/filesystem/search"
 import { Credential } from "@rossa-agent/core/credential"
+import { EnvSecret } from "@rossa-agent/core/env-secret"
 import { Config } from "@rossa-agent/core/config"
 import { PermissionSaved } from "@rossa-agent/core/permission/saved"
 import { BrowserTunnelGateway } from "@rossa-agent/core/experimental/browser-tunnel"
@@ -106,6 +107,7 @@ const applicationServiceNodes = [
   PtyTicket.node,
   BrowserTunnelGateway.node,
   Credential.node,
+  EnvSecret.node,
   WellKnown.node,
   ServerPairing.node,
   SpaceStore.node,

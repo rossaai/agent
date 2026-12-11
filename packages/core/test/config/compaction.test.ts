@@ -1,7 +1,7 @@
 import { TestAI } from "@rossa-agent/ai/testing"
 import { describe, expect } from "bun:test"
 import { LanguageModel, StreamEvent } from "@rossa-agent/ai/effect"
-import { OpenAIChat } from "@rossa-agent/ai/internal/protocols"
+import { ChatCompletions } from "@rossa-agent/ai/apis"
 import { Bus } from "@rossa-agent/core/bus"
 import { Config } from "@rossa-agent/core/config"
 import { AppNodeBuilder } from "@rossa-agent/core/effect/app-node-builder"
@@ -29,7 +29,7 @@ import { host } from "../plugin/host"
 const model = LanguageModel.make({
   id: "test-model",
   provider: "test-provider",
-  api: OpenAIChat.api.with({ baseURL: "https://api.openai.com/v1", metadataKey: "openai" }),
+  api: ChatCompletions.with({ baseURL: "https://api.openai.com/v1", metadataKey: "openai" }),
 })
 const limit = { context: 100_000, output: 1_000 }
 const resolved = SessionRunnerModel.resolved(model, {

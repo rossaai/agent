@@ -21,6 +21,7 @@ import { Global } from "@rossa-agent/util/global"
 import { Form } from "@rossa-agent/core/form"
 import { Generate } from "@rossa-agent/core/generate"
 import { InstructionDiscovery } from "@rossa-agent/core/instruction-discovery"
+import { Identity } from "@rossa-agent/core/identity"
 import { Integration } from "@rossa-agent/core/integration"
 import { Job } from "@rossa-agent/core/job"
 import { KV } from "@rossa-agent/core/kv"
@@ -140,6 +141,7 @@ export const makePluginTestLayer = (
       ModelsDev.node,
       Command.node,
       InstructionDiscovery.node,
+      Identity.node,
       Integration.node,
       Job.node,
       KV.node,
