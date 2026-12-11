@@ -1,6 +1,5 @@
 export * as ConfigDiscovery from "./discovery.js"
 
-import os from "os"
 import path from "path"
 import { Effect } from "effect"
 import { FSUtil } from "@rossa-agent/util/fs-util"
@@ -9,6 +8,7 @@ import { Location } from "../location.js"
 import { Project } from "../project.js"
 import { AbsolutePath } from "../schema.js"
 import type { Options } from "../config.js"
+import { ConfigHost } from "#config-host"
 
 export const names = ["agent.json", "agent.jsonc"]
 
@@ -25,19 +25,25 @@ export interface Sources {
   readonly agents: readonly AbsolutePath[]
 }
 
-/** Platform system configuration directory (`/Library/Application Support/rossa-agent`, `/etc/rossa-agent`, `%ProgramData%\rossa`). */
-export function systemDirectory(platform: NodeJS.Platform = process.platform, env: NodeJS.ProcessEnv = process.env) {
+/** Platform system configuration directory (`/Library/Application Support/rossa-agent`, `/etc/rossa-agent`, `C:\ProgramData\rossa-agent`). */
+export function systemDirectory(
+  platform: NodeJS.Platform = process.platform,
+  windowsDirectory = ConfigHost.windowsDirectory,
+) {
   if (platform === "darwin") return AbsolutePath.make("/Library/Application Support/rossa-agent")
-  if (platform === "win32") return AbsolutePath.make(path.join(env.ProgramData || "C:\\ProgramData", "rossa-agent"))
+  // ProgramData on the drive Windows runs from, never `%ProgramData%`: whoever launches ROSSA sets its environment,
+  // and managed policy must not follow it.
+  if (platform === "win32")
+    return AbsolutePath.make(path.win32.join(path.win32.parse(windowsDirectory()).root, "ProgramData", "rossa-agent"))
   return AbsolutePath.make("/etc/rossa-agent")
 }
 
 /** macOS MDM managed preferences plists, most specific first; the first one present wins. */
 export function preferencePaths(user: string) {
-  return [
-    AbsolutePath.make(path.join("/Library/Managed Preferences", user, "ai.rossa.managed.plist")),
-    AbsolutePath.make("/Library/Managed Preferences/ai.rossa.managed.plist"),
-  ]
+  const machine = AbsolutePath.make("/Library/Managed Preferences/ai.rossa.managed.plist")
+  // Anything but one path segment could point the per-user plist outside Managed Preferences.
+  if (!user || user === "." || user === ".." || /[/\0]/.test(user)) return [machine]
+  return [AbsolutePath.make(path.posix.join("/Library/Managed Preferences", user, "ai.rossa.managed.plist")), machine]
 }
 
 // Keys macOS and MDM profiles inject into managed preferences that are not ROSSA config.
@@ -144,10 +150,7 @@ export const discover = Effect.fn("ConfigDiscovery.discover")(function* (options
   // A custom system directory replaces platform discovery, so it also skips host MDM preferences.
   const preferences =
     globalEnabled && (options?.system ?? true) === true && process.platform === "darwin"
-      ? (yield* Effect.filter(
-          preferencePaths(yield* Effect.try(() => os.userInfo().username).pipe(Effect.orElseSucceed(() => "user"))),
-          fs.isFile,
-        )).at(0)
+      ? (yield* Effect.filter(preferencePaths(ConfigHost.userName()), fs.isFile)).at(0)
       : undefined
 
   return {

@@ -20,4 +20,16 @@ test("preserves permission roots and self-contained metadata", () => {
       lines: ["Query: releases"],
     },
   )
+  expect(
+    permissionPresentation({
+      action: "artifact_publish",
+      resources: ["console:rossa.ai:org_1:private"],
+      metadata: {
+        title: "Report",
+        provider: "console",
+        destination: "console:rossa.ai:org_1",
+        visibility: "private",
+      },
+    }),
+  ).toMatchObject({ title: 'Publish "Report" to console:rossa.ai:org_1 (private)', lines: [] })
 })

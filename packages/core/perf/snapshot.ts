@@ -236,7 +236,7 @@ export async function session(snapshots: "on" | "off", ttft: number) {
   // Loaded here, not at the top: the snapshot cases then load at git refs whose session and model
   // APIs differ, and the first session call (a warmup run) pays for the import.
   const { ai, LanguageModel } = await import("@rossa-agent/ai/effect")
-  const { OpenAIChat } = await import("@rossa-agent/ai/internal/protocols")
+  const { ChatCompletions } = await import("@rossa-agent/ai/apis")
   const { TestLLM } = await import("@rossa-agent/ai/testing")
   const { LayerNode } = await import("@rossa-agent/util/effect/layer-node")
   const { Money } = await import("@rossa-agent/schema/money")
@@ -257,7 +257,7 @@ export async function session(snapshots: "on" | "off", ttft: number) {
     LanguageModel.make({
       id: "bench-model",
       provider: "test",
-      api: OpenAIChat.api.with({ baseURL: "https://api.openai.com/v1", metadataKey: "openai" }),
+      api: ChatCompletions.with({ baseURL: "https://api.openai.com/v1", metadataKey: "openai" }),
     }),
     {
       capabilities: { tools: true, input: ["text"], output: ["text"] },

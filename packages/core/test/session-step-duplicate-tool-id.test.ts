@@ -1,7 +1,6 @@
 import { expect } from "bun:test"
 import { ai, AI, LanguageModel } from "@rossa-agent/ai/effect"
-import { RequestExecutor } from "@rossa-agent/ai/internal"
-import { OpenAIChat } from "@rossa-agent/ai/internal/protocols"
+import { ChatCompletions } from "@rossa-agent/ai/apis"
 import { Agent } from "@rossa-agent/core/agent"
 import { Bus } from "@rossa-agent/core/bus"
 import { Database } from "@rossa-agent/core/database/database"
@@ -55,7 +54,7 @@ const layers = (body: string) => {
     AppNodeBuilder.build(LayerNode.group([Database.node, Bus.node, SessionProjector.node, ToolOutput.node]), [
       Bus.node.replace(Bus.configured({ persist: true })),
     ]),
-    AI.layer.pipe(Layer.provide(RequestExecutor.layer.pipe(Layer.provide(http)))),
+    AI.layer.pipe(Layer.provide(http)),
   )
 }
 
@@ -63,7 +62,7 @@ const model = SessionRunnerModel.resolved(
   LanguageModel.make({
     id: "test-model",
     provider: "test",
-    api: OpenAIChat.api.with({ baseURL: "https://api.openai.com/v1", metadataKey: "openai" }),
+    api: ChatCompletions.with({ baseURL: "https://api.openai.com/v1", metadataKey: "openai" }),
   }),
   {
     capabilities: { tools: true, input: ["text"], output: ["text"] },

@@ -10,9 +10,9 @@ import {
   Message,
   type ToolEntry,
   UnknownProviderError,
+  type StreamOptions,
   type Usage,
 } from "@rossa-agent/ai/effect"
-import type { StreamOptions } from "@rossa-agent/ai/internal"
 import type { SessionCompactionResult } from "@rossa-agent/plugin/effect/session"
 import type { SessionError } from "@rossa-agent/schema/session-error"
 import { makeLocationNode } from "@rossa-agent/util/effect/app-node"

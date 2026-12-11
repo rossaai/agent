@@ -1,7 +1,7 @@
 import { expect } from "bun:test"
 import path from "path"
 import { LanguageModel } from "@rossa-agent/ai/effect"
-import { OpenAIChat } from "@rossa-agent/ai/internal/protocols"
+import { ChatCompletions } from "@rossa-agent/ai/apis"
 import { TestAI, TestLLM } from "@rossa-agent/ai/testing"
 import { aiClient } from "@rossa-agent/core/effect/app-node-platform"
 import { makeMemoryDriver } from "@rossa-agent/core/environment/index"
@@ -22,7 +22,7 @@ const model = SessionRunnerModel.resolved(
   LanguageModel.make({
     id: "instance-model",
     provider: "test",
-    api: OpenAIChat.api.with({ baseURL: "https://api.openai.com/v1", metadataKey: "openai" }),
+    api: ChatCompletions.with({ baseURL: "https://api.openai.com/v1", metadataKey: "openai" }),
   }),
   {
     capabilities: { tools: true, input: ["text"], output: ["text"] },

@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test"
-import { CompactionPart, LanguageModel, Message, ToolCallPart, Media, TextPart } from "@rossa-agent/ai/effect"
-import { OpenAIResponses } from "@rossa-agent/ai/internal/protocols"
+import { CompactionPart, Message, ToolCallPart, Media, TextPart } from "@rossa-agent/ai/effect"
+import { openai } from "@rossa-agent/ai/providers/openai"
 import { Bus } from "@rossa-agent/core/bus"
 import { Event } from "@rossa-agent/schema/event"
 import { Database } from "@rossa-agent/core/database/database"
@@ -35,22 +35,11 @@ const stored = (messages: ReadonlyArray<Message>) => ({ messages: JSON.parse(JSO
 const decode = (checkpoint: { readonly native: { readonly messages: unknown } }) =>
   Schema.decodeUnknownSync(SessionHistory.NativeWindow)(checkpoint.native.messages)
 
-const model = SessionRunnerModel.resolved(
-  LanguageModel.make({
-    id: "deployment",
-    provider: "openai",
-    api: OpenAIResponses.api.with({
-      baseURL: "https://api.openai.com/v1",
-      metadataKey: "openai",
-      options: { native: { store: false, include: ["reasoning.encrypted_content"] } },
-    }),
-  }),
-  {
-    capabilities: { tools: true, input: ["text"], output: ["text"] },
-    cost: [],
-    limit: { context: 128_000, output: 4096 },
-  },
-)
+const model = SessionRunnerModel.resolved(openai().model("deployment"), {
+  capabilities: { tools: true, input: ["text"], output: ["text"] },
+  cost: [],
+  limit: { context: 128_000, output: 4096 },
+})
 const target = model.ref
 const replacement = [
   Message.user("retained request"),

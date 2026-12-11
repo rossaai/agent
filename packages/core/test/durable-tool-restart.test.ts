@@ -6,7 +6,7 @@ import path from "path"
 import { Context, Deferred, Effect, Exit, Layer, Option, Schema, Scope, Stream } from "effect"
 import type { ChildProcess } from "effect/process"
 import { AI, LanguageModel, StreamEvent, type LLMRequest } from "@rossa-agent/ai/effect"
-import { OpenAIChat } from "@rossa-agent/ai/internal/protocols"
+import { ChatCompletions } from "@rossa-agent/ai/apis"
 import { TestLLM } from "@rossa-agent/ai/testing"
 import { Agent } from "@rossa-agent/core/agent"
 import { App } from "@rossa-agent/core/app"
@@ -62,7 +62,7 @@ const model = SessionRunnerModel.node.replace(
           LanguageModel.make({
             id: "restart",
             provider: "test",
-            api: OpenAIChat.api.with({ baseURL: "https://api.openai.com/v1", metadataKey: "openai" }),
+            api: ChatCompletions.with({ baseURL: "https://api.openai.com/v1", metadataKey: "openai" }),
           }),
           {
             capabilities: { tools: true, input: ["text"], output: ["text"] },

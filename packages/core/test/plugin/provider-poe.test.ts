@@ -1,5 +1,4 @@
 import { AI, ai } from "@rossa-agent/ai/effect"
-import { RequestExecutor } from "@rossa-agent/ai/internal"
 import { Credential } from "@rossa-agent/core/credential"
 import { Integration } from "@rossa-agent/core/integration"
 import { Model } from "@rossa-agent/core/model"
@@ -75,7 +74,7 @@ const fixture = Effect.gen(function* () {
       .stream(ai.request({ model: resolved.model, prompt: "Hello" }))
       .pipe(
         Stream.runCollect,
-        Effect.provide(AI.layer.pipe(Layer.provide(RequestExecutor.layer), Layer.fresh)),
+        Effect.provide(AI.layer.pipe(Layer.fresh)),
         Effect.provideService(HttpClient.HttpClient, http),
       )
   }).pipe(Effect.provide(ModelResolver.layer))

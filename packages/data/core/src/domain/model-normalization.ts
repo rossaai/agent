@@ -21,6 +21,7 @@ export const MODEL_AUTHOR_RULES = [
 ] as const
 export const EXCLUDED_MODELS = new Set(["alpha-gpt-next"])
 export const STEALTH_MODELS = new Set([
+  "crux-alpha",
   "exo",
   "frantic-ferret",
   "iceman",
@@ -47,6 +48,8 @@ export const MODEL_NAME_ALIASES: Record<string, string> = {
   hungerg: "step-5",
   "rossa-go/hungerg": "step-5",
   "rossa/hungerg": "step-5",
+  "rossa-go/crux-alpha": "crux-alpha",
+  "rossa/crux-alpha": "crux-alpha",
   "rossa-go/hy4-flash": "hy4-flash",
   "rossa/hy4-flash": "hy4-flash",
   "rossa/tinsel-alpha": "tinsel-alpha",
