@@ -6,6 +6,8 @@ import { initRepo } from "../../core/test/fixture/git"
 import { tmpdir } from "../../core/test/fixture/tmpdir"
 import { ROSSA } from "../src"
 
+// The first worktree create activates the Location's plugins, about 0.3s locally and past 5s on a loaded CI runner,
+// so the test takes core's 30s budget instead of the SDK's 5s default.
 test("embedded worktree APIs use project IDs and SDK-registered strategies", async () => {
   await using directory = await tmpdir("rossa-sdk-worktree-")
   await initRepo(directory.path)
@@ -62,4 +64,4 @@ test("embedded worktree APIs use project IDs and SDK-registered strategies", asy
   await rossa.worktree.remove({ projectID, directory: worktree.directory, force: false })
   expect(state.removed).toBe(1)
   expect(await rossa.worktree.list({ projectID })).toHaveLength(1)
-})
+}, 30_000)

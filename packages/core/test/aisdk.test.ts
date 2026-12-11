@@ -20,11 +20,10 @@ import {
   TransportError,
   UnknownProviderError,
 } from "@rossa-agent/ai/effect"
-import { RequestExecutor } from "@rossa-agent/ai/internal"
 import { compileRequest } from "@rossa-agent/ai/testing"
 import { expect } from "bun:test"
 import { Effect, Layer, Stream } from "effect"
-import { HttpClientRequest, HttpClientResponse } from "effect/http"
+import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http"
 import { AppNodeBuilder } from "@rossa-agent/core/effect/app-node-builder"
 import { LayerNodePlatform } from "@rossa-agent/util/effect/app-node-platform"
 import { testEffect } from "./lib/effect"
@@ -66,10 +65,8 @@ const usage = {
 const client = AI.layer.pipe(
   Layer.provide(
     Layer.succeed(
-      RequestExecutor.Service,
-      RequestExecutor.Service.of({
-        execute: () => Effect.die("Unexpected HTTP request"),
-      }),
+      HttpClient.HttpClient,
+      HttpClient.make(() => Effect.die("Unexpected HTTP request")),
     ),
   ),
 )

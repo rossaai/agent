@@ -1,7 +1,7 @@
 import { expect } from "bun:test"
 import { AI, ai, Message } from "@rossa-agent/ai/effect"
 import { openai } from "@rossa-agent/ai/providers"
-import { RequestExecutor, WebSocketTransport } from "@rossa-agent/ai/internal"
+import { WebSocketTransport } from "@rossa-agent/ai/internal"
 import { SessionModelTransport } from "@rossa-agent/core/session/model-transport"
 import { WebSocketConstructor } from "@rossa-agent/core/effect/websocket-constructor"
 import { Session } from "@rossa-agent/schema/session"
@@ -79,7 +79,7 @@ for (const recovery of ["reconnect", "http-fallback", "ambiguous-send"] as const
               })),
             ),
         })
-        const client = AI.layer.pipe(Layer.provide(RequestExecutor.layer), Layer.provide(FetchHttpClient.layer))
+        const client = AI.layer.pipe(Layer.provide(FetchHttpClient.layer))
         yield* Effect.gen(function* () {
           const channels = yield* SessionModelTransport.Service
           const options = { webSocket: channels.bind(Session.ID.make(`ses_compaction_${recovery}`)) }

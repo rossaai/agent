@@ -1,6 +1,6 @@
 import { describe, expect } from "bun:test"
 import { LanguageModel } from "@rossa-agent/ai/effect"
-import { OpenAIChat } from "@rossa-agent/ai/internal/protocols"
+import { ChatCompletions } from "@rossa-agent/ai/apis"
 import { Effect, Fiber, Layer, Ref, Stream } from "effect"
 import { Integration } from "@rossa-agent/core/integration"
 import { Credential } from "@rossa-agent/core/credential"
@@ -70,7 +70,7 @@ describe("Provider and Model", () => {
                   LanguageModel.make({
                     id: modelID,
                     provider: providerID,
-                    api: OpenAIChat.api.with({ baseURL: "https://api.openai.com/v1", metadataKey: "openai" }),
+                    api: ChatCompletions.with({ baseURL: "https://api.openai.com/v1", metadataKey: "openai" }),
                   }),
                 ),
             },

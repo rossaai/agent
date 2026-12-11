@@ -11,10 +11,10 @@ import {
   TransportError,
   Usage,
   type LLMRequest,
+  type StreamOptions,
 } from "@rossa-agent/ai/effect"
-import { OpenAIChat } from "@rossa-agent/ai/internal/protocols"
+import { ChatCompletions } from "@rossa-agent/ai/apis"
 import { TestAI, TestLLM } from "@rossa-agent/ai/testing"
-import type { StreamOptions } from "@rossa-agent/ai/internal"
 import { Agent } from "@rossa-agent/core/agent"
 import { Database } from "@rossa-agent/core/database/database"
 import { AppNodeBuilder } from "@rossa-agent/core/effect/app-node-builder"
@@ -69,7 +69,7 @@ const sessionID = SessionSchema.ID.make("ses_generate_test")
 const model = LanguageModel.make({
   id: "generate-model",
   provider: "test",
-  api: OpenAIChat.api.with({ baseURL: "https://api.openai.com/v1", metadataKey: "openai" }),
+  api: ChatCompletions.with({ baseURL: "https://api.openai.com/v1", metadataKey: "openai" }),
 })
 const client = TestAI.layer({
   stream: () => Stream.die(new Error("unused")),

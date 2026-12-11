@@ -1,6 +1,5 @@
 import { describe, expect } from "bun:test"
 import { AI, ai } from "@rossa-agent/ai/effect"
-import { RequestExecutor } from "@rossa-agent/ai/internal"
 import { Document, Event, Info } from "@rossa-agent/schema/config"
 import { ConfigPolicy } from "@rossa-agent/schema/config/policy"
 import { Money } from "@rossa-agent/schema/money"
@@ -2140,7 +2139,7 @@ describe("RossaPlugin", () => {
               const resolved = yield* ModelResolver.resolveModel(model, Model.VariantID.make(variant.id), credential)
               yield* ai
                 .stream(ai.request({ model: resolved, prompt: "Hello" }))
-                .pipe(Stream.runDrain, Effect.provide(AI.layer.pipe(Layer.provide(RequestExecutor.layer))))
+                .pipe(Stream.runDrain, Effect.provide(AI.layer))
               expect(requests).toHaveLength(index + 1)
               const request = required(requests.at(-1))
               expect(request.variant).toBe(variant.id)

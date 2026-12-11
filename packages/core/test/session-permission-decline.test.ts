@@ -1,7 +1,7 @@
 import { describe, expect } from "bun:test"
 import { eq } from "drizzle-orm"
 import { LanguageModel } from "@rossa-agent/ai/effect"
-import { OpenAIChat } from "@rossa-agent/ai/internal/protocols"
+import { ChatCompletions } from "@rossa-agent/ai/apis"
 import { TestLLM } from "@rossa-agent/ai/testing"
 import { Agent } from "@rossa-agent/core/agent"
 import { Bus } from "@rossa-agent/core/bus"
@@ -98,7 +98,7 @@ const modelLayer = Layer.succeed(
           LanguageModel.make({
             id: "build",
             provider: "test",
-            api: OpenAIChat.api.with({ baseURL: "https://api.openai.com/v1", metadataKey: "openai" }),
+            api: ChatCompletions.with({ baseURL: "https://api.openai.com/v1", metadataKey: "openai" }),
           }),
           {
             capabilities: { tools: true, input: ["text"], output: ["text"] },

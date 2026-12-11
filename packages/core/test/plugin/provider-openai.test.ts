@@ -2,7 +2,7 @@ import { Money } from "@rossa-agent/schema/money"
 import { Agent } from "@rossa-agent/schema/agent"
 import { Session } from "@rossa-agent/core/session"
 import { LanguageModel } from "@rossa-agent/ai/effect"
-import { OpenAIResponses } from "@rossa-agent/ai/internal/protocols"
+import { openai } from "@rossa-agent/ai/providers/openai"
 import { describe, expect } from "bun:test"
 import { DateTime, Effect } from "effect"
 import { Credential } from "@rossa-agent/core/credential"
@@ -411,7 +411,7 @@ describe("OpenAIPlugin", () => {
       })
       const sessionID = Session.ID.make("ses_websocket_hooks")
       const agentID = Agent.ID.make("build")
-      const api = OpenAIResponses.api.with({ baseURL: "https://api.openai.com/v1" })
+      const api = openai().model("gpt-5.5").api
       const prepare = (preference?: Provider.Transport) =>
         Effect.gen(function* () {
           const model = SessionRunnerModel.resolved(

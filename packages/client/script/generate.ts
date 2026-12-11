@@ -15,6 +15,7 @@ import { BlobStore } from "@rossa-agent/schema/blob-store"
 import { Command } from "@rossa-agent/schema/command"
 import { Config } from "@rossa-agent/schema/config"
 import { Credential } from "@rossa-agent/schema/credential"
+import { EnvSecret } from "@rossa-agent/schema/env-secret"
 import { Event } from "@rossa-agent/schema/event"
 import { EventLog } from "@rossa-agent/schema/event-log"
 import { FileDiff } from "@rossa-agent/schema/file-diff"
@@ -77,6 +78,7 @@ const effectTypeReferences = [
   ...namespaceTypes("Command", "@rossa-agent/schema/command", Command),
   ...namespaceTypes("Config", "@rossa-agent/schema/config", Config),
   ...namespaceTypes("Credential", "@rossa-agent/schema/credential", Credential),
+  ...namespaceTypes("EnvSecret", "@rossa-agent/schema/env-secret", EnvSecret),
   ...namespaceTypes("Event", "@rossa-agent/schema/event", Event),
   ...namespaceTypes("EventLog", "@rossa-agent/schema/event-log", EventLog),
   ...namespaceTypes("FileDiff", "@rossa-agent/schema/file-diff", FileDiff),

@@ -1,6 +1,5 @@
 import { expect } from "bun:test"
 import { AI, ai, Message } from "@rossa-agent/ai/effect"
-import { RequestExecutor } from "@rossa-agent/ai/internal"
 import { model as openai } from "@rossa-agent/ai/providers/openai"
 import { SessionModelTransport } from "../src/session/model-transport"
 import { WebSocketConstructor } from "../src/effect/websocket-constructor"
@@ -11,7 +10,7 @@ import { testEffect } from "./lib/effect"
 import { makeWebSocketServer } from "./lib/websocket-server"
 
 const runtime = Layer.mergeAll(
-  AI.layer.pipe(Layer.provide(RequestExecutor.layer), Layer.provide(FetchHttpClient.layer)),
+  AI.layer.pipe(Layer.provide(FetchHttpClient.layer)),
   SessionModelTransport.layer.pipe(Layer.provide(WebSocketConstructor.layer)),
 )
 const it = testEffect(runtime)

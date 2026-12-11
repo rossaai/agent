@@ -9,7 +9,7 @@ import {
   ToolDefinition,
   type LLMRequest,
 } from "@rossa-agent/ai/effect"
-import { OpenAIChat } from "@rossa-agent/ai/internal/protocols"
+import { ChatCompletions } from "@rossa-agent/ai/apis"
 import { Google } from "@rossa-agent/ai/providers/google"
 import { Database } from "@rossa-agent/core/database/database"
 import { AppNodeBuilder } from "@rossa-agent/core/effect/app-node-builder"
@@ -62,7 +62,7 @@ let reject: ((request: LLMRequest) => boolean) | undefined
 const model = LanguageModel.make({
   id: "summary-model",
   provider: "test",
-  api: OpenAIChat.api.with({ baseURL: "https://api.openai.com/v1", metadataKey: "openai" }),
+  api: ChatCompletions.with({ baseURL: "https://api.openai.com/v1", metadataKey: "openai" }),
 })
 const cost = [
   {
@@ -1070,7 +1070,7 @@ testEffect(
                   LanguageModel.make({
                     id: "compaction-model",
                     provider: "test",
-                    api: OpenAIChat.api.with({ baseURL: "https://api.openai.com/v1", metadataKey: "openai" }),
+                    api: ChatCompletions.with({ baseURL: "https://api.openai.com/v1", metadataKey: "openai" }),
                   }),
                   {
                     capabilities: { tools: true, input: ["text"], output: ["text"] },

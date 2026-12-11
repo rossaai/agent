@@ -11,6 +11,7 @@ import { ConfigFormatter } from "@rossa-agent/schema/config/formatter"
 import { ConfigLSP } from "@rossa-agent/schema/config/lsp"
 import { ConfigMedia } from "@rossa-agent/schema/config/media"
 import { ConfigModel } from "@rossa-agent/schema/config/model"
+import { ConfigIdentity } from "@rossa-agent/schema/config/identity"
 import { ConfigMCP } from "@rossa-agent/schema/config/mcp"
 import { ConfigPlugin } from "@rossa-agent/schema/config/plugin"
 import { ConfigPolicy } from "@rossa-agent/schema/config/policy"
@@ -187,6 +188,9 @@ export function normalize(input: unknown): Result {
     isRecord(input.provider) || isRecord(input.providers),
     diagnostics,
   )
+
+  const identities = decodeMap(input.identities, ConfigIdentity.Info, ["identities"], diagnostics, decodeEncoded)
+  if (Object.keys(identities).length || isRecord(input.identities)) encoded.identities = identities
 
   const toolRules = migrateTools(input.tools, diagnostics)
   const permissionRules = migratePermissions(input.permission, diagnostics)
